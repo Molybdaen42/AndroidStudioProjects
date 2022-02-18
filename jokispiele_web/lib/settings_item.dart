@@ -5,6 +5,7 @@ import 'herbert_easteregg.dart';
 import 'number_picker.dart';
 import 'link.dart';
 import 'database.dart';
+import 'widget_mit_eigenem_state.dart';
 
 class SettingsItem extends StatefulWidget {
   final DatabaseSpiele database;
@@ -154,7 +155,7 @@ class _SettingsItemState extends State<SettingsItem> {
                                     text: 'Zeilenabstand: ',
                                     onChanged: (double value) {
                                       if(value != null){
-                                        widget.database.setSchriftgroesse(value); // Verändert die Schriftgröße
+                                        widget.database.setZeilenabstand(value); // Verändert die Schriftgröße
                                         for (var callback in callback_setState) { // setState in den Widgets auf dieser Seite, die zu aktualisieren sind
                                           try {
                                             callback();
@@ -213,6 +214,35 @@ class _SettingsItemState extends State<SettingsItem> {
                                   const Divider(
                                       height: 40,
                                       thickness: 2),
+                                  WidgetMitEigenemState(
+                                    child: () async =>
+                                        SelectableText('Made by Joachim Roscher',
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(fontSize: await widget.database.getSchriftgroesse(), height: await widget.database.getZeilenabstand())),
+                                    callback_setState: callback_setState,
+                                  ),
+                                  Link(url:'mailto:joachim.roscher@johannes-kirchengemeinde.de', text:'joachim.roscher@johannes-kirchengemeinde.de', database:widget.database),
+                                  WidgetMitEigenemState(
+                                    child: () async =>
+                                        SelectableText('unter der Verwendung der Spieleliste der Joki-Teamerschaft.',
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(fontSize: await widget.database.getSchriftgroesse(),height: await widget.database.getZeilenabstand())),
+                                    callback_setState: callback_setState,
+                                  ),
+                                  FutureBuilder(
+                                    future: widget.database.isEditingAllowed().then((value) => isEditingAllowed = value),
+                                    builder: (BuildContext context, AsyncSnapshot snapshot){
+                                      if(snapshot.connectionState == ConnectionState.waiting)
+                                        return Container();
+                                      else
+                                        return Column(children: [
+                                          const Divider(
+                                              height: 40,
+                                              thickness: 2),
+                                          Link(url:'https://johannes-kirchengemeinde.de', database:widget.database),
+                                        ]);
+                                    },
+                                  ),
                                   Random().nextInt(10) == 0 //Easteregg
                                       ? Random().nextInt(2) == 0
                                       ? Column(children: [
@@ -230,27 +260,6 @@ class _SettingsItemState extends State<SettingsItem> {
                                             Herbert(widget.database).herbert(context)))
                                   ])
                                       : Container(),
-                                  SelectableText('Made by Joachim Roscher',
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(fontSize: _schriftgroesse,height: _zeilenabstand)),
-                                  Link(url:'mailto:joachim.roscher@johannes-kirchengemeinde.de', text:'joachim.roscher@johannes-kirchengemeinde.de', database:widget.database),
-                                  SelectableText('unter der Verwendung der Spieleliste der Joki-Teamerschaft.',
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(fontSize: _schriftgroesse,height: _zeilenabstand)),
-                                  FutureBuilder(
-                                    future: widget.database.isEditingAllowed().then((value) => isEditingAllowed = value),
-                                    builder: (BuildContext context, AsyncSnapshot snapshot){
-                                      if(snapshot.connectionState == ConnectionState.waiting)
-                                        return Container();
-                                      else
-                                        return Column(children: [
-                                          const Divider(
-                                              height: 40,
-                                              thickness: 2),
-                                          Link(url:'https://johannes-kirchengemeinde.de', database:widget.database),
-                                        ]);
-                                    },
-                                  ),
                                 ],
                               ),
                             ),
