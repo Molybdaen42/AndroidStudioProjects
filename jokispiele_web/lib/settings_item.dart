@@ -17,6 +17,8 @@ class SettingsItem extends StatefulWidget {
 class _SettingsItemState extends State<SettingsItem> {
   double _schriftgroesse = 0;
   double _zeilenabstand = 0;
+  List<dynamic> callback_setState = []; //setState in den Widgets, in denen sich die Schriftgröße oder der Zeilenabstand ändert
+
   //String _theme = 'Hell';
   //List<String> _themeauswahl = ['Hell','Dunkel'];
   Future<void> initPrefs() async {
@@ -131,12 +133,14 @@ class _SettingsItemState extends State<SettingsItem> {
                                     stepsize: 1,
                                     integer: true,
                                     text: 'Schriftgröße: ',
-                                    onChanged: (double value) => {
+                                    onChanged: (double value) {
                                       if(value != null){
-                                        widget.database.setSchriftgroesse(value),
-                                        /*setState(() {
-                                        _schriftgroesse = value ?? 17;
-                                      }),*/
+                                        widget.database.setSchriftgroesse(value); // Verändert die Schriftgröße
+                                        for (var callback in callback_setState) { // setState in den Widgets auf dieser Seite, die zu aktualisieren sind
+                                          try {
+                                            callback();
+                                          } catch (err) {/*egal*/}
+                                        }
                                       }
                                     },
                                   ),
@@ -148,12 +152,14 @@ class _SettingsItemState extends State<SettingsItem> {
                                     stepsize: 0.1,
                                     integer: false,
                                     text: 'Zeilenabstand: ',
-                                    onChanged: (double value) => {
+                                    onChanged: (double value) {
                                       if(value != null){
-                                        widget.database.setZeilenabstand(value),
-                                        /*setState(() {
-                                          _zeilenabstand = value ?? 1.5;
-                                        }),*/
+                                        widget.database.setSchriftgroesse(value); // Verändert die Schriftgröße
+                                        for (var callback in callback_setState) { // setState in den Widgets auf dieser Seite, die zu aktualisieren sind
+                                          try {
+                                            callback();
+                                          } catch (err) {/*egal*/}
+                                        }
                                       }
                                     },
                                   ),
@@ -191,11 +197,11 @@ class _SettingsItemState extends State<SettingsItem> {
                                   const Divider(
                                       height: 40,
                                       thickness: 2),
-                                  HiddenText(_schriftgroesse, _zeilenabstand,'FAQ - Tipps & Tricks',getFAQText(_schriftgroesse,_zeilenabstand)),
+                                  HiddenText(_schriftgroesse, _zeilenabstand,'FAQ - Tipps & Tricks',getFAQText,callback_setState:callback_setState, database: widget.database,),
                                   const Divider(
                                       height: 40,
                                       thickness: 2),
-                                  HiddenText(_schriftgroesse, _zeilenabstand,'Changelog',getChangelogText(_schriftgroesse,_zeilenabstand)),
+                                  HiddenText(_schriftgroesse, _zeilenabstand,'Changelog',getChangelogText,callback_setState:callback_setState, database: widget.database,),
                                   /*const Divider(
                                       height: 40,
                                       thickness: 2),
@@ -452,16 +458,33 @@ class _FehlerSwitchState extends State<FehlerSwitch> {
 
 
 class HiddenText extends StatefulWidget {
+  DatabaseSpiele database;
   double schriftgroesse, zeilenabstand;
   final String title;
-  final Widget contentWidget;
+  final Function contentWidget;
   bool _showText = false;
-  HiddenText(this.schriftgroesse,this.zeilenabstand,this.title,this.contentWidget);
+  List<dynamic> callback_setState;
+  HiddenText(this.schriftgroesse,this.zeilenabstand,this.title,this.contentWidget, {this.database,this.callback_setState});
   @override
   _HiddenTextState createState() => _HiddenTextState();
 }
 
 class _HiddenTextState extends State<HiddenText> {
+  void cb() async {
+    try {
+      if (widget.database == null)
+        widget.database = DatabaseSpiele();
+      widget.schriftgroesse = await widget.database.getSchriftgroesse();
+      widget.zeilenabstand = await widget.database.getZeilenabstand();
+      setState(() {});
+    } catch (err) {}
+  }
+  @override
+  void initState() {
+    if(widget.callback_setState != null)
+      widget.callback_setState.add(cb);
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -483,7 +506,7 @@ class _HiddenTextState extends State<HiddenText> {
           onPressed: () => setState(() {widget._showText = !widget._showText;}),
         ),
         if(widget._showText ?? false)
-          widget.contentWidget,
+          widget.contentWidget(widget.schriftgroesse,widget.zeilenabstand),
         if(widget._showText ?? false)
           TextButton(child: Text(widget.title + ' einklappen'),
             onPressed: () => setState(() {widget._showText = !widget._showText;}),)
@@ -501,7 +524,7 @@ Was hat sich verändert und welche neuen Möglichkeiten habe ich? Das und noch v
 ''',
           textAlign: TextAlign.start,
           style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),
-        HiddenText(schriftgroesse,zeilenabstand,'Version 1.2.0',SelectableText('''
+        HiddenText(schriftgroesse,zeilenabstand,'Version 1.2.0',(double egal, double egal2)=>SelectableText('''
 - Du wirst nun nicht mehr beim Schließen des Bearbeitungsmodus' gewarnt, wenn du gar nichts verändert hast.
 
 - Die Suchfunktion unterstützt nun auch die Möglichkeit, die Anleitungen an sich durchforsten zu lassen.
@@ -509,7 +532,7 @@ Was hat sich verändert und welche neuen Möglichkeiten habe ich? Das und noch v
 - Zudem sollte die zum Suchen benötigte Zeit nun kürzer sein (Wozu studiert man denn Informatik im Nebenfach, wenn nicht, um Multithreading zu lernen?).''',
           textAlign: TextAlign.start,
           style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
-        HiddenText(schriftgroesse,zeilenabstand,'Version 1.1.4',SelectableText('''
+        HiddenText(schriftgroesse,zeilenabstand,'Version 1.1.4',(double egal, double egal2)=>SelectableText('''
 - Du fragst dich, warum du nicht mitbekommst, wenn eine neue Spielanleitung hinzugfügt wird? Das musst du ab sofort nicht mehr tun! Denn diese werden jetzt bei jedem Reload ganz oben in der Liste angezeigt!''',
           textAlign: TextAlign.start,
           style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
@@ -558,7 +581,7 @@ Hier findest Du ein kleines FAQ.
 ''',
           textAlign: TextAlign.start,
           style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),
-        HiddenText(schriftgroesse,zeilenabstand,'Suchfunktion',SelectableText('''
+        HiddenText(schriftgroesse,zeilenabstand,'Suchfunktion',(double egal, double egal2)=>SelectableText('''
 Wenn man auf der Hauptseite nach links wischt, kann man nach Spielen suchen.
  - Aber nicht nur die Suche nach dem Namen ist möglich. Nein, auch nach bestimmten Gruppenphasen, Spielkategorien, dem Alter usw. usf. kann man suchen. Selbst die Gruppengröße lässt sich eintragen!
  - Es werden nur die Spiele ausgegeben, die allen Suchkategorien gerecht werden, deren Felder nicht leer gelassen wurden.
@@ -569,13 +592,13 @@ Wenn man auf der Hauptseite nach links wischt, kann man nach Spielen suchen.
     Soll Joachim eine Möglichkeit schaffen, dass nur aus den gelikten Spielen (s.u.) Ergebnisse gezogen werden? Dann sag ihm das doch bitte :-)''',
           textAlign: TextAlign.start,
           style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
-        HiddenText(schriftgroesse,zeilenabstand,'Pinnen',SelectableText('''
+        HiddenText(schriftgroesse,zeilenabstand,'Pinnen',(double egal, double egal2)=>SelectableText('''
 Man kann ein Spiel an verschiedenen Stellen pinnen und auch wieder entpinnen (Herzen-Buttons).
 Der einzige Verwendungszweck ist, dass einem seine angepinnten Spiele zuoberst anzeigt werden.
 Mit dieser Funktion kann man sich Spiele vormerken, die man am nächsten Tag spielen will.''',
           textAlign: TextAlign.start,
           style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
-        HiddenText(schriftgroesse,zeilenabstand,'Synchronisierung mit der Cloud',SelectableText('''
+        HiddenText(schriftgroesse,zeilenabstand,'Synchronisierung mit der Cloud',(double egal, double egal2)=>SelectableText('''
 Die Daten zu den Spielen (nicht aber der Pinnzustand, der Zeilenabstand oder die Schriftgröße) werden in einer Cloud gespeichert.
 Dadurch können alle Teamer von Deinen neu hinzugefügten/bearbeiteten Spielanleitungen profitieren.
 Das heißt aber auch: Sei Dir bei einer Bearbeitung (s.u.) sicher, weil sie alle Teamer betreffen wird!
@@ -586,7 +609,7 @@ Nun aber zu der Funktionsweise:
     Wenn man diese typische Runterzieh-Aktualisierungs-Aktion auf der Startseite durchführt, werden die neuen und bearbeiteten Spiele direkt auf Dein Handy geladen!''',
           textAlign: TextAlign.start,
           style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
-        HiddenText(schriftgroesse,zeilenabstand,'Datenschutz & co',SelectableText('''
+        HiddenText(schriftgroesse,zeilenabstand,'Datenschutz & co',(double egal, double egal2)=>SelectableText('''
  - Das Cloudsystem Firebase ist von Google, also wahrscheinlich eine Datenkrake.
 Allerdings sind die Informationen über eure Endgeräte, die sich mit der Cloud verbinden, anonymisiert. Zudem benutzen auch professionelle Apps wie die Tageschau-App oder NINA Firebase.
  - Eventuelle Fehlermeldungen werden bei entsprechender Einstellung auch auf die Cloud hochgeladen, damit Joachim nachschauen kann, was ungefähr falsch lief. Er kann nur sehen, bei welcher Funktion (d.h. die Fehlerquelle) und um wie viel Uhr der Fehler auftrat sowie natürlich die Fehlermeldung selber.
@@ -594,7 +617,7 @@ Allerdings sind die Informationen über eure Endgeräte, die sich mit der Cloud 
  - Die Schriftgröße, der Zeilenabstand und die Pinnzustände werden nur auf Deinem Gerät gespeichert, d.h. auf diese Daten hat niemand Zugriff.''',
           textAlign: TextAlign.start,
           style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
-        HiddenText(schriftgroesse,zeilenabstand,'Neues Spiel hinzufügen',SelectableText('''
+        HiddenText(schriftgroesse,zeilenabstand,'Neues Spiel hinzufügen',(double egal, double egal2)=>SelectableText('''
 Auf der Hauptseite direkt unter der Schnellsuche befindet sich ein Button, mit dem man eine neue Spielanleitung erstellen kann.
 Aber Achtung:
  - Es ist möglich, einige Felder freizulassen. Dann werden diese Kategorien nicht angezeigt. Vorsicht: Bei den Zahlenfeldern bitte jeweils keines oder beide freilassen!
@@ -602,7 +625,7 @@ Aber Achtung:
  - Leider nur für Joki-Teamer.''',
           textAlign: TextAlign.start,
           style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
-        HiddenText(schriftgroesse,zeilenabstand,'Bearbeitungsmodus',SelectableText('''
+        HiddenText(schriftgroesse,zeilenabstand,'Bearbeitungsmodus',(double egal, double egal2)=>SelectableText('''
 Auf der Detailseite eines Spiels befindet sich in der oberen Leiste ein Stift. Mit diesem kann man die Spielanleitung (auch den Namen) bearbeiten.
 Doch Vorsicht:
  - Wenn Felder frei gelassen werden, werden die dazugehörigen ursprünglichen Daten gelöscht!
@@ -610,18 +633,18 @@ Doch Vorsicht:
  - Das Bestätigen der Änderungen nicht vergessen! Dazu rechts oben oder mittig unten das Häkchen drücken.''',
           textAlign: TextAlign.start,
           style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
-        HiddenText(schriftgroesse,zeilenabstand,'Löschen',SelectableText('''
+        HiddenText(schriftgroesse,zeilenabstand,'Löschen',(double egal, double egal2)=>SelectableText('''
 Die Löschfunktion ist deaktiviert.
 Stattdessen kann man die Spielanleitungen bearbeiten (s.o.).
 Wenn Du ein Spiel aus Versehen erstellt haben solltest und es gelöscht haben möchtest, kümmert sich Joachim gerne darum. Das sind nur ein paar Klicks, zeig' also keine Scheu, ihn zu kontaktieren!''',
           textAlign: TextAlign.start,
           style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
-        HiddenText(schriftgroesse,zeilenabstand,'Schwarzes Brett',SelectableText('''
+        HiddenText(schriftgroesse,zeilenabstand,'Schwarzes Brett',(double egal, double egal2)=>SelectableText('''
 Pinnwand für Teamer-Infos und -Termine.
 Nur für Joki-Teamer verfügbar. Dafür aktiviere bitte den Bearbeitungsmodus weiter oben auf dieser Seite.''',
           textAlign: TextAlign.start,
           style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
-        HiddenText(schriftgroesse,zeilenabstand,'Sonstiges',SelectableText('''
+        HiddenText(schriftgroesse,zeilenabstand,'Sonstiges',(double egal, double egal2)=>SelectableText('''
 Sorry, falls einige Textzeilen abgeschnitten sind bzw. seltsame Umbrüche haben (z.B. bei längeren einzeiligen Wörtern).
 Dann macht doch bitte Joachim darauf aufmerksam :)
 Ansonsten schafft oft das Querlegen des Handys Abhilfe.
