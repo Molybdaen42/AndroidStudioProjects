@@ -186,7 +186,7 @@ class _SettingsItemState extends State<SettingsItem> {
                                   child: () async =>
                                     SelectableText('Made by Joachim Roscher',
                                       textAlign: TextAlign.center,
-                                      style: TextStyle(fontSize: await widget.database.getSchriftgroesse(), height: _zeilenabstand)),
+                                      style: TextStyle(fontSize: await widget.database.getSchriftgroesse(), height: await widget.database.getZeilenabstand())),
                                   callback_setState: callback_setState,
                                 ),
                                 Link(url:'mailto:joachim.roscher@johannes-kirchengemeinde.de', text:'joachim.roscher@johannes-kirchengemeinde.de', database:widget.database),
@@ -194,7 +194,7 @@ class _SettingsItemState extends State<SettingsItem> {
                                   child: () async =>
                                     SelectableText('unter der Verwendung der Spieleliste der Joki-Teamerschaft.',
                                       textAlign: TextAlign.center,
-                                      style: TextStyle(fontSize: _schriftgroesse,height: _zeilenabstand)),
+                                      style: TextStyle(fontSize: await widget.database.getSchriftgroesse(),height: await widget.database.getZeilenabstand())),
                                   callback_setState: callback_setState,
                                 ),
                                 FutureBuilder(
