@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:jokispieleapp/tic-tac-toe/ttt_main.dart';
 import 'database.dart';
 import 'herbert_minispiel.dart';
 import 'add.dart';
@@ -47,7 +48,20 @@ class Herbert {
                             },
                           ),
                           TextButton(
-                            child: Text('Ich werfe einen Pokeball auf ihn.',style: TextStyle(color: Colors.red)),
+                            child: Text('Oder lieber Tic-Tac-Toe?',style: TextStyle(color: Colors.blueAccent)),
+                            onPressed: () {
+                              try{
+                                Navigator.pop(context);
+                                Navigator.push<Widget>(
+                                    context,
+                                    MaterialPageRoute<Widget>(
+                                        builder: (BuildContext context) =>
+                                            TicTacToe(database: _database)));
+                              }catch(err){_database.sendError(err.toString()+'\n in herbert_easteregg > Flatbutton(Pokeball) > Flatbutton(AddSpiel)');}
+                            },
+                          ),
+                          TextButton(
+                            child: Text('Ich werfe einen Pokeball auf ihn.',style: TextStyle(color: Colors.deepOrangeAccent)),
                             onPressed: () {
                               try{
                                 Navigator.pop(context);
