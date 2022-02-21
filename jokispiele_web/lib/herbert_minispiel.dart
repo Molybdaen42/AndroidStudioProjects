@@ -7,7 +7,7 @@ bool weiter;
 Map<String,bool> antworten = {};
 
 ///Quiz
-void herbertMinispiel(final DatabaseSpiele database, BuildContext context) async {
+Future<void> herbertMinispiel(final DatabaseSpiele database, BuildContext context) async {
   try {
     //random Frage aussuchen
     //Wie viele Spiele in dieser Kartei haben mich im Namen?
@@ -18,28 +18,17 @@ void herbertMinispiel(final DatabaseSpiele database, BuildContext context) async
     //Welches Geräusch entsteht, wenn du mich drückst? -> Werwolf, Katze oder Blauwal
     //herbert: JUCHU!
 
-    //Frage - richtige Antworten - falsche Antworten
-    final List<List<List<String>>> fragen = [
-      [['Wem habt ihr mich zu verdanken?'], ['Dennis'], ['Inge', 'Rainer']],
-      [
-        ['Welches Geräusch entsteht, wenn du mich drückst?'],
-        ['Werwolf'],
-        ['Katze', 'Blauwal']
-      ],
-      [
-        ['Welche der folgenden Kirchen gehören zu unserem Kirchenkreis?'],
-        ['Joki', 'Thomaskirchengemeinde'],
-        ['KJA Wuppertal', 'Blauwal']
-      ],
-    ];
+    //{Frage: {richtige Antworten : true, falsche Antworten : false}}
+    final Map<String,dynamic> fragen = await database.getQuizfragen(); // dynamic = Map<String,bool>
 
-    List<int> nrList = []; //Anzahl der Fragen
+    /*List<int> nrList = []; //Anzahl der Fragen
     for (int i = 0; i < fragen.length; i++)
       nrList.add(i);
     nrList.shuffle();
 
     for (int nr in nrList) {
-      weiter = false;
+      weiter = false;*/
+      int nr = Random().nextInt(fragen.length);
       await showDialog<void>(
           context: context,
           builder: (BuildContext context) {
@@ -78,7 +67,7 @@ void herbertMinispiel(final DatabaseSpiele database, BuildContext context) async
               buttons.shuffle();
 
               buttons.add(
-                  ElevatedButton(child: Text('bestätigen'), onPressed: () {
+                  ElevatedButton(child: Text('bestätigen'), onPressed: () async {
                     bool bestanden = true;
                     antworten.forEach((key, value) {
                       if ((value && !richtigeAntworten.contains(key)) ||
@@ -86,9 +75,9 @@ void herbertMinispiel(final DatabaseSpiele database, BuildContext context) async
                         bestanden = false;
                     });
                     if (bestanden)
-                      richtig(context);
+                      await richtig(context);
                     else
-                      falsch(context);
+                      await (context);
                   }));
             }
             return AlertDialog(
@@ -104,12 +93,12 @@ void herbertMinispiel(final DatabaseSpiele database, BuildContext context) async
                       Column(children: buttons),
                     ]));
           });
-      for (int i = 0; i < 999999 && !(weiter ?? true); i++) {
+      /*for (int i = 0; i < 999999 && !(weiter ?? true); i++) {
         await Future.delayed(Duration(milliseconds: 100));
       }
       if (!(weiter ?? true)) //wenn die Zeit durchgelaufen ist
         Navigator.pop(context);
-    }
+    }*/
   }catch(err){
     if(err.toString() != "Looking up a deactivated widget's ancestor is unsafe.\nAt this point the state of the widget's element tree is no longer stable.\nTo safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method."
      && err.toString() != "Null check operator used on a null value")
@@ -117,7 +106,7 @@ void herbertMinispiel(final DatabaseSpiele database, BuildContext context) async
   }
 }
 
-void richtig(BuildContext context) async {
+Future<void> richtig(BuildContext context) async {
   Navigator.pop(context);
   await showDialog<void>(
     context: context,
@@ -132,7 +121,7 @@ void richtig(BuildContext context) async {
   );
   weiter = true;
 }
-void falsch(BuildContext context) async{
+Future<void> falsch(BuildContext context) async{
   Navigator.pop(context);
   await showDialog<void>(
     context: context,

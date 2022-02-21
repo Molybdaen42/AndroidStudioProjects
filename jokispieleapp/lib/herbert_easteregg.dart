@@ -40,11 +40,16 @@ class Herbert {
                         content: Column(children: [
                           TextButton(
                             child: Text('Lass uns ein Quiz veranstalten!',style: TextStyle(color: Colors.green)),
-                            onPressed: () {
+                            onPressed: () async {
                               try{
                                 Navigator.pop(context);
-                                herbertMinispiel(_database,context);
-                              }catch(err){_database.sendError(err.toString()+'\n in herbert_easteregg > Flatbutton(Pokeball) > Flatbutton(AddSpiel)');}
+                                await herbertMinispiel(_database, context);
+                              }catch(err){
+                                if(err.toString() == "Looking up a deactivated widget's ancestor is unsafe.\nAt this point the state of the widget's element tree is no longer stable.\nTo safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.")
+                                  herbertMinispiel(_database, context);
+                                else
+                                  _database.sendError(err.toString()+'\n in herbert_easteregg > Flatbutton(Quiz))');
+                              }
                             },
                           ),
                           TextButton(
@@ -57,7 +62,7 @@ class Herbert {
                                     MaterialPageRoute<Widget>(
                                         builder: (BuildContext context) =>
                                             TicTacToe()));
-                              }catch(err){_database.sendError(err.toString()+'\n in herbert_easteregg > Flatbutton(Pokeball) > Flatbutton(AddSpiel)');}
+                              }catch(err){_database.sendError(err.toString()+'\n in herbert_easteregg > Flatbutton(Tic-Tac-Toe)');}
                             },
                           ),
                           TextButton(

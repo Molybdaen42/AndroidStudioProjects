@@ -327,6 +327,17 @@ class DatabaseSpiele {
     }
   }
 
+  ///Die Fragen aus dem Herbert-Quiz. return Future<Map<String,Map<String,bool>>>
+  Future<Map<String,dynamic>> getQuizfragen() async {
+    try{
+      Map<String,dynamic> data = await FirebaseFirestore.instance.collection('Quiz').doc('Fragen').get(GetOptions(source: Source.serverAndCache)).then((DocumentSnapshot docSnap) => docSnap.data() as Map<String,dynamic>);
+      return data;
+    }catch(err){
+      sendError(err.toString()+'\n in database > getQuizfragen()');
+      return {};
+    }
+  }
+
   ///Gibt den Status des Like-Zustandes des gewählten Spiels zurück
   Future<bool> isPinned(String key) async {
     try{
