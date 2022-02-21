@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'database.dart';
 import 'herbert_minispiel.dart';
 import 'add.dart';
+import 'tic-tac-toe/ttt_main.dart';
 
 class Herbert {
   DatabaseSpiele _database;
@@ -43,6 +44,19 @@ class Herbert {
                               try{
                                 Navigator.pop(context);
                                 herbertMinispiel(_database,context);
+                              }catch(err){_database.sendError(err.toString()+'\n in herbert_easteregg > Flatbutton(Pokeball) > Flatbutton(AddSpiel)');}
+                            },
+                          ),
+                          TextButton(
+                            child: Text('Oder lieber Tic-Tac-Toe?',style: TextStyle(color: Colors.blueAccent)),
+                            onPressed: () {
+                              try{
+                                Navigator.pop(context);
+                                Navigator.push<Widget>(
+                                    context,
+                                    MaterialPageRoute<Widget>(
+                                        builder: (BuildContext context) =>
+                                            TicTacToe()));
                               }catch(err){_database.sendError(err.toString()+'\n in herbert_easteregg > Flatbutton(Pokeball) > Flatbutton(AddSpiel)');}
                             },
                           ),

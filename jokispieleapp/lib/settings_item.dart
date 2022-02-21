@@ -565,7 +565,9 @@ Was hat sich verändert und welche neuen Möglichkeiten habe ich? Das und noch v
 
 - Die Suchfunktion unterstützt nun auch die Möglichkeit, die Anleitungen an sich durchforsten zu lassen.
 
-- Zudem sollte die zum Suchen benötigte Zeit nun kürzer sein (Wozu studiert man denn Informatik im Nebenfach, wenn nicht, um Multithreading zu lernen?).''',
+- Zudem sollte die zum Suchen benötigte Zeit nun kürzer sein (Wozu studiert man denn Informatik im Nebenfach, wenn nicht, um Multithreading zu lernen?).
+
+- Im Herbert'schen Easteregg kann man nun gegen ihn Tic-Tac-Toe spielen.''',
         textAlign: TextAlign.start,
         style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
       HiddenText(schriftgroesse,zeilenabstand,'Version 1.1.4',(double egal, double egal2)=>SelectableText('''
@@ -692,7 +694,8 @@ Rückmeldungen, Bugreports, Verbesserungsvorschläge etc. sind wirklich gerne ge
 
 
 Du-Weißt-Schon-Wer:
-Begib dich auf die Suche nach einem schweinischen Easter Egg...''',
+Begib dich auf die Suche nach einem schweinischen Easter Egg...
+Tipp: Halte eine paar Knöpfe gedrückt =)''',
       textAlign: TextAlign.start,
       style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
     ]
