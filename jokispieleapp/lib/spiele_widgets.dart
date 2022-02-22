@@ -32,7 +32,7 @@ class Spielewidgetliste extends StatefulWidget {
                 'Ziehen, um die Spiele zu laden.\nWenn das nicht hilft, kannst Du dich gerne an Joachim wenden (joachim_roscher@gmx.de) ...'))
           ];
         }
-        //await ScreenKeepOn.turnOn(true); //Bildschirm bleibt an. Wegen web ausgeklammert
+        //await ScreenKeepOn.turnOn(true); //Bildschirm bleibt an.
       }else if (spieleliste == null)
         await updateSpieleliste();
 
@@ -145,7 +145,7 @@ class _SpielewidgetlisteState extends State<Spielewidgetliste> {
 
                   Container(width: 10,),
 
-                  // Randomize die Spieleliste
+                  // Randomisiere die Spieleliste
                   IconButton(
                     tooltip: 'Zufällige Reihenfolge',
                     icon: Icon(Icons.wifi_protected_setup),

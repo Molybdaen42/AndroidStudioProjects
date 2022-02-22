@@ -1,6 +1,5 @@
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-
 import 'database.dart';
 
 bool isEqual(List<dynamic> a, List<dynamic> b){
@@ -14,6 +13,15 @@ bool isEqual(List<dynamic> a, List<dynamic> b){
     }
     return true;
   }catch(err){DatabaseSpiele().sendError(err.toString()+'\n in zeug > isEqual()');return false;}
+}
+
+bool isHandy(){
+  try {
+    return defaultTargetPlatform == TargetPlatform.iOS || defaultTargetPlatform == TargetPlatform.android; //oder alternativ MediaQuery.of(context).size.shortestSide < 600, um zu checken, ob es sich um ein handyähnliches Format handelt
+  } catch(err) {
+    DatabaseSpiele().sendError(err.toString()+'\n in zeug > isEqual()');
+    return false;
+  }
 }
 
 class RoundButton extends StatelessWidget {

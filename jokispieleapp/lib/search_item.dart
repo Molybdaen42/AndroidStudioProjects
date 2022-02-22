@@ -195,10 +195,7 @@ class _BoolSearchItemState extends State<BoolSearchItem> {
         widget._ddbsi = DropdownButtonSearchItem(widget._database,widget._labelname,['<keine Auswahl>','ja','nein']);
         return widget._ddbsi;
       } else { // kein tristate
-        return ListTile(
-          leading: Text(widget._labelname),
-          trailing: Checkbox(value: widget.result, onChanged: update),
-        );
+        return CheckboxListTile(value: widget.result ?? false, onChanged: update, tristate: false, title: Text(widget._labelname),);
       }
     }catch(err){
       widget._database.sendError(err.toString()+'\n in search_item > BoolSearchItem > build()');

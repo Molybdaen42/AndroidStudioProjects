@@ -1,15 +1,19 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:jokispieleapp/querkant_swipebuttons.dart';
 import 'database.dart';
 import 'herbert_progress_indicator.dart';
 import 'note_item.dart';
 import 'add_note.dart';
+import 'settings_item.dart';
+import 'zeug.dart';
 
 ///quasi Suche nach den Favoriten
 class SchwarzesBrett extends StatefulWidget {
   final DatabaseSpiele database;
-  final pop, wipeLeft;
-  SchwarzesBrett(this.database,this.pop,this.wipeLeft);
+  final pop, wipeLeft, toggleDarkMode;
+  SchwarzesBrett(this.database,this.pop,this.wipeLeft,this.toggleDarkMode);
   @override
   _SchwarzesBrettState createState() => _SchwarzesBrettState();
 }
@@ -23,7 +27,22 @@ class _SchwarzesBrettState extends State<SchwarzesBrett> {
         dates = await widget.database.getDatesOfNotes() ?? {};
       }else{
         await showDialog(context: context, builder: (BuildContext context) =>
-            AlertDialog(title: const Text('Beschränkter Zugriff'), content: const Text('Bitte aktiviere den Bearbeitungsmodus in den Einstellungen oben rechts, um das Schwarze Brett zu besuchen.')));
+            AlertDialog(
+              title: const Text('Beschränkter Zugriff'),
+              content: Text('Bitte aktiviere den Bearbeitungsmodus in den Einstellungen, um das Schwarze Brett zu besuchen.'),
+              actionsAlignment: MainAxisAlignment.spaceEvenly,
+              actions: [
+                TextButton(child: const Text('Zurück'),onPressed: () => Navigator.pop(context)),
+                TextButton(child: const Text('Zu den Einstellungen'),onPressed: () {
+                  Navigator.pop(context);
+                  Navigator.push<Widget>(
+                      context,
+                      MaterialPageRoute<Widget>(
+                          builder: (BuildContext context) =>
+                              SettingsItem(widget.database,widget.toggleDarkMode,)));
+                }),
+              ],
+            ));
         widget.pop();
       }
     }catch(err){widget.database.sendError(err.toString()+'\n in favorites > updateNotes()');}
@@ -93,7 +112,7 @@ class _SchwarzesBrettState extends State<SchwarzesBrett> {
                 );
                 return LayoutBuilder(
                   builder: (BuildContext context, BoxConstraints boxConstraints) =>
-                  boxConstraints.maxHeight >= boxConstraints.maxWidth //Hochformat
+                  isHandy() //Handyformat
                     ? content
                     : SwipeButton(
                         child: content,

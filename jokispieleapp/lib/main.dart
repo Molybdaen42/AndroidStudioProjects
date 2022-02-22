@@ -90,7 +90,7 @@ class _JokiSpieleappState extends State<JokiSpieleapp> {
         children: [
           WillPopScope(onWillPop: () {widget._pageController.jumpToPage(1); return Future.value(false);},child: Search(swipeRight)),//nach links wischen
           Spiele(toggleDarkMode: toggleDarkMode, swipeLeft: swipeLeft, swipeRight: swipeRight),
-          WillPopScope(onWillPop: () {widget._pageController.jumpToPage(1); return Future.value(false);},child: SchwarzesBrett(DatabaseSpiele(),() => {widget._pageController.jumpToPage(1)}, swipeLeft)),//nach rechts wischen;
+          WillPopScope(onWillPop: () {widget._pageController.jumpToPage(1); return Future.value(false);},child: SchwarzesBrett(DatabaseSpiele(),() => {widget._pageController.jumpToPage(1)}, swipeLeft, toggleDarkMode)),//nach rechts wischen;
         ],
       ),
     );

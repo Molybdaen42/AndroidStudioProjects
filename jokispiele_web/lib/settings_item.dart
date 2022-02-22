@@ -540,7 +540,9 @@ Was hat sich verändert und welche neuen Möglichkeiten habe ich? Das und noch v
 
 - Zudem sollte die zum Suchen benötigte Zeit nun kürzer sein (Wozu studiert man denn Informatik im Nebenfach, wenn nicht, um Multithreading zu lernen?).
 
-- Im Herbert'schen Easteregg kann man nun gegen ihn Tic-Tac-Toe spielen.''',
+- Im Herbert'schen Easteregg kann man nun gegen ihn Tic-Tac-Toe spielen.
+
+- Auf der Startseite kann man sich nun die Anleitungen in einer zufälligen Reihenfolge anzeigen lassen.''',
           textAlign: TextAlign.start,
           style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
         HiddenText(schriftgroesse,zeilenabstand,'Version 1.1.4',(double egal, double egal2)=>SelectableText('''

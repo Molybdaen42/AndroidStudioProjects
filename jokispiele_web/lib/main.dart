@@ -17,6 +17,7 @@ import 'database.dart';
 import 'search.dart';
 import 'settings_item.dart';
 import 'spiele_widgets.dart';
+import 'zeug.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -82,7 +83,7 @@ class _JokiSpieleappState extends State<JokiSpieleapp> {
         children: [
           WillPopScope(onWillPop: () {widget._pageController.jumpToPage(1); return Future.value(false);},child: Search(swipeRight)),//nach links wischen
           Spiele(toggleDarkMode: toggleDarkMode, swipeLeft: swipeLeft, swipeRight: swipeRight),
-          WillPopScope(onWillPop: () {widget._pageController.jumpToPage(1); return Future.value(false);},child: SchwarzesBrett(DatabaseSpiele(),() => {widget._pageController.jumpToPage(1)}, swipeLeft)),//nach rechts wischen;
+          WillPopScope(onWillPop: () {widget._pageController.jumpToPage(1); return Future.value(false);},child: SchwarzesBrett(DatabaseSpiele(),() => {widget._pageController.jumpToPage(1)}, swipeLeft, toggleDarkMode)),//nach rechts wischen;
         ],
       ),
     );
@@ -206,7 +207,8 @@ Psst: Es gibt ein kleines schweinisches Easter-Egg... ;-)'''
               _heightOfGrid = boxConstraints.maxWidth * 0.46875 + 25; //17.75;
               _startseitencontroller.dispose();
               _startseitencontroller = ScrollController(initialScrollOffset: 1);
-              if(MediaQuery.of(context).size.aspectRatio < 1){ //if (width < height) // Hochformat
+
+              if(isHandy() /*MediaQuery.of(context).size.shortestSide < 600*/){ // Handyformat
                 hochkant = true;
                 spieleWidgets = Spielewidgetliste(hochkant,_heightOfGrid,_controller,_startseitencontroller,database);
                 return Scrollbar(
@@ -221,7 +223,7 @@ Psst: Es gibt ein kleines schweinisches Easter-Egg... ;-)'''
                     ),
                   ),
                 );
-              }else{ //Querformat (z.B. wenn auf PC-Bildschirm)
+              }else{ //größeres Format als ein Handy (z.B. wenn auf PC-Bildschirm)
                 hochkant = false;
                 spieleWidgets = Spielewidgetliste(hochkant,_heightOfGrid,_controller,_startseitencontroller,database);
                 return SwipeButton(

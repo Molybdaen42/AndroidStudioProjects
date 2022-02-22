@@ -1,10 +1,13 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:jokispieleapp/infotext.dart';
-import 'package:jokispieleapp/querkant_swipebuttons.dart';
+import 'infotext.dart';
+import 'querkant_swipebuttons.dart';
 import 'herbert_progress_indicator.dart';
 import 'search_item.dart';
 import 'database.dart';
 import 'spiel_item.dart';
+import 'zeug.dart';
 
 class Search extends StatefulWidget {
   final DatabaseSpiele database = DatabaseSpiele();
@@ -144,7 +147,8 @@ Soll Joachim eine Möglichkeit schaffen, dass nur aus den gelikten Spielen (s.u.
               );
               return LayoutBuilder(
                 builder: (BuildContext context, BoxConstraints boxConstraints) =>
-                  boxConstraints.maxHeight >= boxConstraints.maxWidth //Hochformat
+                  // The equivalent of the "smallestWidth" qualifier on Android.
+                  isHandy() //Handyformat
                     ? content
                     : SwipeButton(
                         child: content,
