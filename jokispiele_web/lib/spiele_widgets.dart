@@ -111,17 +111,18 @@ class _SpielewidgetlisteState extends State<Spielewidgetliste> {
               filled: true,
               labelText: 'schnelle Suche 🔍',
               suffixIcon: IconButton( //zum Löschen des Suchtextes
-                onPressed: () {
+                icon: Icon(Icons.clear),
+                onPressed: () async {
                   FocusScope.of(this.context).unfocus();
                   widget._controller.clear();
-                  widget.updateSpieleliste().then((value) => {if (widget.hochkant ?? true) widget._startseitencontroller.jumpTo(1)});
+                  await widget.updateSpieleliste().then((value) => {if (widget.hochkant ?? true) widget._startseitencontroller.jumpTo(1)});
                 },
-                icon: Icon(Icons.clear),
               ),
             ),
             keyboardType: TextInputType.text,
-            onChanged: (String value) {
-              widget.updateSpieleliste().then((value) => {if (widget.hochkant ?? true) widget._startseitencontroller.jumpTo(widget._heightOfGrid)});
+            onChanged: (String value) async {
+              await widget.updateSpieleliste().then((value) => {if (widget.hochkant ?? true) widget._startseitencontroller.jumpTo(widget._heightOfGrid)});
+              setState(() {});
             },
             onFieldSubmitted: (String value) => {if (widget.hochkant ?? true) widget._startseitencontroller.jumpTo(1)},
             onTap: () => {if (widget.hochkant ?? true) widget._startseitencontroller.jumpTo(widget._heightOfGrid)},

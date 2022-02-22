@@ -158,10 +158,10 @@ class _SettingsItemState extends State<SettingsItem> {
                                 const Divider(
                                     height: 40,
                                     thickness: 2),*/
-                                ScreenKeepOnSwitch(widget.database),
+                                /*ScreenKeepOnSwitch(widget.database),
                                 const Divider(
                                     height: 40,
-                                    thickness: 2),
+                                    thickness: 2),*/
                                 FehlerSwitch(widget.database),
                                 const Divider(
                                     height: 40,

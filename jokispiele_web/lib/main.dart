@@ -105,7 +105,7 @@ class Spiele extends StatefulWidget {
 class _SpieleState extends State<Spiele> with WidgetsBindingObserver {
   final DatabaseSpiele database = DatabaseSpiele();
   double _heightOfGrid;
-  final ScrollController _startseitencontroller = ScrollController(initialScrollOffset: 1);
+  ScrollController _startseitencontroller = ScrollController(initialScrollOffset: 1);
   final TextEditingController _controller = TextEditingController();//zum Löschen des Suchtextes benötigt
   bool hochkant = true;
   Spielewidgetliste spieleWidgets;
@@ -202,9 +202,11 @@ Psst: Es gibt ein kleines schweinisches Easter-Egg... ;-)'''
         },
         child: LayoutBuilder(
             builder: (BuildContext context, BoxConstraints boxConstraints) {
+              _heightOfGrid = boxConstraints.maxWidth * 0.46875 + 25; //17.75;
+              _startseitencontroller.dispose();
+              _startseitencontroller = ScrollController(initialScrollOffset: 1);
               if(MediaQuery.of(context).size.aspectRatio < 1){ //if (width < height) // Hochformat
                 hochkant = true;
-                _heightOfGrid = boxConstraints.maxWidth * 0.46875 + 25; //17.75;
                 spieleWidgets = Spielewidgetliste(hochkant,_heightOfGrid,_controller,_startseitencontroller,database);
                 return Scrollbar(
                   child: SingleChildScrollView(
@@ -214,7 +216,7 @@ Psst: Es gibt ein kleines schweinisches Easter-Egg... ;-)'''
                       children: [SizedBox(child: WidgetGrid(4), height: _heightOfGrid),
                         Container(height: 10),
                         spieleWidgets,
-                        Container(height: 500)],
+                        Container(height: boxConstraints.maxHeight-60)],
                     ),
                   ),
                 );
@@ -230,7 +232,6 @@ Psst: Es gibt ein kleines schweinisches Easter-Egg... ;-)'''
                     children: [
                       Scrollbar(
                         child: SingleChildScrollView(
-                          controller: _startseitencontroller,
                           physics: const AlwaysScrollableScrollPhysics(),
                           child: Row(
                             children: <Widget>[

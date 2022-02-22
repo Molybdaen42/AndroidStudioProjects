@@ -114,7 +114,7 @@ class _SpieleState extends State<Spiele> with WidgetsBindingObserver {
   final DatabaseSpiele database = DatabaseSpiele();
   List<String> spieleliste;
   double _heightOfGrid;
-  final ScrollController _startseitencontroller = ScrollController();
+  ScrollController _startseitencontroller = ScrollController();
   final TextEditingController _controller = TextEditingController();//zum Löschen des Suchtextes benötigt
   bool editingAllowed = false;
   Spielewidgetliste spieleWidgets;
@@ -180,9 +180,11 @@ class _SpieleState extends State<Spiele> with WidgetsBindingObserver {
         child: LayoutBuilder(
           builder: (BuildContext context, BoxConstraints boxConstraints) {
             bool darkmode = Theme.of(context).brightness == Brightness.dark;
+            _heightOfGrid = boxConstraints.maxWidth * 0.46875 + 25; //17.75;
+            _startseitencontroller.dispose();
+            _startseitencontroller = ScrollController(initialScrollOffset: 1);
             if(MediaQuery.of(context).size.aspectRatio < 1){ //if (width < height) // Hochformat
               bool hochkant = true;
-              _heightOfGrid = boxConstraints.maxWidth * 0.46875 + 25; //17.75;
               spieleWidgets = Spielewidgetliste(hochkant,_heightOfGrid,_controller,_startseitencontroller,database);
               return Scrollbar(
                 child: SingleChildScrollView(
@@ -192,20 +194,18 @@ class _SpieleState extends State<Spiele> with WidgetsBindingObserver {
                     children: [SizedBox(child: WidgetGrid(4,darkmode), height: _heightOfGrid),
                       Container(height: 10),
                       spieleWidgets,
-                      Container(height: 500)],
+                      Container(height: boxConstraints.maxHeight-60)],
                   ),
                 ),
               );
             }else{ //Querformat
               bool hochkant = false;
-              _heightOfGrid = boxConstraints.maxWidth * 0.46875 + 25; //17.75;
               spieleWidgets = Spielewidgetliste(hochkant,_heightOfGrid,_controller,_startseitencontroller,database);
               return Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Scrollbar(
                     child: SingleChildScrollView(
-                      controller: _startseitencontroller,
                       physics: const AlwaysScrollableScrollPhysics(),
                       child: Row(
                         children: <Widget>[
