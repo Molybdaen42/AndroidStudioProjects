@@ -158,7 +158,7 @@ Und auf der rechten Seite findest Du das schwarze Brett der Joki-Teamerschaft!
 
 Der Dark Mode ist voreingestellt. In den Einstellungen kannst Du ihn ausstellen, wenn Du lieber auf der hellen Seite des Lebens lebst.
 
-Alle weiteren Infos befinden sich im FAQ auf der Einstellungsseite. 
+Alle weiteren Infos befinden sich in den FAQ auf der Einstellungsseite. 
 
 Psst: Es gibt ein kleines schweinisches Easter-Egg... ;-)'''
                             ),
@@ -174,6 +174,7 @@ Psst: Es gibt ein kleines schweinisches Easter-Egg... ;-)'''
         ),
         actions: <Widget>[
           IconButton(
+              tooltip: 'Einstellungen',
               icon: const Icon(Icons.settings),
               onPressed: () {
                 try{

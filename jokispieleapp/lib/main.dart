@@ -150,6 +150,7 @@ class _SpieleState extends State<Spiele> with WidgetsBindingObserver {
         ),
         actions: <Widget>[
           IconButton(
+            tooltip: 'Einstellungen',
               icon: const Icon(Icons.settings),
               onPressed: () {
                 try{

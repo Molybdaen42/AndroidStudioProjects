@@ -3,12 +3,14 @@ import 'package:jokispieleapp/database.dart';
 
 ///Info-Button, der einen Dialog mit dem infoText öffnet
 class InfotextButton extends StatelessWidget {
-  final String labelname, infoText;
-  InfotextButton(this.labelname,this.infoText);
+  final String labelname, infoText, tooltip;
+  InfotextButton(this.labelname,this.infoText, {this.tooltip='Was muss ich hier machen?'});
   @override
   Widget build(BuildContext context) {
     try {
-      return IconButton(iconSize: 20,
+      return IconButton(
+        tooltip: tooltip,
+        iconSize: 20,
         icon: Icon(Icons.info_outline, color: Theme
             .of(context)
             .brightness == Brightness.dark ? Colors.indigo[300] : Colors

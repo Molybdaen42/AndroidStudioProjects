@@ -72,6 +72,7 @@ class _SpielItemState extends State<SpielItem> {
                     );
                   else
                     return IconButton(
+                      tooltip: 'Anpinnen',
                       onPressed: () => togglePinned(),
                       icon: widget.pinned
                           ? Icon(Icons.push_pin, color: Colors.orangeAccent)

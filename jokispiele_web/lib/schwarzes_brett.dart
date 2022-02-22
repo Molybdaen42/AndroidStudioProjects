@@ -60,7 +60,7 @@ class _SchwarzesBrettState extends State<SchwarzesBrett> {
             children: [TextButton(child: Text(' <- Startseite',style: TextStyle(color: Colors.white)), onPressed: widget.wipeLeft,)],
             mainAxisSize: MainAxisSize.max,mainAxisAlignment: MainAxisAlignment.start)),
       ),
-      floatingActionButton: IconButton(icon: Icon(Icons.add_circle_outline_rounded), iconSize: 50,
+      floatingActionButton: IconButton(tooltip: 'Neue Notiz anheften',icon: Icon(Icons.add_circle_outline_rounded), iconSize: 50,
           color: Theme.of(context).brightness == Brightness.dark ? Colors.white70 : Colors.deepOrangeAccent,
           onPressed: addNote), //FloatingActionButtons sind weird, daher IconButton zum Hinzufügen einer neuen Notiz
       body: RefreshIndicator(

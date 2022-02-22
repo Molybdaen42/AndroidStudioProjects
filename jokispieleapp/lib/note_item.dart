@@ -122,8 +122,8 @@ class _DetailsState extends State<Details> {
         backgroundColor: Colors.black38,
         title: Text('Schwarzes Brett'),
         actions: [
-          IconButton(icon: Icon(Icons.edit), color: Colors.grey, onPressed: editNote),
-          IconButton(icon: Icon(Icons.delete_forever), color: Colors.grey, onPressed: deleteNote),
+          IconButton(tooltip: 'Bearbeiten',icon: Icon(Icons.edit), color: Colors.grey, onPressed: editNote),
+          IconButton(tooltip: 'Löschen',icon: Icon(Icons.delete_forever), color: Colors.grey, onPressed: deleteNote),
         ],
       ),
       body: Scrollbar(

@@ -102,12 +102,13 @@ class _DetailScreenState extends State<DetailScreen> {
                 return Row(
                   children: [
                     PinnedIcon(widget.database,widget.title,widget.pinned,(bool newPinned) => {widget.pinned = newPinned}),
-                    IconButton(icon: const Text('aA',style: TextStyle(fontSize: 18),),
+                    IconButton(tooltip: 'Schriftgröße ändern',icon: const Text('aA',style: TextStyle(fontSize: 18),),
                       onPressed: () async {
                         await widget.database.setNextSchriftgroesse();
                         setState(() {});
                       },),
                     widget.editable ? IconButton(//Edit-Button
+                      tooltip: 'Bearbeiten',
                       icon: Icon(Icons.edit, color: Colors.white70),
                       onPressed: () {
                         try{
@@ -129,6 +130,7 @@ class _DetailScreenState extends State<DetailScreen> {
           },
         ),
         IconButton(//Share-Button
+          tooltip: 'Teilen',
           onPressed: () {
             try{
               ShareSpiel().shareSpiel(widget.database,widget.title,
@@ -385,6 +387,7 @@ class _PinnedIconState extends State<PinnedIcon> {
   @override
   Widget build(BuildContext context) {
     return IconButton(
+      tooltip: 'Anpinnen',
       icon: widget.pinned
           ? Icon(Icons.push_pin, color: Colors.orangeAccent)
           : Icon(Icons.push_pin_outlined, color: Colors.white70),

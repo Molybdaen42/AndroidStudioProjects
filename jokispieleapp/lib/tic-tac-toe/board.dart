@@ -99,10 +99,10 @@ class _FieldState extends State<Field> {
   @override
   Widget build(BuildContext context) {
     try{
-      Icon icon;
+      Widget icon;
       switch(widget.value){
         case 0: //noch nicht besetzt
-          icon = Icon(IconData(0));
+          icon = Container();
           break;
         case 1: //Player 1
           icon = Icon(Icons.clear_outlined,/*color: Color.fromRGBO(0xA8,0xA4,0x14,1)*/);

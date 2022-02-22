@@ -53,6 +53,7 @@ Soll Joachim eine Möglichkeit schaffen, dass nur aus den gelikten Spielen (s.u.
           backgroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.indigo[900] : Colors.blue[700],
           actions: <Widget>[
             IconButton(
+              tooltip: 'Suchen',
               icon: Icon(Icons.search),
               onPressed: () {
                 try{
@@ -114,7 +115,9 @@ Soll Joachim eine Möglichkeit schaffen, dass nur aus den gelikten Spielen (s.u.
                         materialien,
                         //religioes,
                         IconButton(
+                          tooltip: 'Suchen',
                           iconSize: 60,
+                          icon: Icon(Icons.search,color: Theme.of(context).textTheme.bodyText2.color,),
                           onPressed: () {
                             FocusScope.of(context).unfocus();
                             Navigator.push<Widget>(
@@ -133,7 +136,6 @@ Soll Joachim eine Möglichkeit schaffen, dass nur aus den gelikten Spielen (s.u.
                                             materialien.getOutput(),
                                             titel: 'Gefundene Spiele')));
                           },
-                          icon: Icon(Icons.search,color: Theme.of(context).textTheme.bodyText2.color,),
                         ),
                       ],
                     ),

@@ -174,7 +174,9 @@ class _AddSpielState extends State<AddSpiel> {
       onWillPop: _requestPop,// wenn die Seite verlassen wird
       child: Scaffold(
         appBar: AppBar(
-          leading: IconButton(icon: Icon(Icons.clear),
+          leading: IconButton(
+            tooltip: 'Abbrechen',
+            icon: Icon(Icons.clear),
             onPressed: () async {
               if(await _requestPop())
                 Navigator.pop(context);
@@ -184,6 +186,7 @@ class _AddSpielState extends State<AddSpiel> {
           actions: <Widget>[
             Builder(builder: (BuildContext context) =>
               IconButton(
+                tooltip: 'Fertig',
                 icon: Icon(Icons.done),
                 onPressed: () => speichern(context),
             )),
@@ -263,6 +266,7 @@ class _AddSpielState extends State<AddSpiel> {
                                 const Divider(height: 20),
                                 skizze ?? Container(),
                                 IconButton(
+                                  tooltip: 'Fertig',
                                   icon: Icon(Icons.done,color: Theme.of(context).textTheme.bodyText2.color),
                                   iconSize: 60,
                                   onPressed: () => speichern(context),
