@@ -43,40 +43,43 @@ class _DetailScreenState extends State<DetailScreen> {
   ///initialisiert den ganzen Rest
   Future<void> initData() async{
     try {
-      widget.schriftgroesse = await widget.database.getSchriftgroesse() ?? 16;
-      widget.zeilenabstand = await widget.database.getZeilenabstand() ?? 1.5;
+      List<String> gruppenphase, spielkategorie;
+
+      await Future.wait(<Future<dynamic>>[ // multithreading => wir warten am Ende auf alle Tasks
+        widget.database.getSchriftgroesse()               .then((value) => widget.schriftgroesse = value ?? 16),
+        widget.database.getZeilenabstand()                .then((value) => widget.zeilenabstand = value ?? 1.5),
+        widget.database.gruppenphase(widget.title)        .then((value) => gruppenphase = value ?? []),
+        widget.database.spielkategorie(widget.title)      .then((value) => spielkategorie = value ?? []),
+        widget.database.gruppengroesseMax(widget.title)   .then((value) => widget.gruppengroesseMax = value ?? 0),
+        widget.database.gruppengroesseMin(widget.title)   .then((value) => widget.gruppengroesseMin = value ?? 0),
+        widget.database.gruppengroesseZusatz(widget.title).then((value) => widget.gruppengroesseZusatz = value ?? ''),
+        widget.database.ort(widget.title)                 .then((value) => widget.ort = value ?? ''),
+        widget.database.alterMin(widget.title)            .then((value) => widget.alterMin = value ?? 0),
+        widget.database.alterMax(widget.title)            .then((value) => widget.alterMax = value ?? 0),
+        widget.database.alterZusatz(widget.title)         .then((value) => widget.alterZusatz = value ?? ''),
+        widget.database.dauerMin(widget.title)            .then((value) => widget.dauerMin = value ?? 0),
+        widget.database.dauerMax(widget.title)            .then((value) => widget.dauerMax = value ?? 0),
+        widget.database.dauerZusatz(widget.title)         .then((value) => widget.dauerZusatz = value ?? ''),
+        widget.database.materialien(widget.title)         .then((value) => widget.materialien = value ?? ''),
+        widget.database.vorbereitung(widget.title)        .then((value) => widget.vorbereitung = value ?? ''),
+        widget.database.ablauf(widget.title)              .then((value) => widget.ablauf = value ?? ''),
+        widget.database.varianten(widget.title)           .then((value) => widget.varianten = value ?? ''),
+        widget.database.ausserdem(widget.title)           .then((value) => widget.ausserdem = value ?? ''),
+        widget.database.skizze(widget.title)              .then((value) => widget.skizze = value ?? ''),
+      ]);
 
       widget.textGruppenphase = '';
-      List<String> gruppenphase = await widget.database.gruppenphase(widget.title) ?? [];
       if (gruppenphase.length != 0) {
         for (int i = 1; i < gruppenphase.length; i++)
           widget.textGruppenphase += gruppenphase[i] + ', ';
         widget.textGruppenphase += gruppenphase[0];
       }
       widget.textSpielkategorie = '';
-      List<String> spielkategorie = await widget.database.spielkategorie(widget.title) ?? [];
       if (spielkategorie.length != 0) {
         for (int i = 1; i < spielkategorie.length; i++)
           widget.textSpielkategorie += spielkategorie[i] + ', ';
         widget.textSpielkategorie += spielkategorie[0];
       }
-
-      widget.gruppengroesseMax = await widget.database.gruppengroesseMax(widget.title) ?? 0;
-      widget.gruppengroesseMin = await widget.database.gruppengroesseMin(widget.title) ?? 0;
-      widget.gruppengroesseZusatz = await widget.database.gruppengroesseZusatz(widget.title) ?? '';
-      widget.ort = await widget.database.ort(widget.title) ?? '';
-      widget.alterMin = await widget.database.alterMin(widget.title) ?? 0;
-      widget.alterMax = await widget.database.alterMax(widget.title) ?? 0;
-      widget.alterZusatz = await widget.database.alterZusatz(widget.title) ?? '';
-      widget.dauerMin = await widget.database.dauerMin(widget.title) ?? 0;
-      widget.dauerMax = await widget.database.dauerMax(widget.title) ?? 0;
-      widget.dauerZusatz = await widget.database.dauerZusatz(widget.title) ?? '';
-      widget.materialien = await widget.database.materialien(widget.title) ?? '';
-      widget.vorbereitung = await widget.database.vorbereitung(widget.title) ?? '';
-      widget.ablauf = await widget.database.ablauf(widget.title) ?? '';
-      widget.varianten = await widget.database.varianten(widget.title) ?? '';
-      widget.ausserdem = await widget.database.ausserdem(widget.title) ?? '';
-      widget.skizze = await widget.database.skizze(widget.title) ?? '';
     }catch(err){widget.database.sendError(err.toString()+'\n in detail_screen > initData()');}
   }
 
