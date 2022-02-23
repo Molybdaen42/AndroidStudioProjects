@@ -1,15 +1,11 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 //import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 //import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
-//import 'package:connectivity/connectivity.dart';
+//import 'package:connectivity_plus/connectivity_plus.dart';
 //import 'package:screen_keep_on/screen_keep_on.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,7 +21,12 @@ import 'settings_item.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
-  runApp(JokiSpieleapp(initDarkModeValue: (await SharedPreferences.getInstance()).getBool('darkmode') ?? true,));
+  SharedPreferences shPref = await SharedPreferences.getInstance();
+  runApp(JokiSpieleapp(
+    initDarkModeValue: shPref.containsKey('darkmode')
+      ? shPref.getBool('darkmode') ?? true
+      : true,
+  ));
 }
 
 class JokiSpieleapp extends StatefulWidget {
@@ -48,7 +49,7 @@ class _JokiSpieleappState extends State<JokiSpieleapp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(title: 'Joki-Spiele',color: Colors.deepPurple,
-      themeMode: darkMode == null ? ThemeMode.system : (darkMode ? ThemeMode.dark : ThemeMode.light),
+      themeMode: /*darkMode == null ? ThemeMode.system :*/ (darkMode??true ? ThemeMode.dark : ThemeMode.light),
       theme: ThemeData(
         appBarTheme: AppBarTheme(
             toolbarTextStyle: TextTheme(headline6: GoogleFonts.roboto(color: Colors.white,fontWeight: FontWeight.w600,fontSize: 19)).bodyText2,
@@ -170,7 +171,7 @@ class _SpieleState extends State<Spiele> with WidgetsBindingObserver {
             TextButton(child: Text('Schwarzes Brett -> ',style: TextStyle(color: Colors.white)), onPressed: widget.swipeRight),],
           mainAxisSize: MainAxisSize.max,mainAxisAlignment: MainAxisAlignment.spaceBetween)
         ),
-        backgroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.deepPurple : Colors.deepPurpleAccent,
+        backgroundColor: Theme.of(context).brightness == Brightness.dark ? Color.fromRGBO(0x77,0x0E,0x8A,0.9)/*Colors.deepPurple*/ : Colors.deepPurpleAccent,
       ),
       body: RefreshIndicator(
         onRefresh: () async {

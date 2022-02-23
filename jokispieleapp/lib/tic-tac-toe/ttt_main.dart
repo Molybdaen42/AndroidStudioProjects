@@ -134,7 +134,7 @@ class _TicTacToeState extends State<TicTacToe> {
           ),
         ),
         bottomNavigationBar: BottomNavigationBar(
-          fixedColor: Colors.grey[400],//Color.fromRGBO(0x1D,0x2E,0xA8,1),//(0x4F,0x53,0x75,1),
+          fixedColor: Theme.of(context).brightness == Brightness.dark ? Colors.grey[400] : Colors.grey[700],//Color.fromRGBO(0x1D,0x2E,0xA8,1),//(0x4F,0x53,0x75,1),
           items: [
             const BottomNavigationBarItem(
               icon: Icon(Icons.add),
