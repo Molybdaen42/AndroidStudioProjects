@@ -154,10 +154,10 @@ class _SettingsItemState extends State<SettingsItem> {
                                 const Divider(
                                     height: 40,
                                     thickness: 2),
-                                /*EditSwitch(widget.database), //ToDo: wieder entkommentieren
+                                EditSwitch(widget.database), //ToDo: wieder entkommentieren
                                 const Divider(
                                     height: 40,
-                                    thickness: 2),*/
+                                    thickness: 2),
                                 /*ScreenKeepOnSwitch(widget.database),
                                 const Divider(
                                     height: 40,
@@ -171,17 +171,17 @@ class _SettingsItemState extends State<SettingsItem> {
                                     height: 40,
                                     thickness: 2),
                                 HiddenText(_schriftgroesse, _zeilenabstand,'Changelog',getChangelogText,callback_setState:callback_setState, database: widget.database,),
-                                /*const Divider(
+                                const Divider(
                                     height: 40,
                                     thickness: 2),
                                 ElevatedButton(
                                   style: ElevatedButton.styleFrom(primary: Theme.of(context).buttonColor, onPrimary: Theme.of(context).textTheme.button.color),
                                   child: const Text('Lizenzen', style: TextStyle(fontSize: 17)),
                                   onPressed: () => showLicensePage(context: context, applicationIcon: const Image(image: const AssetImage("assets/icon/icon.png"),width: 30,height: 30),applicationLegalese: 'Willst Du wirklich das alles lesen? Viel Spaß dabei...'),
-                                ),*/ //ToDo: wenn veröffentlichen, dann mit reinnehmen (?)
-                                const Divider(
+                                ), //ToDo: wenn veröffentlichen, dann mit reinnehmen (?)
+                                /*const Divider(
                                     height: 40,
-                                    thickness: 2),
+                                    thickness: 2),*/
                                 WidgetMitEigenemState(
                                   child: () async =>
                                     SelectableText('Made by Joachim Roscher',
@@ -696,7 +696,7 @@ Rückmeldungen, Bugreports, Verbesserungsvorschläge etc. sind wirklich gerne ge
 
 
 Du-Weißt-Schon-Wer:
-Begib dich auf die Suche nach einem schweinischen Easter Egg...
+Begib dich auf die Suche nach einem grunzenden Easter Egg...
 Tipp: Halte eine paar Knöpfe gedrückt =)''',
       textAlign: TextAlign.start,
       style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),

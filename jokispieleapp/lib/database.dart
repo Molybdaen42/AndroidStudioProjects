@@ -455,12 +455,12 @@ class DatabaseSpiele {
     }
   }
   Future<bool> isEditingAllowed() async {
-    /*try{//ToDo: wieder entkommentieren
+    try{//ToDo: wieder entkommentieren
       return (await SharedPreferences.getInstance()).getBool('Bearbeitungen erlaubt') ?? false;
     }catch(err){
       sendError(err.toString()+'\n in database > isEditingAllowed()');
       return false;
-    }*/
+    }
     return true;
   }
   Future<void> setEditingAllowed(bool value) async{

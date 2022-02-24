@@ -667,7 +667,7 @@ Rückmeldungen, Bugreports, Verbesserungsvorschläge etc. sind wirklich gerne ge
 
 
 Du-Weißt-Schon-Wer:
-Begib dich auf die Suche nach einem schweinischen Easter Egg...
+Begib dich auf die Suche nach einem grunzenden Easter Egg...
 Tipp: Halte eine paar Knöpfe gedrückt =)''',
           textAlign: TextAlign.start,
           style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
