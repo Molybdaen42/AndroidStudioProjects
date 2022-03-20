@@ -223,9 +223,9 @@ class _DetailScreenState extends State<DetailScreen> {
                                               style: TextStyle(fontSize: widget.schriftgroesse,
                                                   fontWeight: FontWeight.bold,height: widget.zeilenabstand)),
                                           SelectableTextWithLink(widget.gruppengroesseMin != widget.gruppengroesseMax
-                                              ? widget.gruppengroesseMin.toString() + " - " + widget.gruppengroesseMax.toString() + " TeilnehmerInnen${(widget.gruppengroesseZusatz ?? '') != '' ? '. '+widget.gruppengroesseZusatz :''}\n"
+                                              ? widget.gruppengroesseMin.toString() + " - " + widget.gruppengroesseMax.toString() + " Teilnehmerys${(widget.gruppengroesseZusatz ?? '') != '' ? '. '+widget.gruppengroesseZusatz :''}\n"
                                               : widget.gruppengroesseMin.toString() +
-                                              " TeilnehmerInnen${(widget.gruppengroesseZusatz ?? '') != '' ? '. '+widget.gruppengroesseZusatz :''}\n",
+                                              " Teilnehmerys${(widget.gruppengroesseZusatz ?? '') != '' ? '. '+widget.gruppengroesseZusatz :''}\n",
                                             style: TextStyle(fontSize: widget.schriftgroesse,height: widget.zeilenabstand),textAlign: TextAlign.center,database: widget.database, context: context),
                                         ]),
 
@@ -240,7 +240,7 @@ class _DetailScreenState extends State<DetailScreen> {
 
                                       if(widget.alterMax != 0 || widget.alterMin != 0 || widget.alterZusatz != '')
                                         Column(children: [
-                                          SelectableText('Alter der TeilnehmerInnen',
+                                          SelectableText('Alter der Teilnehmerys',
                                               style: TextStyle(fontSize: widget.schriftgroesse,
                                                   fontWeight: FontWeight.bold,height: widget.zeilenabstand)),
                                           SelectableTextWithLink(widget.alterMin != widget.alterMax

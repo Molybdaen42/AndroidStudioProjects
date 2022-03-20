@@ -238,7 +238,7 @@ class _AddSpielState extends State<AddSpiel> {
                                 const Divider(height: 20),
                                 ort ?? Container(),
                                 const Divider(height: 20),
-                                Row(mainAxisAlignment: MainAxisAlignment.center,children:[const Text('Alter der Teilnehmer'), InfotextButton('Alter der Teilnehmer',
+                                Row(mainAxisAlignment: MainAxisAlignment.center,children:[const Text('Alter der Teilnehmerys'), InfotextButton('Alter der Teilnehmerys',
                                     'Wenn man nichts als Mindest-/Maximalalter angibt, wird der Wert auf 0 gesetzt.\nDie Zusatzangabe folgt auf einen Punkt, d.h. der erste Buchstabe sollte ein Großbuchstabe sein.'),],),
                                 alterMin ?? Container(),
                                 alterMax ?? Container(),
