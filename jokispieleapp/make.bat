@@ -1,2 +1,2 @@
-flutter build apk
-flutter build appbundle
+call flutter build apk
+call flutter build appbundle

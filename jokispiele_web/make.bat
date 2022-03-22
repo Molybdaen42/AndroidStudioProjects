@@ -1,2 +1,2 @@
-flutter build web
-firebase deploy --only hosting
+call flutter build web
+call firebase deploy --only hosting
