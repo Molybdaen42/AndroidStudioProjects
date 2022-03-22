@@ -184,6 +184,7 @@ class _EditSpielState extends State<EditSpiel> {
           || ablauf.getOutput() != await widget.database.ablauf(widget.namenAlt)
           || varianten.getOutput() != await widget.database.varianten(widget.namenAlt)
           || ausserdem.getOutput() != await widget.database.ausserdem(widget.namenAlt)) {*/
+      if (changed){
         bool _leavePage;
         await showDialog<void>(
             context: context,
@@ -215,8 +216,8 @@ class _EditSpielState extends State<EditSpiel> {
                 )
         );
         return _leavePage ?? false;
-      /*}else //wenn noch keine Eingaben gemacht worden sind
-        return true;*/
+      }else //wenn noch keine Eingaben gemacht worden sind
+        return true;
     }catch(err){
       widget.database.sendError(err.toString()+'\n in edit > _requestPop()');
       return false;

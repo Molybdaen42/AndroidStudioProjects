@@ -52,44 +52,47 @@ class _NumberPickerState extends State<NumberPicker> {
         builder: (context, constraints) {
           //double size = constraints.maxHeight;
           double size = widget.height;
-          return SizedBox(
-            width: min(constraints.maxWidth,210),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
-              child: Container(
-                color: Theme.of(context).buttonColor,
-                child: Row(
-                  mainAxisSize: MainAxisSize.max,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text('   ' + widget.text + ' ' + (widget.integer ? widget.value.toInt().toString() : widget.value.toString()),
-                        style: TextStyle(
-                          fontSize: widget.fontSize,
-                          color: Theme.of(context).textTheme.bodyText2.color,
-                        )),
-                    Column(
-                      children: [
-                        SizedBox(
-                          height: size / 2,
-                          child: IconButton(
-                            onPressed: add,
-                            iconSize: size / 3,
-                            icon: Icon(Icons.add),
-                          ),
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 5),
+            child: Container(
+              width: min(constraints.maxWidth,270),
+              color: Theme.of(context).buttonColor,
+              child: Row(
+                mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconButton(
+                    onPressed: sub,
+                    iconSize: size / 2,
+                    icon: Icon(Icons.remove),
+                  ),
+                  Text('   ' + widget.text + ' ' + (widget.integer ? widget.value.toInt().toString() : widget.value.toString()),
+                      style: TextStyle(
+                        fontSize: widget.fontSize,
+                        color: Theme.of(context).textTheme.bodyText2.color,
+                      )),
+                  /*Column(
+                    children: [
+                      SizedBox(
+                        height: size / 2,
+                        child: IconButton(
+                          onPressed: add,
+                          iconSize: size / 3,
+                          icon: Icon(Icons.add),
                         ),
-                        SizedBox(
-                          height: size / 2,
-                          child: IconButton(
-                            onPressed: sub,
-                            iconSize: size / 3,
-                            icon: Icon(Icons.remove),
-                          ),
-                        ),
-                        Container(height: size/5),
-                      ],
-                    ),
-                  ],
-                ),
+                      ),
+                      SizedBox(
+                        height: size / 2,
+                        child: */IconButton(
+                    onPressed: add,
+                    iconSize: size / 2,
+                    icon: Icon(Icons.add),
+                  ),/*
+                      ),
+                      Container(height: size/5),
+                    ],
+                  ),*/
+                ],
               ),
             ),
           );
