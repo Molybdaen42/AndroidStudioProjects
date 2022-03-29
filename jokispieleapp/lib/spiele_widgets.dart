@@ -29,7 +29,7 @@ class Spielewidgetliste extends StatefulWidget {
         } else {
           _listItems = [
             ListTile(title: SelectableText(
-                'Ziehen, um die Spiele zu laden.\nWenn das nicht hilft, kannst Du dich gerne an Joachim wenden (joachim_roscher@gmx.de) ...'))
+                'Ziehen, um die Spiele zu laden.\nWenn das nicht hilft, kannst Du dich gerne an Joachim wenden (joachim.roscher@johannes-kirchengemeinde.de) ...'))
           ];
         }
         //await ScreenKeepOn.turnOn(true); //Bildschirm bleibt an.

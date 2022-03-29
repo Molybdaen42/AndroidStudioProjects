@@ -258,7 +258,7 @@ class _SettingsItemState extends State<SettingsItem> {
 
 
 
-///Switch zum Beweisen, dass man Teamer der Joki ist
+///Switch zum Beweisen, dass man Teamy der Joki ist
 class EditSwitch extends StatefulWidget {
   final DatabaseSpiele database;
   bool _editingAllowed;
@@ -405,7 +405,7 @@ class _FehlerSwitchState extends State<FehlerSwitch> {
               return Container(//Button für Fehlermeldungen
                 color: Theme.of(context).buttonColor,
                 child: SwitchListTile(
-                  title: Text('Fehlermeldungen an Joachim schicken:',
+                  title: Text('Absturzberichte senden:',
                       style: TextStyle(
                         fontSize: 17,
                         color: Theme.of(context).textTheme.bodyText2.color,
@@ -642,12 +642,12 @@ Mit dieser Funktion kann man sich Spiele vormerken, die man am nächsten Tag spi
         style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
       HiddenText(schriftgroesse,zeilenabstand,'Synchronisierung mit der Cloud',(double egal, double egal2)=>SelectableText('''
 Die Daten zu den Spielen (nicht aber der Pinnzustand, der Zeilenabstand oder die Schriftgröße) werden in einer Cloud gespeichert.
-Dadurch können alle Teamer von Deinen neu hinzugefügten/bearbeiteten Spielanleitungen profitieren.
-Das heißt aber auch: Sei Dir bei einer Bearbeitung (s.u.) sicher, weil sie alle Teamer betreffen wird!
+Dadurch können alle Teamys von Deinen neu hinzugefügten/bearbeiteten Spielanleitungen profitieren.
+Das heißt aber auch: Sei Dir bei einer Bearbeitung (s.u.) sicher, weil sie alle Teamys betreffen wird!
 Nun aber zu der Funktionsweise:
     Die Spieledaten werden runtergeladen und sind dann offline auf Deinem Handy gespeichert.
     Das hat den großen Vorteil, dass Du kein Internet brauchst und die Anleitungen schneller laden.
-    Aber sie aktualisieren sich halt nicht von alleine, wenn ein anderer Teamer ein Spiel bearbeitet oder ein neues hinzufügt. Eben dafür ist eine Möglichkeit eingebaut:
+    Aber sie aktualisieren sich halt nicht von alleine, wenn ein anderer Teamy ein Spiel bearbeitet oder ein neues hinzufügt. Eben dafür ist eine Möglichkeit eingebaut:
     Wenn man diese typische Runterzieh-Aktualisierungs-Aktion auf der Startseite durchführt, werden die neuen und bearbeiteten Spiele direkt auf Dein Handy geladen!''',
         textAlign: TextAlign.start,
         style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
@@ -664,14 +664,14 @@ Auf der Hauptseite direkt unter der Schnellsuche befindet sich ein Button, mit d
 Aber Achtung:
  - Es ist möglich, einige Felder freizulassen. Dann werden diese Kategorien nicht angezeigt. Vorsicht: Bei den Zahlenfeldern bitte jeweils keines oder beide freilassen!
  - Beachte, dass man beim Hinzufügen einer Gruppenphase oder einer Spielkategorie <OK> bzw. <ENTER> drücken muss.
- - Leider nur für Joki-Teamer.''',
+ - Leider nur für Joki-Teamys.''',
         textAlign: TextAlign.start,
         style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
       HiddenText(schriftgroesse,zeilenabstand,'Bearbeitungsmodus',(double egal, double egal2)=>SelectableText('''
 Auf der Detailseite eines Spiels befindet sich in der oberen Leiste ein Stift. Mit diesem kann man die Spielanleitung (auch den Namen) bearbeiten.
 Doch Vorsicht:
  - Wenn Felder frei gelassen werden, werden die dazugehörigen ursprünglichen Daten gelöscht!
- - Das Verändern der Spielanleitung beeinflusst auch alle anderen Appnutzer! Deshalb wird ausdrücklich darum gebeten, verantwortlich mit dieser Funktion umzugehen, und ist sie leider nur für Joki-Teamern vorgesehen.
+ - Das Verändern der Spielanleitung beeinflusst auch alle anderen Appnutzys! Deshalb wird ausdrücklich darum gebeten, verantwortlich mit dieser Funktion umzugehen, und ist sie leider nur für Joki-Teamys vorgesehen.
  - Das Bestätigen der Änderungen nicht vergessen! Dazu rechts oben oder mittig unten das Häkchen drücken.''',
         textAlign: TextAlign.start,
         style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
@@ -682,8 +682,8 @@ Wenn Du ein Spiel aus Versehen erstellt haben solltest und es gelöscht haben m�
         textAlign: TextAlign.start,
         style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
       HiddenText(schriftgroesse,zeilenabstand,'Schwarzes Brett',(double egal, double egal2)=>SelectableText('''
-Pinnwand für Teamer-Infos und -Termine.
-Nur für Joki-Teamer verfügbar. Dafür aktiviere bitte den Bearbeitungsmodus weiter oben auf dieser Seite.''',
+Pinnwand für Team-Infos und -Termine.
+Nur für Joki-Teamys verfügbar. Dafür aktiviere bitte den Bearbeitungsmodus weiter oben auf dieser Seite.''',
         textAlign: TextAlign.start,
         style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
       HiddenText(schriftgroesse,zeilenabstand,'Sonstiges',(double egal, double egal2)=>SelectableText('''

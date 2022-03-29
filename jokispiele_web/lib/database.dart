@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:jokispieleapp/herbert_progress_indicator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -60,9 +61,32 @@ class DatabaseSpiele {
     return Map<String, String>.fromIterables(decodeL(List<String>.of(m.keys)), decodeL(List<String>.of(m.values.cast<String>())));
   }
 
+  ///Exportiert alle Spiele in einen String a la json (z.B. für eine Sicherung)
+  Future<Map<String,String>> export() async {
+    try{
+      final QuerySnapshot snap = await userSpiele.get();
+      final List<QueryDocumentSnapshot> encodedData = snap.docs;
+      Map<String,String> res = {};
+      for (int i = 0; i < encodedData.length; i++) {
+        Map<String,dynamic> data = encodedData[i].data() as Map<String,dynamic>;
+        List<String> keys = List<String>.from(data.keys);
+        keys.sort((a, b) {return a.toUpperCase().compareTo(b.toUpperCase());});
+        String text = '';
+        for (String key in keys)
+          text += '$key:\n${data[key].toString()}\n\n\n';
+        text = decodeS(text);
+        res.addAll({encodedData[i].id: text});
+      }
+      return res;
+    }catch(err){
+      sendError(err.toString()+'\n in database > export()');
+      return {'ERROR':err.toString()};
+    }
+  }
+
   ///Gibt die Gruppenphase(n) des gewählten Spiels zurück.
   Future<List<String>> gruppenphase(String key) async { //Liste => mehrere Gruppenphasen sind möglich
-    try{ //nutzt nur Daten des Caches; List<dynamic> ohne cast<String>()
+    try{ //List<dynamic> ohne cast<String>()
       dynamic liste = await userSpiele.doc('gruppenphase').get().then((DocumentSnapshot docSnap) => (docSnap.data() as Map<String,dynamic>)[encodeS(key)] ?? []);
       return decodeL(liste.cast<dynamic>());
     }catch(err){
