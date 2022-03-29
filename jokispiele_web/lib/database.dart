@@ -61,7 +61,8 @@ class DatabaseSpiele {
     return Map<String, String>.fromIterables(decodeL(List<String>.of(m.keys)), decodeL(List<String>.of(m.values.cast<String>())));
   }
 
-  ///Exportiert alle Spiele in einen String a la json (z.B. für eine Sicherung)
+  ///Exportiert alle Spiele in mehrere Strings, die nach ablauf, alterMin etc. aufgeteilt sind.
+  ///Z.B. für eine Sicherung der Datenbank geeignet.
   Future<Map<String,String>> export() async {
     try{
       final QuerySnapshot snap = await userSpiele.get();
