@@ -482,6 +482,48 @@ class DatabaseSpiele {
       return false;
     }
   }
+  /// Der Timer verhindert zu viele Versuche bei der Eingabe vom Passwort direkt hintereinander
+  Future<void> resetEditingTimer() async{
+    try{
+      (await SharedPreferences.getInstance()).setString('editing timer: you have to wait until',
+          DateTime.now().toIso8601String());
+    }catch(err){sendError(err.toString()+'\n in database > resetEditingTimer()');}
+  }
+  /// Der Timer verhindert zu viele Versuche bei der Eingabe vom Passwort direkt hintereinander
+  Future<void> setEditingTimerToNextValue() async{
+    try{
+      final prefs = await SharedPreferences.getInstance();
+      int delaySec = prefs.getInt('editing timer: delay in seconds') ?? 0;
+      // Erhöht den letzten Timer auf ca. das Doppelte
+      delaySec = 2 * delaySec + 1;
+      prefs.setInt('editing timer: delay in seconds', delaySec);
+      prefs.setString('editing timer: you have to wait until',
+          DateTime.now().add(Duration(seconds: delaySec)).toIso8601String());
+    }catch(err){sendError(err.toString()+'\n in database > setEditingTimerToNextValue()');}
+  }
+  /// Der Timer verhindert zu viele Versuche bei der Eingabe vom Passwort direkt hintereinander
+  Future<int> getEditingTimer() async {
+    try{
+      DateTime now = DateTime.now();
+      DateTime time = DateTime.tryParse((await SharedPreferences.getInstance()).getString('editing timer: you have to wait until'))
+          ?? now;
+      return time.isAfter(now)
+          ? time.difference(now).inSeconds
+          : 0;
+    }catch(err){
+      sendError(err.toString()+'\n in database > getEditingTimer()');
+      return 0;
+    }
+  }
+  /// Der Timer verhindert zu viele Versuche bei der Eingabe vom Passwort direkt hintereinander
+  Future<bool> editingTimerSaysOK() async {
+    try{
+      return await getEditingTimer() == 0; // if (time <= now)
+    }catch(err){
+      sendError(err.toString()+'\n in database > editingTimerSaysOK()');
+      return true;
+    }
+  }
 
   Future<Map<String,String>> getNotes() async {
     try{

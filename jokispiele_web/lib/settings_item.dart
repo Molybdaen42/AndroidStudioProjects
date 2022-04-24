@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'download.dart';
+import 'edit_switch.dart';
 import 'herbert_easteregg.dart';
 import 'number_picker.dart';
 import 'link.dart';
@@ -168,7 +169,7 @@ class _SettingsItemState extends State<SettingsItem> {
                                   const Divider(
                                       height: 40,
                                       thickness: 2),
-                                  EditSwitch(widget.database), //ToDo: wieder entkommentieren
+                                  EditSwitch(widget.database),
                                   const Divider(
                                     height: 40,
                                     thickness: 2),
@@ -200,10 +201,10 @@ class _SettingsItemState extends State<SettingsItem> {
                                       height: 40,
                                       thickness: 2),
                                   HiddenText(_schriftgroesse, _zeilenabstand,'FAQ - Tipps & Tricks',getFAQText,callback_setState:callback_setState, database: widget.database,),
-                                  const Divider(
+                                  /*const Divider(
                                       height: 40,
                                       thickness: 2),
-                                  HiddenText(_schriftgroesse, _zeilenabstand,'Changelog',getChangelogText,callback_setState:callback_setState, database: widget.database,),
+                                  HiddenText(_schriftgroesse, _zeilenabstand,'Changelog',getChangelogText,callback_setState:callback_setState, database: widget.database,),*/
                                   /*const Divider(
                                       height: 40,
                                       thickness: 2),
@@ -291,126 +292,6 @@ class _SettingsItemState extends State<SettingsItem> {
   }
 }
 
-
-
-///Switch zum Beweisen, dass man Teamy der Joki ist
-class EditSwitch extends StatefulWidget {
-  final DatabaseSpiele database;
-  bool _editingAllowed;
-  EditSwitch(this.database);
-  @override
-  _EditSwitchState createState() => _EditSwitchState();
-}
-
-class _EditSwitchState extends State<EditSwitch> {
-  Future<void> initData() async {
-    if(widget._editingAllowed == null)
-      widget._editingAllowed = await widget.database.isEditingAllowed() ?? false;
-  }
-
-  Future<void> check(String value) async {
-    Navigator.pop(context);
-    if (await Connectivity()
-        .checkConnectivity() !=
-        ConnectivityResult.none) {
-      if (await widget.database.checkEditPassword(value)) {
-        await widget.database.setEditingAllowed(true);
-        await widget.database.refreshHome();
-        setState(() {
-          widget._editingAllowed = true;
-        });
-      } else {
-        showDialog<void>(
-            context: context,
-            builder: (
-                BuildContext context) =>
-                AlertDialog(
-                    content: Text(
-                        'Leider falsch. Versuche es erneut.')));
-      }
-    } else {
-      showDialog<void>(context: context,
-          builder: (
-              BuildContext context) =>
-              AlertDialog(content: Text(
-                  'Verbinde dich bitte mit dem Internet und versuche es dann erneut.')));
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    try{
-      return FutureBuilder(
-          future: initData(),
-          builder: (context, snapshot) {
-            if(snapshot.connectionState == ConnectionState.waiting)
-              return Center(child: CircularProgressIndicator(),heightFactor: 1.55);
-            else {
-              try{
-                return Container(//Button für Fehlermeldungen
-                  color: Theme.of(context).buttonColor,
-                  child: SwitchListTile(
-                    title: Text('Bearbeitungsmodus aktiv:',
-                        style: TextStyle(
-                          fontSize: 17,
-                          color: Theme.of(context).textTheme.bodyText2.color,
-                        )),
-                    value: widget._editingAllowed,
-                    onChanged: (bool value) async {
-                      try {
-                        if(value) {
-                          TextEditingController _textController = TextEditingController();
-                          final String question = await widget.database.getEditingQuestion();
-                          showDialog<void>(
-                              context: context,
-                              builder: (BuildContext context) =>
-                                  AlertDialog(
-                                    title: Text(
-                                        'Aktivieren der Be​ar​bei​tungs​mög​lich​keit'),
-                                    content: SingleChildScrollView(
-                                      child: Text(question),
-                                    ),
-                                    actions: <Widget>[
-                                      SizedBox(
-                                        width: 150,
-                                        height: 40,
-                                        child: TextField(
-                                          controller: _textController,
-                                          maxLines: 1,
-                                          onSubmitted: (newValue) {check(newValue);},
-                                        ),
-                                      ),
-                                      TextButton(
-                                        child: Text('Bestätigen', style: TextStyle(
-                                            color: Colors.green)),
-                                        onPressed: () {
-                                          check(_textController.text);
-                                        },
-                                      ),
-                                    ],
-                                  ));
-                        } else //wenn value == false
-                          widget.database.setEditingAllowed(value).then((v) => setState((){widget._editingAllowed = value;}));
-                      } catch (err) {
-                        widget.database.sendError(err.toString() +
-                            '\n in settings_item > EditSwitch() > SwitchListTile()');
-                      }
-                    },
-                  ),
-                );
-              }catch(err){
-                widget.database.sendError(err.toString()+'\n in settings_item > EditSwitch() > FutureBuilder');
-                return Text('ERROR: '+err.toString());
-              }
-            }
-          }
-      );
-    }catch(err){
-      widget.database.sendError(err.toString()+'\n in settings_item > EditSwitch() > build()');
-      return Text('ERROR: '+err.toString());
-    }
-  }
-}
 
 
 ///Switch für's Erlauben, dass Fehlermeldungen an mich verschickt werden
