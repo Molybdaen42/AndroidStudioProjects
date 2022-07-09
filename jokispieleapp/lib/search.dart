@@ -112,29 +112,6 @@ Soll Joachim eine Möglichkeit schaffen, dass nur aus den gelikten Spielen (s.u.
                           alter,
                           dauer,
                           materialien,
-                          IconButton(
-                            tooltip: 'Suchen',
-                            iconSize: 60,
-                            icon: Icon(Icons.search,color: Theme.of(context).textTheme.bodyText2.color,),
-                            onPressed: () {
-                              FocusScope.of(context).unfocus();
-                              Navigator.push<Widget>(
-                                  context,
-                                  MaterialPageRoute<Widget>(
-                                      builder: (BuildContext context) =>
-                                          FoundItem(
-                                              widget.database,
-                                              namen.getOutput(),
-                                              inhalt.getOutput(),
-                                              gruppenphase.getOutput(),
-                                              spielkategorie.getOutput(),
-                                              gruppengroesse.getOutput(),
-                                              alter.getOutput(),
-                                              dauer.getOutput(),
-                                              materialien.getOutput(),
-                                              titel: 'Gefundene Spiele')));
-                            },
-                          ),
                         ],
                       ),
                     ),
@@ -144,6 +121,29 @@ Soll Joachim eine Möglichkeit schaffen, dass nur aus den gelikten Spielen (s.u.
               widget.database.sendError(err.toString()+'\n in search > Search > Scaffold > body > FutureBuilder');
               return Container();
             }
+          },
+        ),
+        floatingActionButton: FloatingActionButton(
+          tooltip: 'Suchen',
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          child: Icon(Icons.search,color: Theme.of(context).textTheme.bodyText2.color,),
+          onPressed: () {
+            FocusScope.of(context).unfocus();
+            Navigator.push<Widget>(
+                context,
+                MaterialPageRoute<Widget>(
+                    builder: (BuildContext context) =>
+                        FoundItem(
+                            widget.database,
+                            namen.getOutput(),
+                            inhalt.getOutput(),
+                            gruppenphase.getOutput(),
+                            spielkategorie.getOutput(),
+                            gruppengroesse.getOutput(),
+                            alter.getOutput(),
+                            dauer.getOutput(),
+                            materialien.getOutput(),
+                            titel: 'Gefundene Spiele')));
           },
         ),
       );

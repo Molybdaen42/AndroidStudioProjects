@@ -151,11 +151,6 @@ class _AddNoteState extends State<AddNote> {
                                   Row(mainAxisAlignment: MainAxisAlignment.center,children:[const Text('Datum'), InfotextButton('Datum',
                                       'Das Datum und/oder die Uhrzeit, (bis) wann die beschriebene Aktion stattfindet.\nWenn du kein Datum festlegen möchtest, dann lasse das Feld leer.'),],),
                                   date ?? Container(),
-                                  IconButton(
-                                    icon: Icon(Icons.done,color: Theme.of(context).textTheme.bodyText2.color),
-                                    iconSize: 60,
-                                    onPressed: () => speichern(context),
-                                  ),
                                 ],
                               ),
                             ),
@@ -173,6 +168,12 @@ class _AddNoteState extends State<AddNote> {
                   return Text('ERROR: '+err.toString());
                 }
             }
+        ),
+        floatingActionButton: FloatingActionButton(
+          tooltip: 'Fertig',
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          child: Icon(Icons.done,color: Theme.of(context).textTheme.bodyText2.color),
+          onPressed: () => speichern(context),
         ),
       ),
     );

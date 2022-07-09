@@ -441,6 +441,10 @@ Was hat sich verändert und welche neuen Möglichkeiten habe ich? Das und noch v
         textAlign: TextAlign.start,
         style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),
       HiddenText(schriftgroesse,zeilenabstand,'Version 1.2.0',(double egal, double egal2)=>SelectableText('''
+- Kleine stilistische Überarbeitung.''',
+        textAlign: TextAlign.start,
+        style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
+      HiddenText(schriftgroesse,zeilenabstand,'Version 1.2.0',(double egal, double egal2)=>SelectableText('''
 - Du wirst nun nicht mehr beim Schließen des Bearbeitungsmodus' gewarnt, wenn du gar nichts verändert hast.
 
 - Die Suchfunktion unterstützt nun auch die Möglichkeit, die Anleitungen an sich durchforsten zu lassen.
@@ -452,7 +456,7 @@ Was hat sich verändert und welche neuen Möglichkeiten habe ich? Das und noch v
 - Auf der Startseite kann man sich nun die Anleitungen in einer zufälligen Reihenfolge anzeigen lassen.''',
         textAlign: TextAlign.start,
         style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
-      HiddenText(schriftgroesse,zeilenabstand,'Version 1.1.4',(double egal, double egal2)=>SelectableText('''
+      /*HiddenText(schriftgroesse,zeilenabstand,'Version 1.1.4',(double egal, double egal2)=>SelectableText('''
 - Du hast dich schon gefragt, warum du es nicht mitbekommst, wenn eine neue Spielanleitung hinzugefügt wird? Das musst du ab sofort nicht mehr tun! Denn diese wird jetzt bei jedem Reload ganz oben in der Liste angezeigt! 
 
 - Nun benachrichtigt dich die App, wenn die Spieleliste schon lange nicht mehr refresht wurde. Aber natürlich kannst du die Meldungen auch deaktivieren, wenn sie dich nerven :)
@@ -460,7 +464,7 @@ Was hat sich verändert und welche neuen Möglichkeiten habe ich? Das und noch v
 - Dich hat es schon immer gestört, dass der Bildschirm einfach nicht ausgehen will, solange die App offen ist? Dann wirst du dich sicherlich über einen neuen Button oben in den Einstellungen freuen!''',
         textAlign: TextAlign.start,
         style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
-      /*HiddenText(schriftgroesse,zeilenabstand,'Version 1.1.3',SelectableText('''
+      HiddenText(schriftgroesse,zeilenabstand,'Version 1.1.3',SelectableText('''
 - Nach einer Bearbeitung refresht sich die Anleitungsseite.
 
 - Das Pinnen auf der Anleitungsseite wurde ausgebessert.

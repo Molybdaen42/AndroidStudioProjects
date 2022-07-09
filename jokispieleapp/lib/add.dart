@@ -265,12 +265,6 @@ class _AddSpielState extends State<AddSpiel> {
                                 ausserdem ?? Container(),
                                 const Divider(height: 20),
                                 skizze ?? Container(),
-                                IconButton(
-                                  tooltip: 'Fertig',
-                                  icon: Icon(Icons.done,color: Theme.of(context).textTheme.bodyText2.color),
-                                  iconSize: 60,
-                                  onPressed: () => speichern(context),
-                                ),
                               ],
                             ),
                           ),
@@ -288,6 +282,12 @@ class _AddSpielState extends State<AddSpiel> {
               return Text('ERROR: '+err.toString());
             }
           }
+        ),
+        floatingActionButton: FloatingActionButton(
+          tooltip: 'Fertig',
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          child: Icon(Icons.done,color: Theme.of(context).textTheme.bodyText2.color),
+          onPressed: () => speichern(context),
         ),
       ),
     );
