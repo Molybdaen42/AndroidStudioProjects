@@ -164,11 +164,6 @@ class _EditNoteState extends State<EditNote> {
                                     Row(mainAxisAlignment: MainAxisAlignment.center,children:[const Text('Datum'), InfotextButton('Datum',
                                         'Das Datum und/oder die Uhrzeit, (bis) wann die beschriebene Aktion stattfindet.\nWenn du kein Datum festlegen möchtest, dann lasse das Feld leer.'),],),
                                     date ?? Container(),
-                                    IconButton(
-                                      iconSize: 60,
-                                      onPressed: speichern,
-                                      icon: Icon(Icons.done, color: Theme.of(context).textTheme.bodyText2.color),
-                                    ),
                                   ],
                                 ),
                               ),
@@ -186,6 +181,12 @@ class _EditNoteState extends State<EditNote> {
                   return Container();
                 }
               }
+          ),
+          floatingActionButton: FloatingActionButton(
+            tooltip: 'Fertig',
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            child: Icon(Icons.done, color: Theme.of(context).textTheme.bodyText2.color),
+            onPressed: speichern,
           ),
         ),
       );

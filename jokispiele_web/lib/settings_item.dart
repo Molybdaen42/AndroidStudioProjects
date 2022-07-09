@@ -420,6 +420,10 @@ Was hat sich verändert und welche neuen Möglichkeiten habe ich? Das und noch v
           textAlign: TextAlign.start,
           style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),
         HiddenText(schriftgroesse,zeilenabstand,'Version 1.2.0',(double egal, double egal2)=>SelectableText('''
+- Kleine stilistische Überarbeitung.''',
+          textAlign: TextAlign.start,
+          style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
+        HiddenText(schriftgroesse,zeilenabstand,'Version 1.2.0',(double egal, double egal2)=>SelectableText('''
 - Du wirst nun nicht mehr beim Schließen des Bearbeitungsmodus' gewarnt, wenn du gar nichts verändert hast.
 
 - Die Suchfunktion unterstützt nun auch die Möglichkeit, die Anleitungen an sich durchforsten zu lassen.
@@ -431,11 +435,11 @@ Was hat sich verändert und welche neuen Möglichkeiten habe ich? Das und noch v
 - Auf der Startseite kann man sich nun die Anleitungen in einer zufälligen Reihenfolge anzeigen lassen.''',
           textAlign: TextAlign.start,
           style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
-        HiddenText(schriftgroesse,zeilenabstand,'Version 1.1.4',(double egal, double egal2)=>SelectableText('''
+        /*HiddenText(schriftgroesse,zeilenabstand,'Version 1.1.4',(double egal, double egal2)=>SelectableText('''
 - Du fragst dich, warum du nicht mitbekommst, wenn eine neue Spielanleitung hinzugfügt wird? Das musst du ab sofort nicht mehr tun! Denn diese werden jetzt bei jedem Reload ganz oben in der Liste angezeigt!''',
           textAlign: TextAlign.start,
           style: TextStyle(fontSize: schriftgroesse,height: zeilenabstand),),),
-        /*HiddenText(schriftgroesse,zeilenabstand,'Version 1.1.3',SelectableText('''
+        HiddenText(schriftgroesse,zeilenabstand,'Version 1.1.3',SelectableText('''
 - Nach einer Bearbeitung refresht sich die Anleitungsseite.
 
 - Das Pinnen auf der Anleitungsseite wurde ausgebessert.

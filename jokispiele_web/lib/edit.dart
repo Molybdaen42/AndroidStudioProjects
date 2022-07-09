@@ -318,11 +318,6 @@ class _EditSpielState extends State<EditSpiel> {
                                   ausserdem ?? Container(),
                                   const Divider(height: 20),
                                   skizze ?? Container(),
-                                  IconButton(
-                                    iconSize: 60,
-                                    onPressed: speichern,
-                                    icon: Icon(Icons.done, color: Theme.of(context).textTheme.bodyText2.color),
-                                  ),
                                 ],
                               ),
                             ),
@@ -340,6 +335,12 @@ class _EditSpielState extends State<EditSpiel> {
                   return Container();
                 }
               }
+          ),
+          floatingActionButton: FloatingActionButton(
+            tooltip: 'Fertig',
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            child: Icon(Icons.done, color: Theme.of(context).textTheme.bodyText2.color),
+            onPressed: speichern,
           ),
         ),
       );
