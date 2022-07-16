@@ -38,6 +38,7 @@ class _SearchState extends State<Search> {
   @override
   Widget build(BuildContext context) {
     try{
+      final Color appbarColor = Theme.of(context).brightness == Brightness.dark ? Colors.indigo[900] : Colors.blue[700];
       return Scaffold(
         appBar: AppBar(
           leading: InfotextButton('Suche',
@@ -49,7 +50,7 @@ class _SearchState extends State<Search> {
    - "<keine Auswahl>": Kein Spiel wird aussortiert.
 Soll Joachim eine Möglichkeit schaffen, dass nur aus den gelikten Spielen (s.u.) Ergebnisse gezogen werden? Dann sag ihm das doch bitte :-)'''),
           title: Text('Suche'),
-          backgroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.indigo[900] : Colors.blue[700],
+          backgroundColor: appbarColor,
           actions: <Widget>[
             IconButton(
               tooltip: 'Suchen',
@@ -125,7 +126,7 @@ Soll Joachim eine Möglichkeit schaffen, dass nur aus den gelikten Spielen (s.u.
         ),
         floatingActionButton: FloatingActionButton(
           tooltip: 'Suchen',
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          backgroundColor: appbarColor,
           child: Icon(Icons.search,color: Theme.of(context).textTheme.bodyText2.color,),
           onPressed: () {
             FocusScope.of(context).unfocus();

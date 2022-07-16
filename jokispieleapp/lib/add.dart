@@ -170,6 +170,7 @@ class _AddSpielState extends State<AddSpiel> {
 
   @override
   Widget build(BuildContext context) {
+    final Color appbarColor = Theme.of(context).brightness == Brightness.dark ? Colors.brown[800] : Colors.amber[700];
     return WillPopScope(
       onWillPop: _requestPop,// wenn die Seite verlassen wird
       child: Scaffold(
@@ -182,7 +183,7 @@ class _AddSpielState extends State<AddSpiel> {
                 Navigator.pop(context);
             },),
           title: Text('Neues Spiel'),
-          backgroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.brown[800] : Colors.amber[700],
+          backgroundColor: appbarColor,
           actions: <Widget>[
             Builder(builder: (BuildContext context) =>
               IconButton(
@@ -285,7 +286,7 @@ class _AddSpielState extends State<AddSpiel> {
         ),
         floatingActionButton: FloatingActionButton(
           tooltip: 'Fertig',
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          backgroundColor: appbarColor,
           child: Icon(Icons.done,color: Theme.of(context).textTheme.bodyText2.color),
           onPressed: () => speichern(context),
         ),

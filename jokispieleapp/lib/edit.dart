@@ -226,6 +226,7 @@ class _EditSpielState extends State<EditSpiel> {
 
   @override
   Widget build(BuildContext context) {
+    final Color appbarColor = Theme.of(context).brightness == Brightness.dark ? Colors.pink[900].withOpacity(0.7) : Colors.pink[700];
     try{
       return WillPopScope(
         onWillPop: _requestPop,// wenn die Seite verlassen wird
@@ -237,7 +238,7 @@ class _EditSpielState extends State<EditSpiel> {
                   Navigator.pop(context);
                 },),
             title: Text('Bearbeitungsmodus'),
-            backgroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.pink[900].withOpacity(0.7) : Colors.pink[700],
+            backgroundColor: appbarColor,
             actions: <Widget>[
               IconButton(
                 icon: Icon(Icons.done),
@@ -338,7 +339,7 @@ class _EditSpielState extends State<EditSpiel> {
           ),
           floatingActionButton: FloatingActionButton(
             tooltip: 'Fertig',
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            backgroundColor: appbarColor,
             child: Icon(Icons.done, color: Theme.of(context).textTheme.bodyText2.color),
             onPressed: speichern,
           ),
