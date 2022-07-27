@@ -9,6 +9,7 @@ import 'package:firebase_core/firebase_core.dart';
 //import 'package:screen_keep_on/screen_keep_on.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'firebase_options.dart';
 import 'reminder_to_refresh.dart';
 import 'schwarzes_brett.dart';
 import 'herbert_progress_indicator.dart';
@@ -20,7 +21,9 @@ import 'settings_item.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   SharedPreferences shPref = await SharedPreferences.getInstance();
   runApp(JokiSpieleapp(
     initDarkModeValue: shPref.containsKey('darkmode')
@@ -187,7 +190,7 @@ class _SpieleState extends State<Spiele> with WidgetsBindingObserver {
             _startseitencontroller = ScrollController(initialScrollOffset: 1);
             if(MediaQuery.of(context).size.aspectRatio < 1){ //if (width < height) // Hochformat
               bool hochkant = true;
-              spieleWidgets = Spielewidgetliste(hochkant,_heightOfGrid,_controller,_startseitencontroller,database);
+              spieleWidgets = Spielewidgetliste(hochkant,_heightOfGrid,_controller,_startseitencontroller,database,()=>setState((){}));
               return Scrollbar(
                 child: SingleChildScrollView(
                   controller: _startseitencontroller,
@@ -202,7 +205,7 @@ class _SpieleState extends State<Spiele> with WidgetsBindingObserver {
               );
             }else{ //Querformat
               bool hochkant = false;
-              spieleWidgets = Spielewidgetliste(hochkant,_heightOfGrid,_controller,_startseitencontroller,database);
+              spieleWidgets = Spielewidgetliste(hochkant,_heightOfGrid,_controller,_startseitencontroller,database,()=>setState((){}));
               return Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -252,20 +255,20 @@ class WidgetGrid extends StatelessWidget {
 
   Future<void> initGrid(BuildContext context) async {
     try{
-    gridItems = [];
-    for(String s in (await database.getAlleSpielkategorien() ?? ['Unbekannter Fehler'])){
-      gridItems.add(Container(
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.all(Radius.elliptical(45, 30)),
-            color: darkmode
-                ? Color.alphaBlend(
-                Random().nextBool() ? Colors.red.withOpacity(0.4) : Colors.orange[700].withOpacity(0.4),
-                Color.fromRGBO(Random().nextInt(56)+70, Random().nextInt(56)+10, Random().nextInt(56)+10, 1))
-                : Colors.orange.withOpacity(0.8)//Theme.of(context).buttonColor,
-        ),
-        child: KategorieItem(database,s),
-      ));
-    }
+      gridItems = [];
+      for(String s in (await database.getAlleSpielkategorien() ?? ['Unbekannter Fehler'])){
+        gridItems.add(Container(
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.elliptical(45, 30)),
+              color: darkmode
+                  ? Color.alphaBlend(
+                  Random().nextBool() ? Colors.red.withOpacity(0.4) : Colors.orange[700].withOpacity(0.4),
+                  Color.fromRGBO(Random().nextInt(56)+70, Random().nextInt(56)+10, Random().nextInt(56)+10, 1))
+                  : Colors.orange.withOpacity(0.8)//Theme.of(context).buttonColor,
+          ),
+          child: KategorieItem(database,s),
+        ));
+      }
     }catch(err){
       database.sendError(err.toString() + '\n in main > WidgetGrid() > initGrid()');
     }

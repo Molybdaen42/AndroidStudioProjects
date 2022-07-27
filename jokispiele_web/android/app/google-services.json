@@ -1,0 +1,83 @@
+{
+  "project_info": {
+    "project_number": "593490247639",
+    "firebase_url": "https://joki-spielekartei.firebaseio.com",
+    "project_id": "joki-spielekartei",
+    "storage_bucket": "joki-spielekartei.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:593490247639:android:c7d5e85fc6569eb0bc1592",
+        "android_client_info": {
+          "package_name": "com.example.jokispiele_web"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "593490247639-9l9nvgmd0nagq38jkb9q02ub3gal1jo0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDaLoVrHDt_gGkmaw9piRQcjSHATNihsH4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "593490247639-9l9nvgmd0nagq38jkb9q02ub3gal1jo0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "593490247639-nbofdbf9scujkt2clmf19tq9v49ju4f9.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.jokispieleWeb"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:593490247639:android:13360676c572f841bc1592",
+        "android_client_info": {
+          "package_name": "jokispieleapp.jokispieleapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "593490247639-9l9nvgmd0nagq38jkb9q02ub3gal1jo0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDaLoVrHDt_gGkmaw9piRQcjSHATNihsH4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "593490247639-9l9nvgmd0nagq38jkb9q02ub3gal1jo0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "593490247639-nbofdbf9scujkt2clmf19tq9v49ju4f9.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.jokispieleWeb"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

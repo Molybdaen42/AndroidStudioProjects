@@ -16,7 +16,8 @@ class Spielewidgetliste extends StatefulWidget {
   final ScrollController _startseitencontroller;
   final DatabaseSpiele database;
   Function callbackRefreshState;
-  Spielewidgetliste(this.hochkant, this._heightOfGrid, this._controller, this._startseitencontroller, this.database);
+  final Function reloadStartseite;
+  Spielewidgetliste(this.hochkant, this._heightOfGrid, this._controller, this._startseitencontroller, this.database, this.reloadStartseite);
 
   Future<void> connectToFirebase(BuildContext context) async{
     try {
@@ -26,6 +27,8 @@ class Spielewidgetliste extends StatefulWidget {
         await database.syncCloud(context); //await nutzt vllt. nichts. Es wartet nur auf den erfolgreichen Bau des AlertDialogs, aber nicht auf die fertige Synchronisierung
         if ((await database.getAlleNamen() ?? []).isNotEmpty) {
           await updateSpieleliste();
+          if (reloadStartseite != null)
+            reloadStartseite();
         } else {
           _listItems = [
             ListTile(title: SelectableText(

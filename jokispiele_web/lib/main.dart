@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'querkant_swipebuttons.dart';
@@ -17,7 +18,9 @@ import 'zeug.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   SharedPreferences shPref = await SharedPreferences.getInstance();
   runApp(JokiSpieleapp(
     initDarkModeValue: shPref.containsKey('darkmode')
@@ -211,7 +214,7 @@ Psst: Es gibt ein kleines schweinisches Easter-Egg... ;-)'''
 
               if(isHandy() /*MediaQuery.of(context).size.shortestSide < 600*/){ // Handyformat
                 hochkant = true;
-                spieleWidgets = Spielewidgetliste(hochkant,_heightOfGrid,_controller,_startseitencontroller,database);
+                spieleWidgets = Spielewidgetliste(hochkant,_heightOfGrid,_controller,_startseitencontroller,database,()=>setState((){}));
                 return Scrollbar(
                   child: SingleChildScrollView(
                     controller: _startseitencontroller,
@@ -226,7 +229,7 @@ Psst: Es gibt ein kleines schweinisches Easter-Egg... ;-)'''
                 );
               }else{ //größeres Format als ein Handy (z.B. wenn auf PC-Bildschirm)
                 hochkant = false;
-                spieleWidgets = Spielewidgetliste(hochkant,_heightOfGrid,_controller,_startseitencontroller,database);
+                spieleWidgets = Spielewidgetliste(hochkant,_heightOfGrid,_controller,_startseitencontroller,database,()=>setState((){}));
                 return SwipeButton(
                   buttonLeft: TextButton(child: Text('<-\n\nS\nu\nc\nh\ne\n\n<-',style: TextStyle(color: Colors.white)), onPressed: widget.swipeLeft),
                   buttonRight: TextButton(child: Text('->\n\nS\nc\nh\nw\na\nr\nz\ne\ns\n \nB\nr\ne\nt\nt\n\n->',style: TextStyle(color: Colors.white)), onPressed: widget.swipeRight),
