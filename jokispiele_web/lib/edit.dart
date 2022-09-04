@@ -4,6 +4,7 @@ import 'herbert_progress_indicator.dart';
 import 'database.dart';
 import 'add_items.dart';
 import 'infotext.dart';
+import 'zeug.dart';
 
 class EditSpiel extends StatefulWidget {
   final DatabaseSpiele database;
@@ -37,6 +38,7 @@ class _EditSpielState extends State<EditSpiel> {
   OpenStringItem varianten;
   OpenStringItem ausserdem;
   OpenImageItem skizze;
+  OpenStringItem eigeneNotizen;
 
   // namenAlt ist widget.namenAlt
   List<String> gruppenphaseAlt;
@@ -56,6 +58,7 @@ class _EditSpielState extends State<EditSpiel> {
   String ablaufAlt;
   String variantenAlt;
   String ausserdemAlt;
+  String eigeneNotizenAlt;
 
   void wasChanged(){
     changed = true;
@@ -80,6 +83,7 @@ class _EditSpielState extends State<EditSpiel> {
       ablaufAlt = await widget.database.ablauf(widget.namenAlt);
       variantenAlt = await widget.database.varianten(widget.namenAlt);
       ausserdemAlt = await widget.database.ausserdem(widget.namenAlt);
+      eigeneNotizenAlt = await widget.database.getEigeneNotizen(widget.namenAlt);
 
       title = OpenStringItem(widget.database,'Name des Spiels',hintText: 'nicht freilassen!',initialValue: widget.namenAlt,changed: wasChanged);
       gruppengroesseMin = OpenIntItem(widget.database,'Mindestgruppengröße',initialValue: gruppengroesseMinAlt,changed: wasChanged);
@@ -102,6 +106,7 @@ class _EditSpielState extends State<EditSpiel> {
       spielkategorie = CheckboxStringItem(widget.database,'Spielkategorie',await widget.database.getAlleSpielkategorien(),initialValue: spielkategorieAlt,canAddChoice: true,
           infoText: 'Hier kann man verschiedene Spielkategorien auswählen.\nMehrfachauswahl ist erwünscht.\n\n"Auf den Bus warten" bezeichnet ein Spiel, welches man schnell und ohne Materialien improvisieren kann, also z.B. beim Warten auf den Bus.\n\nBeim Hinzufügen einer neuen Spielkategorie bitte <OK> bzw. <ENTER> drücken!',
           changed: wasChanged);
+      eigeneNotizen = OpenStringItem(widget.database, 'eigene Notizen',changed: wasChanged,hintText: 'persönliche Notizen');
     }catch(err){widget.database.sendError(err.toString()+'\n in edit > initData()');}
   }
 
@@ -128,7 +133,8 @@ class _EditSpielState extends State<EditSpiel> {
             &&vorbereitung.getOutput()==''
             &&ablauf.getOutput()==''
             &&varianten.getOutput()==''
-            &&ausserdem.getOutput()=='')//falls alle Felder leer sind
+            &&ausserdem.getOutput()==''
+            &&eigeneNotizen.getOutput()=='')//falls alle Felder leer sind
         showDialog(context: context, builder: (BuildContext context) => AlertDialog(title: Text('Warnung:'),
             content: Text('Bitte fülle die Spielanleitung aus. Danke.'),
             actions: [TextButton(child: Text('OK'), onPressed: () => Navigator.pop(context))]));
@@ -156,6 +162,7 @@ class _EditSpielState extends State<EditSpiel> {
           ablauf.getOutput(),
           varianten.getOutput(),
           ausserdem.getOutput(),
+          eigeneNotizen.getOutput(),
           await widget.database.isPinned(widget.namenAlt) ?? false,
         );
         widget.refresh(title.getOutput() ?? widget.namenAlt); //refresht den Detailscreen
@@ -183,7 +190,8 @@ class _EditSpielState extends State<EditSpiel> {
           || vorbereitung.getOutput() != await widget.database.vorbereitung(widget.namenAlt)
           || ablauf.getOutput() != await widget.database.ablauf(widget.namenAlt)
           || varianten.getOutput() != await widget.database.varianten(widget.namenAlt)
-          || ausserdem.getOutput() != await widget.database.ausserdem(widget.namenAlt)) {*/
+          || ausserdem.getOutput() != await widget.database.ausserdem(widget.namenAlt)
+          || eigeneNotizen.getOutput() != await widget.database.eigeneNotizen(widget.namenAlt)) {*/
       if (changed){
         bool _leavePage;
         await showDialog<void>(
@@ -317,7 +325,9 @@ class _EditSpielState extends State<EditSpiel> {
                                   varianten ?? Container(),
                                   const Divider(height: 20),
                                   ausserdem ?? Container(),
-                                  const Divider(height: 20),
+                                  const DoubleDivider(height: 20,),
+                                  eigeneNotizen ?? Container(),
+                                  const DoubleDivider(height: 20),
                                   skizze ?? Container(),
                                 ],
                               ),

@@ -3,6 +3,7 @@ import 'package:jokispieleapp/herbert_progress_indicator.dart';
 import 'database.dart';
 import 'add_items.dart';
 import 'infotext.dart';
+import 'zeug.dart';
 
 class AddSpiel extends StatefulWidget {
   AddSpiel(this.database);
@@ -33,6 +34,7 @@ class _AddSpielState extends State<AddSpiel> {
   OpenStringItem varianten;
   OpenStringItem ausserdem;
   OpenImageItem skizze;
+  OpenStringItem eigeneNotizen;
 
   //Wird mit einem FutureBuilder aufgerufen, da auf database gewartet werden muss.
   Future<void> initData() async {
@@ -57,6 +59,7 @@ class _AddSpielState extends State<AddSpiel> {
       gruppenphase = CheckboxStringItem(widget.database,"Gruppenphase",await widget.database.getAlleGruppenphasen(),canAddChoice: false);
       spielkategorie = CheckboxStringItem(widget.database,"Spielkategorie",await widget.database.getAlleSpielkategorien(),canAddChoice: true,
           infoText: 'Hier kann man verschiedene Spielkategorien auswählen.\nMehrfachauswahl ist erwünscht.\n\n"Auf den Bus warten" bezeichnet ein Spiel, welches man schnell und ohne Materialien improvisieren kann, also z.B. beim Warten auf den Bus.\n\nBeim Hinzufügen einer neuen Spielkategorie bitte <OK> bzw. <ENTER> drücken!');
+      eigeneNotizen = OpenStringItem(widget.database, 'Notiz',hintText: 'persönliche Notizen');
     }catch(err){widget.database.sendError(err.toString()+' in add > initData()');}
   }
 
@@ -83,7 +86,8 @@ class _AddSpielState extends State<AddSpiel> {
           &&vorbereitung.getOutput()==''
           &&ablauf.getOutput()==''
           &&varianten.getOutput()==''
-          &&ausserdem.getOutput()=='')//falls alle Felder leer sind
+          &&ausserdem.getOutput()==''
+          &&eigeneNotizen.getOutput()=='')//falls alle Felder leer sind
         showDialog(context: context, builder: (BuildContext context) => AlertDialog(title: Text('Warnung:'),
             content: Text('Bitte fülle die Spielanleitung aus. Danke.'),
             actions: [TextButton(child: Text('OK'), onPressed: () => Navigator.pop(context))]));
@@ -108,6 +112,7 @@ class _AddSpielState extends State<AddSpiel> {
           ablauf.getOutput(),
           varianten.getOutput(),
           ausserdem.getOutput(),
+          eigeneNotizen.getOutput(),
           false,
         );
         FocusScope.of(context).unfocus();
@@ -128,7 +133,8 @@ class _AddSpielState extends State<AddSpiel> {
           || vorbereitung.getOutput()!=''
           || ablauf.getOutput()!=''
           || varianten.getOutput()!=''
-          || ausserdem.getOutput()!='') {
+          || ausserdem.getOutput()!=''
+          || eigeneNotizen.getOutput()!='') {
         bool _leavePage;
         await showDialog<void>(
           context: context,
@@ -264,6 +270,9 @@ class _AddSpielState extends State<AddSpiel> {
                                 varianten ?? Container(),
                                 const Divider(height: 20),
                                 ausserdem ?? Container(),
+                                const DoubleDivider(height: 20,),
+                                eigeneNotizen ?? Container(),
+                                const DoubleDivider(height: 20),
                                 const Divider(height: 20),
                                 skizze ?? Container(),
                               ],

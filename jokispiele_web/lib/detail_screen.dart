@@ -6,9 +6,11 @@ import 'package:flutter/widgets.dart';
 import 'copy_item.dart';
 import 'database.dart';
 import 'edit.dart';
+import 'eigene_Notizen.dart';
 import 'herbert_easteregg.dart';
 import 'herbert_progress_indicator.dart';
 import 'link.dart';
+import 'zeug.dart';
 
 ///Ein Scaffold, das die Daten des gewünschten Spiels auflistet.
 class DetailScreen extends StatefulWidget {
@@ -25,7 +27,7 @@ class DetailScreen extends StatefulWidget {
   int alterMin, alterMax;
   String alterZusatz;
   int dauerMin, dauerMax; //oder lieber double?
-  String dauerZusatz, materialien, vorbereitung, ablauf, varianten, ausserdem, skizze;
+  String dauerZusatz, materialien, vorbereitung, ablauf, varianten, ausserdem, skizze, eigeneNotizen;
 
 
   @override
@@ -67,6 +69,7 @@ class _DetailScreenState extends State<DetailScreen> {
           widget.database.varianten(widget.title)           .then((value) => widget.varianten = value ?? ''),
           widget.database.ausserdem(widget.title)           .then((value) => widget.ausserdem = value ?? ''),
           widget.database.skizze(widget.title)              .then((value) => widget.skizze = value ?? ''),
+          widget.database.getEigeneNotizen(widget.title)    .then((value) => widget.eigeneNotizen = value ?? ''),
         ]);
 
         widget.textGruppenphase = '';
@@ -101,6 +104,17 @@ class _DetailScreenState extends State<DetailScreen> {
       backgroundColor: widget.appBarColor,//Theme.of(context).brightness == Brightness.dark ? Colors.teal[800].withOpacity(0.7) : Colors.indigoAccent,
       //title: Container(child: ScrollingText(text: widget.title),height: 50),
       actions: [
+        //Hier kann man die persönlichen Notizen zu diesem Spiel bearbeiten
+        IconButton(
+          tooltip: 'persönliche Notizen',
+          icon: Icon(Icons.note),
+          onPressed: () async {
+            try{
+              await showEditEigeneNotiz(widget.database,widget.title, (){}, context);
+              setState(() {}); //Könnte man bestimmt auch so lösen, dass nicht die ganze Seite neu geladen werden muss, aber Baum
+            }catch(err){widget.database.sendError(err.toString()+'\n in detail_screen > showSliverAppBar > actions: [] > IconButton(persönliche Notizen)');}
+          },
+        ),
         FutureBuilder(
           future: initPinnedAndEditable(),
           builder: (BuildContext context, AsyncSnapshot snapshot) {
@@ -110,12 +124,15 @@ class _DetailScreenState extends State<DetailScreen> {
               else
                 return Row(
                   children: [
+                    //Button zum Anpinnen des Spieles
                     PinnedIcon(widget.database,widget.title,widget.pinned,(bool newPinned) => {widget.pinned = newPinned}),
+                    //Ändern der Schriftgröße
                     IconButton(tooltip: 'Schriftgröße ändern',icon: const Text('aA',style: TextStyle(fontSize: 18),),
                       onPressed: () async {
                         await widget.database.setNextSchriftgroesse();
                         setState(() {});
                       },),
+                    //Bearbeitungsbutton
                     widget.editable ? IconButton(//Edit-Button
                       tooltip: 'Bearbeiten',
                       icon: Icon(Icons.edit, color: Colors.white70),
@@ -130,6 +147,7 @@ class _DetailScreenState extends State<DetailScreen> {
                         }catch(err){widget.database.sendError(err.toString()+'\n in detail_screen > Scaffold > actions: [] > IconButton(edit)');}
                       },
                     ) : Container(),
+                    //Der Share-Button ist ein paar Zeilen weiter unten
                   ],
                 );
             }catch(err){
@@ -138,7 +156,8 @@ class _DetailScreenState extends State<DetailScreen> {
             }
           },
         ),
-        IconButton(//Share-Button
+        //Share-Button
+        IconButton(
           tooltip: 'Teilen',
           onPressed: () {
             try{
@@ -340,6 +359,24 @@ class _DetailScreenState extends State<DetailScreen> {
                                             return Text('Das Bild ${widget.skizze} konnte nicht geladen werden 😢\n\n${exception.toString()}');
                                           },
                                         ), //ToDo: Image.network(widget.skizze)
+                                      ]),
+
+                                    //Persönliche Notizen
+                                    DoubleDivider(),
+                                    if(widget.eigeneNotizen != null)
+                                      Column(children: [
+                                        SelectableText('Eigene Notizen',
+                                            style: TextStyle(fontSize: widget.schriftgroesse,
+                                                fontWeight: FontWeight.bold,height: widget.zeilenabstand)),
+                                        SizedBox(width: boxConstraints.maxWidth,
+                                          child: EigeneNotiz(
+                                            database: widget.database,
+                                            content: widget.eigeneNotizen,
+                                            title: widget.title,
+                                            schriftgroesse: widget.schriftgroesse,
+                                            zeilenabstand: widget.zeilenabstand,
+                                          ),
+                                        ),
                                       ]),
 
                                     //Herbert-Easteregg

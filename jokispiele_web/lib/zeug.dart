@@ -46,3 +46,38 @@ class RoundButton extends StatelessWidget {
     );
   }
 }
+
+class DoubleDivider extends StatelessWidget {
+  const DoubleDivider({
+    key,
+    this.height=16.0,
+    this.thickness=1.0,
+    this.indent,
+    this.endIndent,
+    this.color,
+  }) : assert(height == null || height >= 0.0),
+        assert(thickness == null || thickness >= 0.0),
+        assert(indent == null || indent >= 0.0),
+        assert(endIndent == null || endIndent >= 0.0),
+        super(key: key);
+
+  final double height, thickness, indent, endIndent;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    double h = height/2.0 - 3.0*thickness;
+    return Container(
+      height: height,
+      child: Column(
+        children: [
+          Container(height: h, key: key,),
+          Divider(height: thickness,thickness: thickness,indent: indent, endIndent: endIndent, color: color,key: key),
+          Container(height: thickness, key: key,),
+          Divider(height: thickness,thickness: thickness,indent: indent, endIndent: endIndent, color: color,key: key,),
+          Container(height: h, key: key,),
+        ],
+      ),
+    );
+  }
+}

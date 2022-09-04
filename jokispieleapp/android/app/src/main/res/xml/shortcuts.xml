@@ -1,0 +1,41 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+<!--
+    <shortcut
+        android:shortcutId="search"
+        android:enabled="true"
+        android:icon="@drawable/search_icon"
+        android:shortcutShortLabel="@string/search_shortcut_short_label1"
+        android:shortcutLongLabel="@string/search_shortcut_long_label1"
+        android:shortcutDisabledMessage="@string/search_disabled_message1">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="jokispieleapp.jokispieleapp"
+            android:targetClass="jokispieleapp.jokispieleapp.MainActivity" />
+        <!- - If your shortcut is associated with multiple intents, include them
+             here. The last intent in the list determines what the user sees when
+             they launch this shortcut. - ->
+        <categories android:name="android.shortcut.conversation" />
+        <capability-binding android:key="actions.intent.CREATE_MESSAGE" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="Schwarzes Brett"
+        android:enabled="false"
+        android:icon="@drawable/schwarzes_brett_icon"
+        android:shortcutShortLabel="@string/schwarzes_brett_shortcut_short_label1"
+        android:shortcutLongLabel="@string/schwarzes_brett_shortcut_long_label1"
+        android:shortcutDisabledMessage="@string/schwarzes_brett_disabled_message1">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="jokispieleapp.jokispieleapp"
+            android:targetClass="jokispieleapp.jokispieleapp.MainActivity" />
+        <!- - If your shortcut is associated with multiple intents, include them
+             here. The last intent in the list determines what the user sees when
+             they launch this shortcut. - ->
+        <categories android:name="android.shortcut.conversation" />
+        <capability-binding android:key="actions.intent.CREATE_MESSAGE" />
+    </shortcut>
+
+    <!- - Specify more shortcuts here. - ->
+-->
+</shortcuts>

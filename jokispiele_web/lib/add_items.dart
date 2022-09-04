@@ -46,7 +46,16 @@ class _OpenStringItemState extends State<OpenStringItem> {
           maxLines: null,
           onChanged: (String value) {
             setState(() {
-              if (widget.changed != null) widget.changed();
+              if (widget.changed != null) {
+                try {
+                  widget.changed();
+                } catch (err){
+                  if (err.runtimeType == NoSuchMethodError)
+                    widget.changed(value);
+                  else
+                    widget.database.sendError(err.toString()+'\n in add_item > OpenStringItem > build() > TextFormField > onChanged()');
+                }
+              }
               widget.initialValue = value;
             });
           },

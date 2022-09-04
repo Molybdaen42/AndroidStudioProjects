@@ -277,6 +277,22 @@ class DatabaseSpiele {
     }
   }
 
+  Future<String> getEigeneNotizen(String key) async {
+    try{
+      return decodeS((await SharedPreferences.getInstance()).getString(encodeS(key+'_eigene_Notizen')) ?? '');
+    }catch(err){
+      sendError(err.toString()+'\n in database > getEigeneNotizen()');
+      return '';
+    }
+  }
+  Future<void> setEigeneNotizen(String key, String value) async {
+    try{
+      (await SharedPreferences.getInstance()).setString(encodeS(key+'_eigene_Notizen'), encodeS(value));
+    }catch(err){
+      sendError(err.toString()+'\n in database > setEigeneNotizen()');
+    }
+  }
+
   ///Gibt die Namen aller gespeicherten Spiele aus. Orientiert sich an den Einträgen bei 'ablauf'.
   Future<List<String>> getAlleNamen() async{
     try{
@@ -582,6 +598,7 @@ class DatabaseSpiele {
     String ablaufNew,
     String variantenNew,
     String ausserdemNew,
+    String eigeneNotizenNew,
     bool gelikedNew,
     ) async {
       try{//vor den folgenden Zeilen steht jeweils kein "await", da sonst auf eine Verbindung zu Firestore gewartet wird, also im Flugmodus der Cache nicht aktualisiert wird (s. deleteSpiel())
@@ -604,7 +621,8 @@ class DatabaseSpiele {
         userSpiele.doc('varianten').update({encodeS(namenNew): encodeS(variantenNew)});
         userSpiele.doc('ausserdem').update({encodeS(namenNew): encodeS(ausserdemNew)});
 
-        (await SharedPreferences.getInstance()).setBool(encodeS(namenNew+'_geliked'), gelikedNew);
+        setEigeneNotizen(namenNew, eigeneNotizenNew);
+        setPinned(namenNew, gelikedNew);
 
         if(refreshHome != null)
           refreshHome();
@@ -632,6 +650,7 @@ class DatabaseSpiele {
         userSpiele.doc('ausserdem').update({encodeS(name): FieldValue.delete()});
 
         (await SharedPreferences.getInstance()).remove(encodeS(name+'_geliked'));
+        (await SharedPreferences.getInstance()).remove(encodeS(name+'_eigene_Notizen'));
 
         if(refreshHome != null)
           refreshHome();

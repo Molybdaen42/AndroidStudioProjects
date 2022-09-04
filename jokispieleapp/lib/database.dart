@@ -253,6 +253,22 @@ class DatabaseSpiele {
     }
   }
 
+  Future<String> getEigeneNotizen(String key) async {
+    try{
+      return decodeS((await SharedPreferences.getInstance()).getString(encodeS(key+'_eigene_Notizen')) ?? '');
+    }catch(err){
+      sendError(err.toString()+'\n in database > getEigeneNotizen()');
+      return '';
+    }
+  }
+  Future<void> setEigeneNotizen(String key, String value) async {
+    try{
+      (await SharedPreferences.getInstance()).setString(encodeS(key+'_eigene_Notizen'), encodeS(value));
+    }catch(err){
+      sendError(err.toString()+'\n in database > setEigeneNotizen()');
+    }
+  }
+
   List<String> getNeueNamen() {
     return neueSpiele;
   }
@@ -461,13 +477,13 @@ class DatabaseSpiele {
       sendError(err.toString()+'\n in database > isEditingAllowed()');
       return false;
     }
-    return true;
   }
   Future<void> setEditingAllowed(bool value) async{
     try{
       final prefs = await SharedPreferences.getInstance();
       prefs.setBool('Bearbeitungen erlaubt', value ?? false);
       refreshHome();
+      //ToDo: ShortcutManager().['Schwarzes Brett'].enabled = value;
     }catch(err){sendError(err.toString()+'\n in database > setEditingAllowed()');}
   }
   Future<bool> checkEditPassword(String word) async {
@@ -556,48 +572,50 @@ class DatabaseSpiele {
   }
 
   Future<void> addSpiel(
-    String namenNew,
-    List<String> gruppenphaseNew,
-    List<String> spielkategorieNew,
-    int gruppengroesseMinNew,
-    int gruppengroesseMaxNew,
-    String gruppengroesseZusatzNew,
-    String ortNew,
-    String skizzeNew,
-    int alterMinNew,
-    int alterMaxNew,
-    String alterZusatzNew,
-    int dauerMinNew,
-    int dauerMaxNew,
-    String dauerZusatzNew,
-    String materialienNew,
-    String vorbereitungNew,
-    String ablaufNew,
-    String variantenNew,
-    String ausserdemNew,
-    bool gelikedNew,
+      String nameNew,
+      List<String> gruppenphaseNew,
+      List<String> spielkategorieNew,
+      int gruppengroesseMinNew,
+      int gruppengroesseMaxNew,
+      String gruppengroesseZusatzNew,
+      String ortNew,
+      String skizzeNew,
+      int alterMinNew,
+      int alterMaxNew,
+      String alterZusatzNew,
+      int dauerMinNew,
+      int dauerMaxNew,
+      String dauerZusatzNew,
+      String materialienNew,
+      String vorbereitungNew,
+      String ablaufNew,
+      String variantenNew,
+      String ausserdemNew,
+      String eigeneNotizenNew,
+      bool gelikedNew,
     ) async {
       try{//vor den folgenden Zeilen steht jeweils kein "await", da sonst auf eine Verbindung zu Firestore gewartet wird, also im Flugmodus der Cache nicht aktualisiert wird (s. deleteSpiel())
-        userSpiele.doc('gruppenphase').update({encodeS(namenNew): encodeL(gruppenphaseNew)});
-        userSpiele.doc('spielkategorie').update({encodeS(namenNew): encodeL(spielkategorieNew)});
-        userSpiele.doc('gruppengroesseMax').update({encodeS(namenNew): gruppengroesseMaxNew});
-        userSpiele.doc('gruppengroesseMin').update({encodeS(namenNew): gruppengroesseMinNew});
-        userSpiele.doc('gruppengroesseZusatz').update({encodeS(namenNew): encodeS(gruppengroesseZusatzNew)});
-        userSpiele.doc('ort').update({encodeS(namenNew): encodeS(ortNew)});
-        if(await userSpiele.doc('skizze').get(GetOptions(source: Source.cache)).then((DocumentSnapshot docSnap) => !(docSnap.data() as Map<String,dynamic>).containsKey(namenNew))) userSpiele.doc('skizze').update({encodeS(namenNew): encodeS(skizzeNew)});
-        userSpiele.doc('alterMin').update({encodeS(namenNew): alterMinNew});
-        userSpiele.doc('alterMax').update({encodeS(namenNew): alterMaxNew});
-        userSpiele.doc('alterZusatz').update({encodeS(namenNew): encodeS(alterZusatzNew)});
-        userSpiele.doc('dauerMin').update({encodeS(namenNew): dauerMinNew});
-        userSpiele.doc('dauerMax').update({encodeS(namenNew): dauerMaxNew});
-        userSpiele.doc('dauerZusatz').update({encodeS(namenNew): encodeS(dauerZusatzNew)});
-        userSpiele.doc('materialien').update({encodeS(namenNew): encodeS(materialienNew)});
-        userSpiele.doc('vorbereitung').update({encodeS(namenNew): encodeS(vorbereitungNew)});
-        userSpiele.doc('ablauf').update({encodeS(namenNew): encodeS(ablaufNew)});
-        userSpiele.doc('varianten').update({encodeS(namenNew): encodeS(variantenNew)});
-        userSpiele.doc('ausserdem').update({encodeS(namenNew): encodeS(ausserdemNew)});
+        userSpiele.doc('gruppenphase').update({encodeS(nameNew): encodeL(gruppenphaseNew)});
+        userSpiele.doc('spielkategorie').update({encodeS(nameNew): encodeL(spielkategorieNew)});
+        userSpiele.doc('gruppengroesseMax').update({encodeS(nameNew): gruppengroesseMaxNew});
+        userSpiele.doc('gruppengroesseMin').update({encodeS(nameNew): gruppengroesseMinNew});
+        userSpiele.doc('gruppengroesseZusatz').update({encodeS(nameNew): encodeS(gruppengroesseZusatzNew)});
+        userSpiele.doc('ort').update({encodeS(nameNew): encodeS(ortNew)});
+        if(await userSpiele.doc('skizze').get(GetOptions(source: Source.cache)).then((DocumentSnapshot docSnap) => !(docSnap.data() as Map<String,dynamic>).containsKey(nameNew))) userSpiele.doc('skizze').update({encodeS(nameNew): encodeS(skizzeNew)});
+        userSpiele.doc('alterMin').update({encodeS(nameNew): alterMinNew});
+        userSpiele.doc('alterMax').update({encodeS(nameNew): alterMaxNew});
+        userSpiele.doc('alterZusatz').update({encodeS(nameNew): encodeS(alterZusatzNew)});
+        userSpiele.doc('dauerMin').update({encodeS(nameNew): dauerMinNew});
+        userSpiele.doc('dauerMax').update({encodeS(nameNew): dauerMaxNew});
+        userSpiele.doc('dauerZusatz').update({encodeS(nameNew): encodeS(dauerZusatzNew)});
+        userSpiele.doc('materialien').update({encodeS(nameNew): encodeS(materialienNew)});
+        userSpiele.doc('vorbereitung').update({encodeS(nameNew): encodeS(vorbereitungNew)});
+        userSpiele.doc('ablauf').update({encodeS(nameNew): encodeS(ablaufNew)});
+        userSpiele.doc('varianten').update({encodeS(nameNew): encodeS(variantenNew)});
+        userSpiele.doc('ausserdem').update({encodeS(nameNew): encodeS(ausserdemNew)});
 
-        (await SharedPreferences.getInstance()).setBool(encodeS(namenNew+'_geliked'), gelikedNew);
+        setEigeneNotizen(nameNew, eigeneNotizenNew);
+        setPinned(nameNew, gelikedNew);
 
         refreshHome();
       }catch(err){sendError(err.toString()+'\n in database > addSpiel()');}
@@ -624,6 +642,7 @@ class DatabaseSpiele {
         userSpiele.doc('ausserdem').update({encodeS(name): FieldValue.delete()});
 
         (await SharedPreferences.getInstance()).remove(encodeS(name+'_geliked'));
+        (await SharedPreferences.getInstance()).remove(encodeS(name+'_eigene_Notizen'));
 
         refreshHome();
       }catch(err){sendError(err.toString()+'\n in database > deleteSpiel()');}
