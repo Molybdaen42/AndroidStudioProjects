@@ -39,27 +39,76 @@ class _AddSpielState extends State<AddSpiel> {
   //Wird mit einem FutureBuilder aufgerufen, da auf database gewartet werden muss.
   Future<void> initData() async {
     try{
-      title = OpenStringItem(widget.database,'Name des Spiels',hintText: 'nicht freilassen!');
-      gruppengroesseMin = OpenIntItem(widget.database,'Mindestgruppengröße');
-      gruppengroesseMax = OpenIntItem(widget.database,'Maximalgruppengröße');
-      gruppengroesseZusatz = OpenStringItem(widget.database,'Zusatzangaben zur Gruppengröße',hintText: 'z.B.: "Gerade Anzahl."');
-      ort = OpenStringItem(widget.database,'Ort');
-      alterMin = OpenIntItem(widget.database,'Mindestalter (in Jahren)');
-      alterMax = OpenIntItem(widget.database,'Maximalalter (in Jahren)');
-      alterZusatz = OpenStringItem(widget.database,'Zusatzangaben zum Alter',hintText: 'z.B.: "Ab 10: erschwerte Variante."');
-      dauerMin = OpenIntItem(widget.database,'Mindestdauer (in Minuten)');
-      dauerMax = OpenIntItem(widget.database,'Maximaldauer (in Minuten)');
-      dauerZusatz = OpenStringItem(widget.database,'Zusatzangaben zur Dauer',hintText: 'z.B.: "(3-5 Runden á 3 Minuten.)"');
-      materialien = OpenStringItem(widget.database,'Materialien');
-      vorbereitung = OpenStringItem(widget.database,'Vorbereitung');
-      ablauf = OpenStringItem(widget.database,'Ablauf');
-      varianten = OpenStringItem(widget.database,'Variationen');
-      ausserdem = OpenStringItem(widget.database,'Außerdem zu beachten');
-      skizze = OpenImageItem(widget.database,'Skizze');
-      gruppenphase = CheckboxStringItem(widget.database,"Gruppenphase",await widget.database.getAlleGruppenphasen(),canAddChoice: false);
-      spielkategorie = CheckboxStringItem(widget.database,"Spielkategorie",await widget.database.getAlleSpielkategorien(),canAddChoice: true,
+      // kümmert sich ggf. um den Entwurf, der beim letzten Mal eingespeichert wurde
+      Map<String,dynamic> entwurf = await widget.database.getEntwurfNeuesSpiel();
+
+      if (entwurf.isNotEmpty) { // Es ist ein Entwurf vorhanden
+        await showDialog<void>(
+            context: context,
+            builder: (BuildContext context) =>
+                AlertDialog(
+                  title: Text('Entwurf öffnen?'),
+                  content: SingleChildScrollView(
+                    child: Text(
+                        'Es ist bereits ein Entwurf gespeichert. Willst du ihn öffnen? (Achtung: Es kann immer nur ein Entwurf gleichzeitig gespeichert sein!)'),
+                  ),
+                  actions: <Widget>[
+                    TextButton(
+                      child: Text('Ja, Entwurf öffnen',
+                          style: TextStyle(color: Colors.green)),
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                    ),
+                    TextButton(
+                      child: Text(
+                          'Nein, Entwurf verwerfen', style: TextStyle(color: Colors.red)),
+                      onPressed: () {
+                        // lösche den Entwurf aus der Variable 'entwurf'. Nicht aber aus dem Speicher!
+                        // Wenn ein Eintrag in einer Map nicht vorhanden ist, wird null ausgegeben -> passt perfekt
+                        entwurf.clear();
+                        // lösche den letzten Entwurf aus dem Speicher
+                        widget.database.setEntwurfNeuesSpiel(null);
+                        Navigator.pop(context);
+                      },
+                    ),
+                    TextButton(
+                      child: Text(
+                          'Nein, aber Entwurf behalten', style: TextStyle(color: Colors.blue)),
+                      onPressed: () {
+                        // lösche den Entwurf aus der Variable 'entwurf'. Nicht aber aus dem Speicher!
+                        // Wenn ein Eintrag in einer Map nicht vorhanden ist, wird null ausgegeben -> passt perfekt
+                        entwurf.clear();
+                        Navigator.pop(context);
+                      },
+                    ),
+                  ],
+                )
+        );
+      }
+
+      // eigentliches initData
+      title = OpenStringItem(widget.database,'Name des Spiels',hintText: 'nicht freilassen!',initialValue: entwurf['title']);
+      gruppengroesseMin = OpenIntItem(widget.database,'Mindestgruppengröße',initialValue: entwurf['gruppengroesseMin']);
+      gruppengroesseMax = OpenIntItem(widget.database,'Maximalgruppengröße',initialValue: entwurf['gruppengroesseMax']);
+      gruppengroesseZusatz = OpenStringItem(widget.database,'Zusatzangaben zur Gruppengröße',hintText: 'z.B.: "Gerade Anzahl."',initialValue: entwurf['gruppengroesseZusatz']);
+      ort = OpenStringItem(widget.database,'Ort',initialValue: entwurf['ort']);
+      alterMin = OpenIntItem(widget.database,'Mindestalter (in Jahren)',initialValue: entwurf['alterMin']);
+      alterMax = OpenIntItem(widget.database,'Maximalalter (in Jahren)',initialValue: entwurf['alterMax']);
+      alterZusatz = OpenStringItem(widget.database,'Zusatzangaben zum Alter',hintText: 'z.B.: "Ab 10: erschwerte Variante."',initialValue: entwurf['alterZusatz']);
+      dauerMin = OpenIntItem(widget.database,'Mindestdauer (in Minuten)',initialValue: entwurf['dauerMin']);
+      dauerMax = OpenIntItem(widget.database,'Maximaldauer (in Minuten)',initialValue: entwurf['dauerMax']);
+      dauerZusatz = OpenStringItem(widget.database,'Zusatzangaben zur Dauer',hintText: 'z.B.: "(3-5 Runden á 3 Minuten.)"',initialValue: entwurf['dauerZusatz']);
+      materialien = OpenStringItem(widget.database,'Materialien',initialValue: entwurf['materialien']);
+      vorbereitung = OpenStringItem(widget.database,'Vorbereitung',initialValue: entwurf['vorbereitung']);
+      ablauf = OpenStringItem(widget.database,'Ablauf',initialValue: entwurf['ablauf']);
+      varianten = OpenStringItem(widget.database,'Variationen',initialValue: entwurf['varianten']);
+      ausserdem = OpenStringItem(widget.database,'Außerdem zu beachten',initialValue: entwurf['ausserdem']);
+      skizze = OpenImageItem(widget.database,'Skizze',/*initialValue: entwurf['skizze']*/);
+      gruppenphase = CheckboxStringItem(widget.database,"Gruppenphase",await widget.database.getAlleGruppenphasen(),canAddChoice: false,initialValue: entwurf['gruppenphase']);
+      spielkategorie = CheckboxStringItem(widget.database,"Spielkategorie",await widget.database.getAlleSpielkategorien(),canAddChoice: true,initialValue: entwurf['spielkategorie'],
           infoText: 'Hier kann man verschiedene Spielkategorien auswählen.\nMehrfachauswahl ist erwünscht.\n\n"Auf den Bus warten" bezeichnet ein Spiel, welches man schnell und ohne Materialien improvisieren kann, also z.B. beim Warten auf den Bus.\n\nBeim Hinzufügen einer neuen Spielkategorie bitte <OK> bzw. <ENTER> drücken!');
-      eigeneNotizen = OpenStringItem(widget.database, 'Notiz',hintText: 'persönliche Notizen');
+      eigeneNotizen = OpenStringItem(widget.database, 'Notiz',hintText: 'persönliche Notizen',initialValue: entwurf['eigeneNotizen']);
     }catch(err){widget.database.sendError(err.toString()+' in add > initData()');}
   }
 
@@ -135,36 +184,71 @@ class _AddSpielState extends State<AddSpiel> {
           || varianten.getOutput()!=''
           || ausserdem.getOutput()!=''
           || eigeneNotizen.getOutput()!='') {
-        bool _leavePage;
+        bool _entwurfSpeichern, _leavePage;
         await showDialog<void>(
           context: context,
           builder: (BuildContext context) =>
             AlertDialog(
-              title: Text('Willst du dieses Seite wirklich verlassen?'),
+              title: Text('Als Entwurf speichern?'),
               content: SingleChildScrollView(
                 child: Text(
-                    'Das bereits Eingegebene wird nicht gespeichert!'),
+                    'Das bereits Eingegebene wird sonst nicht gespeichert!\nDu bist dabei, diese Seite zu verlassen.'),
               ),
               actions: <Widget>[
                 TextButton(
-                  child: Text(
-                      'Abbrechen', style: TextStyle(color: Colors.green)),
+                  child: Text('Ja',
+                      style: TextStyle(color: Colors.green)),
                   onPressed: () {
-                    _leavePage = false;
+                    _entwurfSpeichern = true;
+                    _leavePage = true;
                     Navigator.pop(context);
                   },
                 ),
                 TextButton(
-                  child: Text('Ja, Seite verlassen',
-                      style: TextStyle(color: Colors.green)),
+                  child: Text(
+                      'Nein', style: TextStyle(color: Colors.red)),
                   onPressed: () {
+                    _entwurfSpeichern = false;
                     _leavePage = true;
+                    Navigator.pop(context);
+                  },
+                ),
+                TextButton(
+                  child: Text(
+                      'Abbrechen', style: TextStyle(color: Colors.blue)),
+                  onPressed: () {
+                    _entwurfSpeichern = false;
+                    _leavePage = false;
                     Navigator.pop(context);
                   },
                 ),
               ],
             )
         );
+        if (_entwurfSpeichern ?? false)
+          // speichere den Entwurf
+          widget.database.setEntwurfNeuesSpiel({
+            'title': title.getOutput(),
+            'gruppenphase': gruppenphase.getOutput(),
+            'spielkategorie': spielkategorie.getOutput(),
+            'gruppengroesseMin': gruppengroesseMin.getOutput().toInt(),
+            'gruppengroesseMax': gruppengroesseMax.getOutput().toInt(),
+            'gruppengroesseZusatz': gruppengroesseZusatz.getOutput(),
+            'ort': ort.getOutput(),
+            /*skizze: skizze.getOutput()*/
+            'alterMin': alterMin.getOutput().toInt(),
+            'alterMax': alterMax.getOutput().toInt(),
+            'alterZusatz': alterZusatz.getOutput(),
+            'dauerMin': dauerMin.getOutput(),
+            'dauerMax': dauerMax.getOutput(),
+            'dauerZusatz': dauerZusatz.getOutput(),
+            'materialien': materialien.getOutput(),
+            'vorbereitung': vorbereitung.getOutput(),
+            'ablauf': ablauf.getOutput(),
+            'varianten': varianten.getOutput(),
+            'ausserdem': ausserdem.getOutput(),
+            'eigeneNotizen': eigeneNotizen.getOutput(),
+          });
         return _leavePage ?? false;
       }else //wenn noch keine Eingaben gemacht worden sind
         return true;

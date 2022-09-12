@@ -75,7 +75,7 @@ class CheckboxStringItem extends StatefulWidget {
   final DatabaseSpiele database;
   final String labelname, infoText;
   List<String> auswahl;
-  final List<String> initialValue;//auch am Ende ausgegeben
+  final initialValue; // type List<String> //auch am Ende ausgegeben
   final bool canAddChoice;
   final TextEditingController _textEditingController = TextEditingController();
   final changed;

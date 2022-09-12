@@ -578,6 +578,29 @@ class DatabaseSpiele {
     }catch(err){sendError(err.toString()+'\n in database > removeNote() while removing '+title);}
   }
 
+  /// Gibt den zuletzt gespeicherten Entwurf aus. Wenn keiner existiert, wird eine leere Map ausgegeben.
+  /// async type
+  /// return: Map<String,dynamic>
+  Future<Map<String,dynamic>> getEntwurfNeuesSpiel() async {
+    try{
+      return json.decode((await SharedPreferences.getInstance()).getString('entwurf') ?? '{}');
+    }catch(err){
+      sendError(err.toString()+'\n in database > getEntwurfNeuesSpiel()');
+      return {};
+    }
+  }
+
+  Future<void> setEntwurfNeuesSpiel(Map<String,dynamic> value) async {
+    try{
+      if (value != null)
+        return (await SharedPreferences.getInstance()).setString('entwurf',json.encode(value));
+      else
+        (await SharedPreferences.getInstance()).remove('entwurf');
+    }catch(err){
+      sendError(err.toString()+'\n in database > setEntwurfNeuesSpiel()');
+    }
+  }
+
   Future<void> addSpiel(
     String namenNew,
     List<String> gruppenphaseNew,
