@@ -10,25 +10,25 @@ import 'herbert_progress_indicator.dart';
 class Spielewidgetliste extends StatefulWidget {
   final bool hochkant;
   final double _heightOfGrid;
-  List<String> spieleliste;
-  List<Widget> _listItems;
+  List<String>? spieleliste;
+  late List<Widget> _listItems;
   final TextEditingController _controller;
   final ScrollController _startseitencontroller;
   final DatabaseSpiele database;
-  Function callbackRefreshState;
-  final Function reloadStartseite;
+  Function? callbackRefreshState;
+  final Function? reloadStartseite;
   Spielewidgetliste(this.hochkant, this._heightOfGrid, this._controller, this._startseitencontroller, this.database, this.reloadStartseite);
 
   Future<void> connectToFirebase(BuildContext context) async{
     try {
-      if(FirebaseAuth.instance.currentUser == null || !FirebaseAuth.instance.currentUser.isAnonymous) {//d.h. beim Starten der App
+      if(FirebaseAuth.instance.currentUser == null || !FirebaseAuth.instance.currentUser!.isAnonymous) {//d.h. beim Starten der App
         FirebaseFirestore.instance.settings = Settings(persistenceEnabled: true,cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED);//Einstellungen in Firebase für den (Offline-)Cache
         await FirebaseAuth.instance.signInAnonymously();
         await database.syncCloud(context); //await nutzt vllt. nichts. Es wartet nur auf den erfolgreichen Bau des AlertDialogs, aber nicht auf die fertige Synchronisierung
-        if ((await database.getAlleNamen() ?? []).isNotEmpty) {
+        if ((await database.getAlleNamen()).isNotEmpty) {
           await updateSpieleliste();
           if (reloadStartseite != null)
-            reloadStartseite();
+            reloadStartseite!();
         } else {
           _listItems = [
             ListTile(title: SelectableText(
@@ -48,25 +48,25 @@ class Spielewidgetliste extends StatefulWidget {
   Future<void> refreshHomepage() async {
     await updateSpieleliste();
     if(callbackRefreshState != null)
-      callbackRefreshState();
+      callbackRefreshState!();
   }
 
   Future<void> updateSpieleliste() async {
     try{
       spieleliste = [];
       Map<String,bool> geliked = {};
-      for(String key in await database.getAlleNamen() ?? [])
-        if(key.toUpperCase().contains((_controller.text ?? '').toUpperCase().trim())) {
-          spieleliste.add(key);
+      for(String key in await database.getAlleNamen())
+        if(key.toUpperCase().contains((_controller.text).toUpperCase().trim())) {
+          spieleliste!.add(key);
           geliked.addAll({key: await database.isPinned(key)});
         }
 
-      spieleliste.sort((a, b) {
-        final bool aBeginsWithSearchedText = a.toUpperCase().startsWith((_controller.text ?? '').toUpperCase().trim());
-        final bool bBeginsWithSearchedText = b.toUpperCase().startsWith((_controller.text ?? '').toUpperCase().trim());
-        if (geliked[a] && !geliked[b])
+      spieleliste!.sort((a, b) {
+        final bool aBeginsWithSearchedText = a.toUpperCase().startsWith((_controller.text).toUpperCase().trim());
+        final bool bBeginsWithSearchedText = b.toUpperCase().startsWith((_controller.text).toUpperCase().trim());
+        if (geliked[a]! && !geliked[b]!)
           return -1;
-        if (!geliked[a] && geliked[b])
+        if (!geliked[a]! && geliked[b]!)
           return 1;
         if (aBeginsWithSearchedText && !bBeginsWithSearchedText)
           return -1;
@@ -76,13 +76,13 @@ class Spielewidgetliste extends StatefulWidget {
       });
 
       _listItems = [];
-      if ((spieleliste ?? []).isNotEmpty) {
+      if (spieleliste!.isNotEmpty) {
         //zeige nur die "alten" Spiele an
-        for (String value in database.getNeueNamen() ?? []) {
-          spieleliste.remove(value);
+        for (String value in database.getNeueNamen()) {
+          spieleliste!.remove(value);
         }
         //kreiere eine Widget-Liste aus der String-Liste
-        for (String key in spieleliste) {
+        for (String key in spieleliste!) {
           _listItems.add(SpielItem(database, key, true));
         }
       }else
@@ -106,7 +106,7 @@ class _SpielewidgetlisteState extends State<Spielewidgetliste> {
   @override
   Widget build(BuildContext context) {
     widget.callbackRefreshState = this.refreshState;
-    bool editingAllowed;
+    late bool editingAllowed;
     return LayoutBuilder(
       builder: (context,boxConstraints) {
         return Column(
@@ -118,7 +118,7 @@ class _SpielewidgetlisteState extends State<Spielewidgetliste> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   SizedBox(
-                    width: boxConstraints.maxWidth-110, // Die 120 Pixel sind für den Randomize-Button hierhinter reserviert
+                    width: boxConstraints.maxWidth-2*80, // Die 2*80 Pixel sind für den Shuffle- und den Sort-Button hierhinter reserviert
                     child: TextFormField(
                       controller: widget._controller,
                       decoration: InputDecoration(
@@ -132,17 +132,17 @@ class _SpielewidgetlisteState extends State<Spielewidgetliste> {
                           onPressed: () async {
                             FocusScope.of(this.context).unfocus();
                             widget._controller.clear();
-                            await widget.updateSpieleliste().then((value) => {if (widget.hochkant ?? true) widget._startseitencontroller.jumpTo(1)});
+                            await widget.updateSpieleliste().then((value) => {if (widget.hochkant) widget._startseitencontroller.jumpTo(1)});
                           },
                         ),
                       ),
                       keyboardType: TextInputType.text,
                       onChanged: (String value) async {
-                        await widget.updateSpieleliste().then((value) => {if (widget.hochkant ?? true) widget._startseitencontroller.jumpTo(widget._heightOfGrid)});
+                        await widget.updateSpieleliste().then((value) => {if (widget.hochkant) widget._startseitencontroller.jumpTo(widget._heightOfGrid)});
                         setState(() {});
                       },
-                      onFieldSubmitted: (String value) => {if (widget.hochkant ?? true) widget._startseitencontroller.jumpTo(1)},
-                      onTap: () => {if (widget.hochkant ?? true) widget._startseitencontroller.jumpTo(widget._heightOfGrid)},
+                      onFieldSubmitted: (String value) => {if (widget.hochkant) widget._startseitencontroller.jumpTo(1)},
+                      onTap: () => {if (widget.hochkant) widget._startseitencontroller.jumpTo(widget._heightOfGrid)},
                     ),
                   ),
 
@@ -157,15 +157,27 @@ class _SpielewidgetlisteState extends State<Spielewidgetliste> {
                       setState(() {});
                     },
                   ),
+
+                  Container(width: 10,),
+
+                  // Randomisiere die Spieleliste
+                  IconButton(
+                    tooltip: 'Lexikalisch sortieren',
+                    icon: Icon(Icons.abc),
+                    onPressed: () {
+                      widget.updateSpieleliste();
+                      setState(() {});
+                    },
+                  ),
                 ],
               ),
             ),
             FutureBuilder(
-              future: () async {editingAllowed = await widget.database.isEditingAllowed() ?? false;}(),
+              future: () async {editingAllowed = await widget.database.isEditingAllowed();}(),
               builder: (BuildContext context, AsyncSnapshot snapshot){
                 if(snapshot.connectionState == ConnectionState.waiting)
                   return Container();
-                if(editingAllowed ?? false)
+                if(editingAllowed)
                   return Container(//neues Spiel hinzufügen
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     decoration: BoxDecoration(
@@ -180,7 +192,7 @@ class _SpielewidgetlisteState extends State<Spielewidgetliste> {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
-                          color: Theme.of(context).textTheme.caption.color, //deckendes Weiss dank caption anstelle von bodyText2
+                          color: Theme.of(context).textTheme.bodySmall?.color, //deckendes Weiss dank caption anstelle von bodyText2
                         ),
                       ),
                       onTap: () {

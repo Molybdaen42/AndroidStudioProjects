@@ -9,7 +9,7 @@ class StringItem extends StatefulWidget {
   StringItem(this._database,this._labelname);
 
   String getOutput(){
-    return _res ?? '';
+    return _res;
   }
   @override
   _StringItemState createState() => _StringItemState();
@@ -39,13 +39,14 @@ class _StringItemState extends State<StringItem> {
 
 class DropdownButtonSearchItem extends StatefulWidget {
   final DatabaseSpiele _database;
-  String res = '<keine Auswahl>';
+  final String defRes = '<keine Auswahl>';
+  String? res;
   final String labelname;
   final List<String> auswahl;
   DropdownButtonSearchItem(this._database,this.labelname,this.auswahl);
 
   String getOutput(){
-    return res ?? '<keine Auswahl>';
+    return res ?? defRes;
   }
   @override
   _DropdownButtonSearchItemState createState() => _DropdownButtonSearchItemState();
@@ -54,8 +55,8 @@ class _DropdownButtonSearchItemState extends State<DropdownButtonSearchItem> {
   @override
   Widget build(BuildContext context) {
     try{
-      if(!widget.auswahl.contains('<keine Auswahl>'))
-        widget.auswahl.insert(0, '<keine Auswahl>');
+      if(!widget.auswahl.contains(widget.defRes))
+        widget.auswahl.insert(0, widget.defRes);
 
       return ListTile(
         title: Text(widget.labelname,
@@ -69,7 +70,7 @@ class _DropdownButtonSearchItemState extends State<DropdownButtonSearchItem> {
                 child: SizedBox(child: Text(s,style: TextStyle(fontSize: 15),),width: 140),
               );
             }).toList(),
-            onChanged: (String value) {
+            onChanged: (String? value) {
               setState(() {
                 widget.res = value;
               });
@@ -92,7 +93,7 @@ class IntSearchItem extends StatefulWidget {
   IntSearchItem(this._database,this._labelname);
 
   int getOutput(){
-    return _res ?? 0;
+    return _res;
   }
   @override
   _IntSearchItemState createState() => _IntSearchItemState();
@@ -158,15 +159,15 @@ class _DoubleSearchItemState extends State<DoubleSearchItem> {
 
 class BoolSearchItem extends StatefulWidget {
   final DatabaseSpiele _database;
-  DropdownButtonSearchItem _ddbsi;
-  bool result = false;
+  late DropdownButtonSearchItem _ddbsi;
+  bool? result = false;
   final String _labelname;
   final bool tristate;
   BoolSearchItem(this._database,this._labelname,{this.tristate=true});
 
-  bool getOutput(){
+  bool? getOutput(){
     if (tristate) {
-      switch (_ddbsi.getOutput() ?? '') {
+      switch (_ddbsi.getOutput()) {
         case 'ja':
           return true;
         case 'nein':
@@ -183,7 +184,7 @@ class BoolSearchItem extends StatefulWidget {
 }
 
 class _BoolSearchItemState extends State<BoolSearchItem> {
-  void update(bool state){
+  void update(bool? state){
     setState(() {
       widget.result = state;
     });

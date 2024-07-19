@@ -19,9 +19,9 @@ bool isEqual(List<dynamic> a, List<dynamic> b){
 class RoundButton extends StatelessWidget {
   final Widget child;
   final VoidCallback onPressed;
-  final Color bgColor;
-  final ButtonStyle style;
-  const RoundButton({@required this.child, @required this.onPressed, this.bgColor, this.style});
+  final Color? bgColor;
+  final ButtonStyle? style;
+  const RoundButton({required this.child, required this.onPressed, this.bgColor, this.style});
 
   @override
   Widget build(BuildContext context) {
@@ -47,14 +47,15 @@ class DoubleDivider extends StatelessWidget {
     this.indent,
     this.endIndent,
     this.color,
-  }) : assert(height == null || height >= 0.0),
-        assert(thickness == null || thickness >= 0.0),
+  }) : assert(height >= 0.0),
+        assert(thickness >= 0.0),
         assert(indent == null || indent >= 0.0),
         assert(endIndent == null || endIndent >= 0.0),
         super(key: key);
 
-  final double height, thickness, indent, endIndent;
-  final Color color;
+  final double height, thickness;
+  final double? indent, endIndent;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {

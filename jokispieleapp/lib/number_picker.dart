@@ -13,12 +13,12 @@ class NumberPicker extends StatefulWidget {
   final double fontSize, height;
   final bool integer;
   NumberPicker(this.database,
-      {@required this.min,
-      @required this.max,
-      @required this.stepsize,
-      @required this.value,
-      @required this.onChanged,
-      @required this.integer,
+      {required this.min,
+      required this.max,
+      required this.stepsize,
+      required this.value,
+      required this.onChanged,
+      required this.integer,
       this.text = '',
       this.fontSize = 17,
       this.height=40});
@@ -56,7 +56,7 @@ class _NumberPickerState extends State<NumberPicker> {
             padding: const EdgeInsets.symmetric(vertical: 5),
             child: Container(
               width: min(constraints.maxWidth,270),
-              color: Theme.of(context).buttonColor,
+              color: Theme.of(context).dialogBackgroundColor,
               child: Row(
                 mainAxisSize: MainAxisSize.max,
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -69,7 +69,7 @@ class _NumberPickerState extends State<NumberPicker> {
                   Text('   ' + widget.text + ' ' + (widget.integer ? widget.value.toInt().toString() : widget.value.toString()),
                       style: TextStyle(
                         fontSize: widget.fontSize,
-                        color: Theme.of(context).textTheme.bodyText2.color,
+                        color: Theme.of(context).textTheme.bodyMedium?.color,
                       )),
                   /*Column(
                     children: [

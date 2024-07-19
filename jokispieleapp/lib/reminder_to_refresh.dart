@@ -3,7 +3,7 @@ import 'package:jokispieleapp/database.dart';
 
 ///Aufgerufen beim Start. Prüft, ob Nachricht an der Zeit ist und sendet diese dann.
 void checkReminder(DatabaseSpiele database, BuildContext context) async {
-  DateTime timer = await database.getReminderTimer();
+  DateTime? timer = await database.getReminderTimer();
   if(timer != null){ //sonst kam Fehler auf oder Reminder ist nicht aktiv
     DateTime now = DateTime.now();
     if( ! timer.add(Duration(days: 10)).isAfter(now)) //Klingeling!!!
@@ -49,7 +49,7 @@ void sagBescheid(DatabaseSpiele database, BuildContext context,int passedDays){
 ///Reminder-Switch, die aktiviert, dass man regelmäßig eine Nachricht bekommt, wenn man nicht mit der Cloud synchronisiert
 class ReminderSwitch extends StatefulWidget {
   final DatabaseSpiele database;
-  bool _active;
+  bool? _active;
   ReminderSwitch(this.database);
   @override
   _ReminderSwitchState createState() => _ReminderSwitchState();
@@ -58,7 +58,7 @@ class ReminderSwitch extends StatefulWidget {
 class _ReminderSwitchState extends State<ReminderSwitch> {
   Future<void> initData() async {
     if(widget._active == null)
-      widget._active = (await widget.database.getReminderTimer() != null) ?? false;
+      widget._active = (await widget.database.getReminderTimer() != null);
   }
   @override
   Widget build(BuildContext context) {
@@ -71,14 +71,14 @@ class _ReminderSwitchState extends State<ReminderSwitch> {
           else {
             try{
               return Container(//Button für Fehlermeldungen
-                color: Theme.of(context).buttonColor,
+                color: Theme.of(context).dialogBackgroundColor,
                 child: SwitchListTile(
                   title: Text('Regelmäßige Erinnerung, die Spieleliste zu aktualisieren:',
                       style: TextStyle(
                         fontSize: 17,
-                        color: Theme.of(context).textTheme.bodyText2.color,
+                        color: Theme.of(context).textTheme.bodyMedium?.color,
                       )),
-                  value: widget._active,
+                  value: widget._active ?? false,
                   onChanged: (bool value) {
                     try {
                       widget.database.resetReminderTimer(value).then((v) => setState((){widget._active = value;}));

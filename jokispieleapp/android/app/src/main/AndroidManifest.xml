@@ -40,7 +40,7 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
 
-            <!-- ToDo
+            <!-- ToDo: Shortcuts
             The shortcuts (these few things popping up while holding the app icon pressed).
             <meta-data
                 android:name="android.app.shortcuts"

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
 class HerbertCircularProgressIndicator extends StatefulWidget {
-  HerbertCircularProgressIndicator({Key key}) : super(key: key);
+  HerbertCircularProgressIndicator({Key? key}) : super(key: key);
 
   @override
   _HerbertCircularProgressIndicatorState createState() => new _HerbertCircularProgressIndicatorState();
@@ -10,8 +10,8 @@ class HerbertCircularProgressIndicator extends StatefulWidget {
 }
 
 class _HerbertCircularProgressIndicatorState extends State<HerbertCircularProgressIndicator> with SingleTickerProviderStateMixin {
-  Animation<double> _angleAnimation;
-  AnimationController _controller;
+  late Animation<double> _angleAnimation;
+  late AnimationController _controller;
 
 
   @override
@@ -73,14 +73,14 @@ class _HerbertCircularProgressIndicatorState extends State<HerbertCircularProgre
 
 
 class HerbertLinearProgressIndicator extends StatefulWidget {
-  HerbertLinearProgressIndicator({Key key}) : super(key: key);
+  HerbertLinearProgressIndicator({Key? key}) : super(key: key);
   @override
   _HerbertLinearProgressIndicatorState createState() => new _HerbertLinearProgressIndicatorState();
 }
 
 class _HerbertLinearProgressIndicatorState extends State<HerbertLinearProgressIndicator> with SingleTickerProviderStateMixin {
-  Animation<double> _widthAnimation;
-  AnimationController _controller;
+  late Animation<double> _widthAnimation;
+  late AnimationController _controller;
 
   @override
   void initState() {

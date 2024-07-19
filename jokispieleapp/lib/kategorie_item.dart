@@ -6,7 +6,7 @@ import 'spiel_item.dart';
 class KategorieItem extends StatelessWidget {
   final DatabaseSpiele database;
   final String kategorie;
-  List<String> foundSpiele;
+  late List<String> foundSpiele;
   bool loaded = false;
 
   KategorieItem(this.database,this.kategorie) {
@@ -16,8 +16,8 @@ class KategorieItem extends StatelessWidget {
   Future<void> loadData() async {
     try {
       foundSpiele = [];
-      if (kategorie != null && kategorie != '' && kategorie != '<keine Auswahl>')
-        for (String key in await database.getAlleNamen() ?? [])
+      if (kategorie != '' && kategorie != '<keine Auswahl>')
+        for (String key in await database.getAlleNamen())
           if (List<String>.from(await database.spielkategorie(key)).contains(kategorie))
             foundSpiele.add(key);
       loaded = true;
@@ -30,7 +30,7 @@ class KategorieItem extends StatelessWidget {
   Widget build(BuildContext context) {
     try {
       return TextButton(
-          child: Text(kategorie, style: TextStyle(fontSize: 10, color: Theme.of(context).textTheme.bodyText2.color),
+          child: Text(kategorie, style: TextStyle(fontSize: 10, color: Theme.of(context).textTheme.bodyMedium?.color),
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center),
           onPressed: () {

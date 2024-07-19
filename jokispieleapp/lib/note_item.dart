@@ -26,7 +26,7 @@ class _NoteItemState extends State<NoteItem> {
         child: ListTile(
           tileColor: Theme.of(context).brightness == Brightness.dark
               ? Color.alphaBlend(
-                  Random().nextBool() ? Colors.green[900].withOpacity(0.4) : Colors.brown.withOpacity(0.4),
+                  Random().nextBool() ? Colors.green[900]!.withOpacity(0.4) : Colors.brown.withOpacity(0.4),
                   Color.fromRGBO(Random().nextInt(56)+10, Random().nextInt(56)+10, Random().nextInt(56)+10, 1)) //random Farbgebung mit vorgeschriebenen Wahrscheinlichkeiten
               : Colors.white, //Theme.of(context).cardColor,
           title: Text(widget.title,
@@ -159,7 +159,7 @@ class _DetailsState extends State<Details> {
                           SelectableText(widget.title, textAlign: TextAlign.center, style: TextStyle(fontSize: 25,fontWeight: FontWeight.bold),),
                           SelectableText(widget.date + '\n', textAlign: TextAlign.center,),
                           FutureBuilder(
-                            future: widget.database.getSchriftgroesse().then((value) => schriftgroesse = value ?? 17),
+                            future: widget.database.getSchriftgroesse().then((value) => schriftgroesse = value),
                             builder: (context, snapshot) {
                               if(snapshot.connectionState == ConnectionState.waiting)
                                 return HerbertCircularProgressIndicator();

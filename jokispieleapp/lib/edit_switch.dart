@@ -5,7 +5,7 @@ import 'database.dart';
 ///Switch zum Beweisen, dass man ein Teamy der Joki ist
 class EditSwitch extends StatefulWidget {
   final DatabaseSpiele database;
-  bool _editingAllowed;
+  bool? _editingAllowed;
   EditSwitch(this.database);
   @override
   _EditSwitchState createState() => _EditSwitchState();
@@ -14,7 +14,7 @@ class EditSwitch extends StatefulWidget {
 class _EditSwitchState extends State<EditSwitch> {
   Future<void> initData() async {
     if(widget._editingAllowed == null)
-      widget._editingAllowed = await widget.database.isEditingAllowed() ?? false;
+      widget._editingAllowed = await widget.database.isEditingAllowed();
   }
 
   Future<void> check(String value) async {
@@ -60,14 +60,14 @@ class _EditSwitchState extends State<EditSwitch> {
             else {
               try{
                 return Container(//Button für Fehlermeldungen
-                  color: Theme.of(context).buttonColor,
+                  color: Theme.of(context).dialogBackgroundColor,
                   child: SwitchListTile(
                     title: Text('Bearbeitungsmodus aktiv:',
                         style: TextStyle(
                           fontSize: 17,
-                          color: Theme.of(context).textTheme.bodyText2.color,
+                          color: Theme.of(context).textTheme.bodyMedium?.color,
                         )),
-                    value: widget._editingAllowed,
+                    value: widget._editingAllowed ?? false,
                     onChanged: (bool value) async {
                       try {
                         if(value) {

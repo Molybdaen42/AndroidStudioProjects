@@ -18,46 +18,46 @@ class EditSpiel extends StatefulWidget {
 class _EditSpielState extends State<EditSpiel> {
   bool changed = false; // sobald ein Eintrag verändert wurde, wird changed auf true gesetzt
 
-  OpenStringItem title;
-  CheckboxStringItem gruppenphase;
-  CheckboxStringItem spielkategorie;
-  OpenIntItem gruppengroesseMin;
-  OpenIntItem gruppengroesseMax;
-  OpenStringItem gruppengroesseZusatz;
-  OpenStringItem ort;
-  OpenIntItem alterMin;
-  OpenIntItem alterMax;
-  OpenStringItem alterZusatz;
-  OpenIntItem dauerMin;
-  OpenIntItem dauerMax;
-  OpenStringItem dauerZusatz;
-  OpenStringItem materialien;
-  OpenStringItem vorbereitung;
-  OpenStringItem ablauf;
-  OpenStringItem varianten;
-  OpenStringItem ausserdem;
-  OpenImageItem skizze;
-  OpenStringItem eigeneNotizen;
+  OpenStringItem? title;
+  CheckboxStringItem? gruppenphase;
+  CheckboxStringItem? spielkategorie;
+  OpenIntItem? gruppengroesseMin;
+  OpenIntItem? gruppengroesseMax;
+  OpenStringItem? gruppengroesseZusatz;
+  OpenStringItem? ort;
+  OpenIntItem? alterMax;
+  OpenIntItem? alterMin;
+  OpenStringItem? alterZusatz;
+  OpenIntItem? dauerMin;
+  OpenIntItem? dauerMax;
+  OpenStringItem? dauerZusatz;
+  OpenStringItem? materialien;
+  OpenStringItem? vorbereitung;
+  OpenStringItem? ablauf;
+  OpenStringItem? varianten;
+  OpenStringItem? ausserdem;
+  OpenImageItem? skizze;
+  OpenStringItem? eigeneNotizen;
 
   // namenAlt ist widget.namenAlt
-  List<String> gruppenphaseAlt;
-  List<String> spielkategorieAlt;
-  int gruppengroesseMinAlt;
-  int gruppengroesseMaxAlt;
-  String gruppengroesseZusatzAlt;
-  String ortAlt;
-  int alterMinAlt;
-  int alterMaxAlt;
-  String alterZusatzAlt;
-  int dauerMinAlt;
-  int dauerMaxAlt;
-  String dauerZusatzAlt;
-  String materialienAlt;
-  String vorbereitungAlt;
-  String ablaufAlt;
-  String variantenAlt;
-  String ausserdemAlt;
-  String eigeneNotizenAlt;
+  late List<String> gruppenphaseAlt;
+  late List<String> spielkategorieAlt;
+  late int gruppengroesseMinAlt;
+  late int gruppengroesseMaxAlt;
+  late String gruppengroesseZusatzAlt;
+  late String ortAlt;
+  late int alterMinAlt;
+  late int alterMaxAlt;
+  late String alterZusatzAlt;
+  late int dauerMinAlt;
+  late int dauerMaxAlt;
+  late String dauerZusatzAlt;
+  late String materialienAlt;
+  late String vorbereitungAlt;
+  late String ablaufAlt;
+  late String variantenAlt;
+  late String ausserdemAlt;
+  late String eigeneNotizenAlt;
 
   void wasChanged(){
     changed = true;
@@ -111,60 +111,60 @@ class _EditSpielState extends State<EditSpiel> {
 
   Future<void> speichern() async {
     try{
-      if(title.getOutput() == '')//wenn das Namensfeld leer ist
+      if(title?.getOutput() == '')//wenn das Namensfeld leer ist
         showDialog(context: context, builder: (BuildContext context) => AlertDialog(title: Text('Warnung:'),
             content: Text('Das Spiel ist traurig, wenn es keinen Namen hat :('),
             actions: [TextButton(child: Text('OK'), onPressed: () => Navigator.pop(context))]));
-      else if(title.getOutput() != widget.titleAlt && (await widget.database.getAlleNamen() ?? []).contains(title.getOutput()))//wenn der neue Namen schon existiert
+      else if(title?.getOutput() != widget.titleAlt && (await widget.database.getAlleNamen()).contains(title?.getOutput()))//wenn der neue Namen schon existiert
         showDialog(context: context, builder: (BuildContext context) => AlertDialog(title: Text('Warnung:'),
             content: Text('Der neue Spielname existiert schon. Jenes andere Spiel würde überschrieben werden. Wenn Du es wirklich ändern willst, kannst Du es über die Bearbeitungsfunktion in der Detailansicht jenes Spiels tun.'),
             actions: [TextButton(child: Text('OK'), onPressed: () => Navigator.pop(context))]));
-      else if(/*gruppenphase.textFieldIsNotEmpty() ||*/ spielkategorie.textFieldIsNotEmpty())//Wenn eine neue Spielkategorie noch nicht bestätigt wurde
+      else if(/*gruppenphase.textFieldIsNotEmpty() ||*/ spielkategorie==null || spielkategorie!.textFieldIsNotEmpty())//Wenn eine neue Spielkategorie noch nicht bestätigt wurde
         showDialog(context: context, builder: (BuildContext context) => AlertDialog(title: Text('Warnung:'),
             content: Text('Bitte bestätige die neue Gruppenphase/Spielkategorie mit <OK> bzw. <ENTER> im entsprechenden Feld.'),
             actions: [TextButton(child: Text('OK'), onPressed: () => Navigator.pop(context))]));
       else if(//gruppenphase.getOutput()==[] && spielkategorie.getOutput()==[]&&
-            gruppengroesseMin.getOutput()==0 && gruppengroesseMax.getOutput()==0 && gruppengroesseZusatz.getOutput()==''
-            &&ort.getOutput()==''
-            &&alterMin.getOutput()==0 && alterMax.getOutput()==0 && alterZusatz.getOutput()==''
-            &&dauerMin.getOutput()==0 && dauerMax.getOutput()==0 && dauerZusatz.getOutput()==''
-            &&materialien.getOutput()==''
-            &&vorbereitung.getOutput()==''
-            &&ablauf.getOutput()==''
-            &&varianten.getOutput()==''
-            &&ausserdem.getOutput()==''
-            &&eigeneNotizen.getOutput()=='')//falls alle Felder leer sind
+            gruppengroesseMin?.getOutput()==0 && gruppengroesseMax?.getOutput()==0 && gruppengroesseZusatz?.getOutput()==''
+            &&ort?.getOutput()==''
+            &&alterMin?.getOutput()==0 && alterMax?.getOutput()==0 && alterZusatz?.getOutput()==''
+            &&dauerMin?.getOutput()==0 && dauerMax?.getOutput()==0 && dauerZusatz?.getOutput()==''
+            &&materialien?.getOutput()==''
+            &&vorbereitung?.getOutput()==''
+            &&ablauf?.getOutput()==''
+            &&varianten?.getOutput()==''
+            &&ausserdem?.getOutput()==''
+            &&eigeneNotizen?.getOutput()=='')//falls alle Felder leer sind
         showDialog(context: context, builder: (BuildContext context) => AlertDialog(title: Text('Warnung:'),
             content: Text('Bitte fülle die Spielanleitung aus. Danke.'),
             actions: [TextButton(child: Text('OK'), onPressed: () => Navigator.pop(context))]));
       else{
-        if ((title.getOutput() ?? widget.titleAlt) != widget.titleAlt) { //wenn der Name verändert wurde
+        if ((title?.getOutput() ?? widget.titleAlt) != widget.titleAlt) { //wenn der Name verändert wurde
           await widget.database.deleteSpiel(widget.titleAlt);
         }
         await widget.database.addSpiel(
-          title.getOutput(),
-          gruppenphase.getOutput(),
-          spielkategorie.getOutput(),
-          gruppengroesseMin.getOutput().toInt(),
-          gruppengroesseMax.getOutput().toInt(),
-          gruppengroesseZusatz.getOutput(),
-          ort.getOutput(),
+          title!.getOutput(),
+          gruppenphase?.getOutput(),
+          spielkategorie?.getOutput(),
+          gruppengroesseMin?.getOutput().toInt(),
+          gruppengroesseMax?.getOutput().toInt(),
+          gruppengroesseZusatz?.getOutput(),
+          ort?.getOutput(),
           await widget.database.skizze(widget.titleAlt),
-          alterMin.getOutput().toInt(),
-          alterMax.getOutput().toInt(),
-          alterZusatz.getOutput(),
-          dauerMin.getOutput(),
-          dauerMax.getOutput(),
-          dauerZusatz.getOutput(),
-          materialien.getOutput(),
-          vorbereitung.getOutput(),
-          ablauf.getOutput(),
-          varianten.getOutput(),
-          ausserdem.getOutput(),
-          eigeneNotizen.getOutput(),
-          await widget.database.isPinned(widget.titleAlt) ?? false,
+          alterMin?.getOutput().toInt(),
+          alterMax?.getOutput().toInt(),
+          alterZusatz?.getOutput(),
+          dauerMin?.getOutput(),
+          dauerMax?.getOutput(),
+          dauerZusatz?.getOutput(),
+          materialien?.getOutput(),
+          vorbereitung?.getOutput(),
+          ablauf?.getOutput(),
+          varianten?.getOutput(),
+          ausserdem?.getOutput(),
+          eigeneNotizen?.getOutput(),
+          await widget.database.isPinned(widget.titleAlt),
         );
-        widget.refresh(title.getOutput() ?? widget.titleAlt); //refresht den Detailscreen
+        widget.refresh(title?.getOutput() ?? widget.titleAlt); //refresht den Detailscreen
         Navigator.pop(context);
       }
     }catch(err){widget.database.sendError(err.toString()+'\n in edit > speichern()');}
@@ -192,7 +192,7 @@ class _EditSpielState extends State<EditSpiel> {
           || ausserdem.getOutput() != await widget.database.ausserdem(widget.namenAlt)
           || eigeneNotizen.getOutput() != await widget.database.eigeneNotizen(widget.namenAlt)) {*/
       if (changed){
-        bool _leavePage;
+        bool _leavePage = false;
         await showDialog<void>(
             context: context,
             builder: (BuildContext context) =>
@@ -207,7 +207,7 @@ class _EditSpielState extends State<EditSpiel> {
                       child: Text(
                           'Abbrechen', style: TextStyle(color: Colors.green)),
                       onPressed: () {
-                        _leavePage = false;
+                        //_leavePage = false;
                         Navigator.pop(context);
                       },
                     ),
@@ -222,7 +222,7 @@ class _EditSpielState extends State<EditSpiel> {
                   ],
                 )
         );
-        return _leavePage ?? false;
+        return _leavePage;
       }else //wenn noch keine Eingaben gemacht worden sind
         return true;
     }catch(err){
@@ -233,7 +233,7 @@ class _EditSpielState extends State<EditSpiel> {
 
   @override
   Widget build(BuildContext context) {
-    final Color appbarColor = Theme.of(context).brightness == Brightness.dark ? Colors.pink[900].withOpacity(0.7) : Colors.pink[700];
+    final Color? appbarColor = Theme.of(context).brightness == Brightness.dark ? Colors.pink[900]?.withOpacity(0.7) : Colors.pink[700];
     try{
       return WillPopScope(
         onWillPop: _requestPop,// wenn die Seite verlassen wird
@@ -349,7 +349,7 @@ class _EditSpielState extends State<EditSpiel> {
           floatingActionButton: FloatingActionButton(
             tooltip: 'Fertig',
             backgroundColor: appbarColor,
-            child: Icon(Icons.done, color: Theme.of(context).textTheme.bodyText2.color),
+            child: Icon(Icons.done, color: Theme.of(context).textTheme.bodyMedium?.color),
             onPressed: speichern,
           ),
         ),

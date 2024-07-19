@@ -8,11 +8,11 @@ import 'herbert_progress_indicator.dart';
 /// An sich nur ein Textfeld, aber wegen setState in ein stateful widget ausgelagert.
 class EigeneNotiz extends StatefulWidget {
   final double schriftgroesse, zeilenabstand;
-  String content;
+  String? content;
   final String title;
   final DatabaseSpiele database;
   bool gets_edited = false;
-  EigeneNotiz({@required this.schriftgroesse,@required this.zeilenabstand, @required this.content, @required this.database, @required this.title});
+  EigeneNotiz({required this.schriftgroesse,required this.zeilenabstand, required this.content, required this.database, required this.title});
 
   @override
   State<EigeneNotiz> createState() => _EigeneNotizState();
@@ -20,17 +20,27 @@ class EigeneNotiz extends StatefulWidget {
 
 class _EigeneNotizState extends State<EigeneNotiz> {
   final emptyContent = '-- Hier ist Platz für alles, was Du dir zu diesem Spiel merken möchtest. --';
+  ButtonStyle? style;
 
-  Future<void> initContent() async {
-    widget.content = await widget.database.getEigeneNotizen(widget.title) ?? '-- Hier ist Platz für dich. --';
+  Future<void> initContent(BuildContext context) async {
+    widget.content = await widget.database.getEigeneNotizen(widget.title);
     if (widget.content == '')
       widget.content = null; // Wird später durch emptyContent ersetzt.
+
+    //Style of the whole Thing
+    style = TextButtonTheme.of(context).style?.copyWith(
+        backgroundColor: MaterialStateProperty.all(Colors.blue),
+        foregroundColor: MaterialStateProperty.all(Colors.orange),
+        shadowColor:  MaterialStateProperty.all(Colors.green),
+      overlayColor:   MaterialStateProperty.all(Colors.red),
+    );
+    print(style);
   }
 
   @override
   Widget build(BuildContext context) {
     return FutureBuilder(
-      future: initContent(),
+      future: initContent(context),
       builder: (BuildContext context, AsyncSnapshot snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting)
           return HerbertCircularProgressIndicator();
@@ -42,9 +52,10 @@ class _EigeneNotizState extends State<EigeneNotiz> {
               style: TextStyle(
                   fontSize: widget.schriftgroesse,
                   height: widget.zeilenabstand,
-                  color: Theme.of(context).textTheme.bodyText2.color),
+                  color: Theme.of(context).textTheme.bodyMedium?.color),
               textAlign: TextAlign.start,),
             onPressed: () => setState(() => widget.gets_edited = true),
+            style: style,
           );
 
         else {
@@ -53,7 +64,7 @@ class _EigeneNotizState extends State<EigeneNotiz> {
             hintText: Random().nextInt(2) == 0
                 ? 'Die große Wiese eignet sich gut.'
                 : 'Lieblingsspiel der Konfis 2021',
-            initialValue: widget.content,
+            initialValue: widget.content??'',
           );
           return Column(
             children: [
@@ -67,7 +78,7 @@ class _EigeneNotizState extends State<EigeneNotiz> {
                         'Abbrechen', style: TextStyle(color: Colors.red)),
                     onPressed: () {
                       widget.database.setEigeneNotizen(
-                          widget.title, widget.content);
+                          widget.title, widget.content??'');
                       setState(() => widget.gets_edited = false);
                     },
                   ),
@@ -77,8 +88,7 @@ class _EigeneNotizState extends State<EigeneNotiz> {
                         'Fertig', style: TextStyle(color: Colors.green)),
                     onPressed: () {
                       String new_content = tf.getOutput();
-                      if (new_content != null)
-                        widget.database.setEigeneNotizen(widget.title, new_content.trim());
+                      widget.database.setEigeneNotizen(widget.title, new_content);
                       setState(() => widget.gets_edited = false);
                     },
                   ),
@@ -99,7 +109,6 @@ Future<void> showEditEigeneNotiz(DatabaseSpiele database, String title, refresh,
     hintText: Random().nextInt(2) == 0 ? 'Die große Wiese eignet sich gut.' : 'Lieblingsspiel der Konfis 2021',
     initialValue: old_value,
     changed: (String new_value) {
-      if (new_value == null) return;
       database.setEigeneNotizen(title,new_value.trim());
       refresh();
     },

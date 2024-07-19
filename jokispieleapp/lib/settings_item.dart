@@ -25,9 +25,9 @@ class _SettingsItemState extends State<SettingsItem> {
   //List<String> _themeauswahl = ['Hell','Dunkel'];
   Future<void> initPrefs() async {
     if(_schriftgroesse == 0)//nur beim ersten Mal
-      _schriftgroesse = await widget.database.getSchriftgroesse() ?? 17;
+      _schriftgroesse = await widget.database.getSchriftgroesse();
     if(_zeilenabstand == 0)//nur beim ersten Mal
-      _zeilenabstand = await widget.database.getZeilenabstand() ?? 1.5;
+      _zeilenabstand = await widget.database.getZeilenabstand();
   }
 
   @override
@@ -71,13 +71,13 @@ class _SettingsItemState extends State<SettingsItem> {
                             child: Column(
                               children: [
                                 Container(//Button für Dark Mode
-                                  color: Theme.of(context).buttonColor,
+                                  color: Theme.of(context).dialogBackgroundColor,
                                   width: 220,
                                   child: SwitchListTile(
                                     title: Text('Darkmode:',
                                         style: TextStyle(
                                           fontSize: 17,
-                                          color: Theme.of(context).textTheme.bodyText2.color,
+                                          color: Theme.of(context).textTheme.bodyMedium?.color,
                                         )),
                                     value: Theme.of(context).brightness == Brightness.dark,
                                     onChanged: (bool value) => widget.toggleDarkMode(value),
@@ -114,14 +114,14 @@ class _SettingsItemState extends State<SettingsItem> {
                                     height: 40,
                                     thickness: 2),
                                 NumberPicker(widget.database,
-                                  //style: ElevatedButton.styleFrom(primary: Theme.of(context).buttonColor, onPrimary: Theme.of(context).textTheme.button.color),
+                                  //style: ElevatedButton.styleFrom(primary: Theme.of(context).dialogBackgroundColor, onPrimary: Theme.of(context).textTheme.button.color),
                                   value: _schriftgroesse.round().toDouble(),
                                   min: 10,
                                   max: 25,
                                   stepsize: 1,
                                   integer: true,
                                   text: 'Schriftgröße: ',
-                                  onChanged: (double value) {
+                                  onChanged: (double? value) {
                                     if(value != null){
                                       widget.database.setSchriftgroesse(value); // Verändert die Schriftgröße
                                       for (var callback in callback_setState) { // setState in den Widgets auf dieser Seite, die zu aktualisieren sind
@@ -133,14 +133,14 @@ class _SettingsItemState extends State<SettingsItem> {
                                   },
                                 ),
                                 NumberPicker(widget.database,
-                                  //style: ElevatedButton.styleFrom(primary: Theme.of(context).buttonColor, onPrimary: Theme.of(context).textTheme.button.color),
+                                  //style: ElevatedButton.styleFrom(primary: Theme.of(context).dialogBackgroundColor, onPrimary: Theme.of(context).textTheme.button.color),
                                   value: _zeilenabstand,
                                   min: 1,
                                   max: 3,
                                   stepsize: 0.1,
                                   integer: false,
                                   text: 'Zeilenabstand: ',
-                                  onChanged: (double value) {
+                                  onChanged: (double? value) {
                                     if(value != null){
                                         widget.database.setZeilenabstand(value); // Verändert die Schriftgröße
                                         for (var callback in callback_setState) { // setState in den Widgets auf dieser Seite, die zu aktualisieren sind
@@ -175,7 +175,7 @@ class _SettingsItemState extends State<SettingsItem> {
                                     height: 40,
                                     thickness: 2),
                                 ElevatedButton(
-                                  style: ElevatedButton.styleFrom(primary: Theme.of(context).buttonColor, onPrimary: Theme.of(context).textTheme.button.color),
+                                  style: ElevatedButton.styleFrom(foregroundColor: Theme.of(context).textTheme.labelLarge?.color, backgroundColor: Theme.of(context).dialogBackgroundColor),
                                   child: const Text('Lizenzen', style: TextStyle(fontSize: 17)),
                                   onPressed: () => showLicensePage(context: context, applicationIcon: const Image(image: const AssetImage("assets/icon/icon.png"),width: 30,height: 30),applicationLegalese: 'Willst Du wirklich das alles lesen? Viel Spaß dabei...'),
                                 ), //ToDo: wenn veröffentlichen, dann mit reinnehmen (?)
@@ -261,7 +261,7 @@ class _SettingsItemState extends State<SettingsItem> {
 ///Switch für's Erlauben, dass Fehlermeldungen an mich verschickt werden
 class FehlerSwitch extends StatefulWidget {
   final DatabaseSpiele database;
-  bool _fehlerWerdenHochgeladen;
+  bool? _fehlerWerdenHochgeladen;
   FehlerSwitch(this.database);
   @override
   _FehlerSwitchState createState() => _FehlerSwitchState();
@@ -270,7 +270,7 @@ class FehlerSwitch extends StatefulWidget {
 class _FehlerSwitchState extends State<FehlerSwitch> {
   Future<void> initData() async {
     if(widget._fehlerWerdenHochgeladen == null)
-      widget._fehlerWerdenHochgeladen = await widget.database.getFehlerWerdenHochgeladen() ?? false;
+      widget._fehlerWerdenHochgeladen = await widget.database.getFehlerWerdenHochgeladen();
   }
   @override
   Widget build(BuildContext context) {
@@ -283,14 +283,14 @@ class _FehlerSwitchState extends State<FehlerSwitch> {
           else {
             try{
               return Container(//Button für Fehlermeldungen
-                color: Theme.of(context).buttonColor,
+                color: Theme.of(context).dialogBackgroundColor,
                 child: SwitchListTile(
                   title: Text('Absturzberichte senden:',
                       style: TextStyle(
                         fontSize: 17,
-                        color: Theme.of(context).textTheme.bodyText2.color,
+                        color: Theme.of(context).textTheme.bodyMedium?.color,
                       )),
-                  value: widget._fehlerWerdenHochgeladen,
+                  value: widget._fehlerWerdenHochgeladen ?? false,
                   onChanged: (bool value) {
                     try {
                       widget.database.setFehlerWerdenHochgeladen(value).then((v) => setState((){widget._fehlerWerdenHochgeladen = value;}));
@@ -318,7 +318,7 @@ class _FehlerSwitchState extends State<FehlerSwitch> {
 ///Switch für ScreenKeepOn
 class ScreenKeepOnSwitch extends StatefulWidget {
   final DatabaseSpiele database;
-  bool _screenKeepOn;
+  bool? _screenKeepOn;
   ScreenKeepOnSwitch(this.database);
   @override
   _ScreenKeepOnSwitchState createState() => _ScreenKeepOnSwitchState();
@@ -327,7 +327,7 @@ class ScreenKeepOnSwitch extends StatefulWidget {
 class _ScreenKeepOnSwitchState extends State<ScreenKeepOnSwitch> {
   Future<void> initData() async {
     if(widget._screenKeepOn == null)
-      widget._screenKeepOn = await widget.database.getScreenKeepOn() ?? false;
+      widget._screenKeepOn = await widget.database.getScreenKeepOn();
   }
   @override
   Widget build(BuildContext context) {
@@ -340,14 +340,14 @@ class _ScreenKeepOnSwitchState extends State<ScreenKeepOnSwitch> {
             else {
               try{
                 return Container(//Button für ScreenKeepOn
-                  color: Theme.of(context).buttonColor,
+                  color: Theme.of(context).dialogBackgroundColor,
                   child: SwitchListTile(
                     title: Text('Hindere den Bildschirm am automatischen Abschalten:',
                         style: TextStyle(
                           fontSize: 17,
-                          color: Theme.of(context).textTheme.bodyText2.color,
+                          color: Theme.of(context).textTheme.bodyMedium?.color,
                         )),
-                    value: widget._screenKeepOn,
+                    value: widget._screenKeepOn ?? false,
                     onChanged: (bool value) {
                       try {
                         widget.database.setScreenKeepOn(value).then((v) => setState((){widget._screenKeepOn = value;}));
@@ -374,13 +374,13 @@ class _ScreenKeepOnSwitchState extends State<ScreenKeepOnSwitch> {
 
 
 class HiddenText extends StatefulWidget {
-  DatabaseSpiele database;
+  DatabaseSpiele? database;
   double schriftgroesse, zeilenabstand;
   final String title;
   final Function contentWidget;
   bool _showText = false;
-  List<dynamic> callback_setState;
-  HiddenText(this.schriftgroesse,this.zeilenabstand,this.title,this.contentWidget, {this.database,this.callback_setState});
+  List<dynamic>? callback_setState;
+  HiddenText(this.schriftgroesse,this.zeilenabstand,this.title,this.contentWidget, {this.database, this.callback_setState});
   @override
   _HiddenTextState createState() => _HiddenTextState();
 }
@@ -390,15 +390,15 @@ class _HiddenTextState extends State<HiddenText> {
     try {
       if (widget.database == null)
         widget.database = DatabaseSpiele();
-      widget.schriftgroesse = await widget.database.getSchriftgroesse();
-      widget.zeilenabstand = await widget.database.getZeilenabstand();
+      widget.schriftgroesse = await widget.database!.getSchriftgroesse();
+      widget.zeilenabstand = await widget.database!.getZeilenabstand();
       setState(() {});
     } catch (err) {}
   }
   @override
   void initState() {
     if(widget.callback_setState != null)
-      widget.callback_setState.add(cb);
+      widget.callback_setState!.add(cb);
     super.initState();
   }
   @override
@@ -406,24 +406,24 @@ class _HiddenTextState extends State<HiddenText> {
     return Column(
       children: [
         ElevatedButton(
-          style: ElevatedButton.styleFrom(primary: Theme.of(context).buttonColor, onPrimary: Theme.of(context).textTheme.button.color),
+          style: ElevatedButton.styleFrom(foregroundColor: Theme.of(context).textTheme.labelLarge?.color, backgroundColor: Theme.of(context).dialogBackgroundColor),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon((widget._showText ?? false)
+              Icon((widget._showText)
                   ? Icons.arrow_drop_down
                   : Icons.arrow_right,
-                  color: Theme.of(context).textTheme.button.color),
+                  color: Theme.of(context).textTheme.labelLarge?.color),
               Text(widget.title,
-                  style: TextStyle(fontSize: 17,color: Theme.of(context).textTheme.button.color)),
+                  style: TextStyle(fontSize: 17,color: Theme.of(context).textTheme.labelLarge?.color)),
             ],
           ),
           onPressed: () => setState(() {widget._showText = !widget._showText;}),
         ),
-        if(widget._showText ?? false)
+        if(widget._showText)
             widget.contentWidget(widget.schriftgroesse,widget.zeilenabstand),
-        if(widget._showText ?? false)
+        if(widget._showText)
           TextButton(child: Text(widget.title + ' einklappen'),
             onPressed: () => setState(() {widget._showText = !widget._showText;}),)
       ],

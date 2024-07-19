@@ -15,14 +15,14 @@ class EditNote extends StatefulWidget {
 }
 
 class _EditNoteState extends State<EditNote> {
-  OpenStringItem title, content, date;
+  late OpenStringItem title, content, date;
   // titleAlt ist widget.titleAlt
-  String contentAlt, dateAlt;
+  String? contentAlt, dateAlt;
 
   Future<void> initData() async {
     try{
-      contentAlt = await widget.database.getNotes().then((value) => value[widget.titleAlt]);
-      dateAlt = await widget.database.getDatesOfNotes().then((value) => value[widget.titleAlt]);
+      contentAlt = await widget.database.getNotes().then((value) => value?[widget.titleAlt]);
+      dateAlt = await widget.database.getDatesOfNotes().then((value) => value?[widget.titleAlt]);
 
       title = OpenStringItem(widget.database,'Titel',hintText: 'nicht freilassen!',initialValue: widget.titleAlt);
       content = OpenStringItem(widget.database,'Inhalt',hintText: 'nicht freilassen!',initialValue: contentAlt);
@@ -36,7 +36,7 @@ class _EditNoteState extends State<EditNote> {
         showDialog(context: context, builder: (BuildContext context) => AlertDialog(title: Text('Warnung:'),
             content: Text('Die Notiz ist traurig, wenn sie keinen Namen hat :('),
             actions: [TextButton(child: Text('OK'), onPressed: () => Navigator.pop(context))]));
-      else if(title.getOutput() != widget.titleAlt && (await widget.database.getAlleNamen() ?? []).contains(title.getOutput()))//wenn der neue Namen schon existiert
+      else if(title.getOutput() != widget.titleAlt && (await widget.database.getAlleNamen()).contains(title.getOutput()))//wenn der neue Namen schon existiert
         showDialog(context: context, builder: (BuildContext context) => AlertDialog(title: Text('Warnung:'),
             content: Text('Der neue Titel existiert schon. Jene andere Notiz würde überschrieben werden. Wenn Du sie wirklich ändern willst, kannst Du es über die Bearbeitungsfunktion von jener tun.'),
             actions: [TextButton(child: Text('OK'), onPressed: () => Navigator.pop(context))]));
@@ -63,9 +63,9 @@ class _EditNoteState extends State<EditNote> {
   Future<bool> _requestPop() async {
     try{
       if(title.getOutput() != widget.titleAlt
-          || content.getOutput() != await widget.database.getNotes().then((value) => value[widget.titleAlt])
-          || date.getOutput() != await widget.database.getDatesOfNotes().then((value) => value[widget.titleAlt])) {
-        bool _leavePage;
+          || content.getOutput() != await widget.database.getNotes().then((value) => value?[widget.titleAlt] ?? '')
+          || date.getOutput() != await widget.database.getDatesOfNotes().then((value) => value?[widget.titleAlt] ?? '')) {
+        bool _leavePage = false;
         await showDialog<void>(
             context: context,
             builder: (BuildContext context) =>
@@ -80,7 +80,7 @@ class _EditNoteState extends State<EditNote> {
                       child: Text(
                           'Abbrechen', style: TextStyle(color: Colors.green)),
                       onPressed: () {
-                        _leavePage = false;
+                        //_leavePage = false;
                         Navigator.pop(context);
                       },
                     ),
@@ -95,7 +95,7 @@ class _EditNoteState extends State<EditNote> {
                   ],
                 )
         );
-        return _leavePage ?? false;
+        return _leavePage;
       }else //wenn noch keine Eingaben gemacht worden sind
         return true;
     }catch(err){
@@ -106,7 +106,7 @@ class _EditNoteState extends State<EditNote> {
 
   @override
   Widget build(BuildContext context) {
-    final Color appbarColor = Theme.of(context).brightness == Brightness.dark ? Colors.pink[900].withOpacity(0.7) : Colors.pink[700];
+    final Color? appbarColor = Theme.of(context).brightness == Brightness.dark ? Colors.pink[900]?.withOpacity(0.7) : Colors.pink[700];
     try{
       return WillPopScope(
         onWillPop: _requestPop,// wenn die Seite verlassen wird
@@ -158,13 +158,13 @@ class _EditNoteState extends State<EditNote> {
                                 padding: const EdgeInsets.symmetric(horizontal: 10,vertical: 10),
                                 child: Column(
                                   children: [
-                                    title ?? Container(),
+                                    title,
                                     Row(mainAxisAlignment: MainAxisAlignment.center,children:[const Text('Inhalt'), InfotextButton('Inhalt',
                                         'Die Notiz wird für alle Teamer sichtbar sein!'),],),
-                                    content ?? Container(),
+                                    content,
                                     Row(mainAxisAlignment: MainAxisAlignment.center,children:[const Text('Datum'), InfotextButton('Datum',
                                         'Das Datum und/oder die Uhrzeit, (bis) wann die beschriebene Aktion stattfindet.\nWenn du kein Datum festlegen möchtest, dann lasse das Feld leer.'),],),
-                                    date ?? Container(),
+                                    date,
                                   ],
                                 ),
                               ),
@@ -186,7 +186,7 @@ class _EditNoteState extends State<EditNote> {
           floatingActionButton: FloatingActionButton(
             tooltip: 'Fertig',
             backgroundColor: appbarColor,
-            child: Icon(Icons.done, color: Theme.of(context).textTheme.bodyText2.color),
+            child: Icon(Icons.done, color: Theme.of(context).textTheme.bodyMedium?.color),
             onPressed: speichern,
           ),
         ),

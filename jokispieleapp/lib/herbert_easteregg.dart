@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'database.dart';
-import 'herbert_minispiel.dart';
+import 'herbert_minispiel_quiz.dart';
 import 'add.dart';
 import 'tic-tac-toe/ttt_main.dart';
 
@@ -15,6 +15,7 @@ class Herbert {
         context: context,
         builder: (BuildContext context) =>
           AlertDialog(
+            //icon: Image(image: AssetImage('assets/icon/icon.png'),height: 50, width: 50),
             scrollable: true,
             backgroundColor: Colors.lightGreenAccent,
             title: Text('Super! Du hast Herbert gefunden!',style: TextStyle(color: Colors.black)),

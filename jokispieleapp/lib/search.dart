@@ -14,14 +14,14 @@ class Search extends StatefulWidget {
 }
 
 class _SearchState extends State<Search> {
-  StringItem namen;
-  BoolSearchItem inhalt; // Inhalt in die Namenssuche miteinbeziehen?
-  DropdownButtonSearchItem gruppenphase;
-  DropdownButtonSearchItem spielkategorie;
-  IntSearchItem gruppengroesse;
-  IntSearchItem alter;
-  IntSearchItem dauer;
-  BoolSearchItem materialien;
+  late StringItem namen;
+  late BoolSearchItem inhalt; // Inhalt in die Namenssuche miteinbeziehen?
+  late DropdownButtonSearchItem gruppenphase;
+  late DropdownButtonSearchItem spielkategorie;
+  late IntSearchItem gruppengroesse;
+  late IntSearchItem alter;
+  late IntSearchItem dauer;
+  late BoolSearchItem materialien;
 
   Future<void> initData() async {
     try{
@@ -31,14 +31,14 @@ class _SearchState extends State<Search> {
       alter = IntSearchItem(widget.database,'Alter (in Jahren)');
       dauer = IntSearchItem(widget.database,'Dauer (in Minuten)');
       materialien = BoolSearchItem(widget.database,'Materialien:');
-      gruppenphase = DropdownButtonSearchItem(widget.database,'Phase der Gruppe:',(await widget.database.getAlleGruppenphasen()) ?? []);
-      spielkategorie = DropdownButtonSearchItem(widget.database,'Kategorie:',(await widget.database.getAlleSpielkategorien()) ?? []);
+      gruppenphase = DropdownButtonSearchItem(widget.database,'Phase der Gruppe:',(await widget.database.getAlleGruppenphasen()));
+      spielkategorie = DropdownButtonSearchItem(widget.database,'Kategorie:',(await widget.database.getAlleSpielkategorien()));
     }catch(err){widget.database.sendError(err.toString()+'\n in search > Search > initData()');}
   }
   @override
   Widget build(BuildContext context) {
     try{
-      final Color appbarColor = Theme.of(context).brightness == Brightness.dark ? Colors.indigo[900] : Colors.blue[700];
+      final Color? appbarColor = Theme.of(context).brightness == Brightness.dark ? Colors.indigo[900] : Colors.blue[700];
       return Scaffold(
         appBar: AppBar(
           leading: InfotextButton('Suche',
@@ -64,7 +64,7 @@ Soll Joachim eine Möglichkeit schaffen, dass nur aus den gelikten Spielen (s.u.
                               FoundItem(
                                   widget.database,
                                   namen.getOutput(),
-                                  inhalt.getOutput(),
+                                  inhalt.getOutput()!,
                                   gruppenphase.getOutput(),
                                   spielkategorie.getOutput(),
                                   gruppengroesse.getOutput(),
@@ -127,7 +127,7 @@ Soll Joachim eine Möglichkeit schaffen, dass nur aus den gelikten Spielen (s.u.
         floatingActionButton: FloatingActionButton(
           tooltip: 'Suchen',
           backgroundColor: appbarColor,
-          child: Icon(Icons.search,color: Theme.of(context).textTheme.bodyText2.color,),
+          child: Icon(Icons.search,color: Theme.of(context).textTheme.bodyMedium?.color,),
           onPressed: () {
             FocusScope.of(context).unfocus();
             Navigator.push<Widget>(
@@ -137,7 +137,7 @@ Soll Joachim eine Möglichkeit schaffen, dass nur aus den gelikten Spielen (s.u.
                         FoundItem(
                             widget.database,
                             namen.getOutput(),
-                            inhalt.getOutput(),
+                            inhalt.getOutput()!,
                             gruppenphase.getOutput(),
                             spielkategorie.getOutput(),
                             gruppengroesse.getOutput(),
@@ -164,9 +164,9 @@ class FoundItem extends StatefulWidget {
   final int gruppengroesse;
   final int alter;
   final int dauer;
-  final bool materialien;
+  final bool? materialien;
   final String titel;
-  FoundItem(this.database,this.namen,this.inhalt,this.gruppenphase,this.spielkategorie,this.gruppengroesse,this.alter,this.dauer,this.materialien,{@required this.titel});
+  FoundItem(this.database,this.namen,this.inhalt,this.gruppenphase,this.spielkategorie,this.gruppengroesse,this.alter,this.dauer,this.materialien,{required this.titel});
   @override
   _FoundItemState createState() => _FoundItemState();
 }
@@ -178,7 +178,7 @@ class _FoundItemState extends State<FoundItem> {
   Future<void> findeSpiele() async {
     try {
       if (_anzSpiele == -1) {
-        foundSpiele = await widget.database.getAlleNamen() ?? [];
+        foundSpiele = await widget.database.getAlleNamen();
         //Am Ende ausgegebene Liste ist erst vollständig und es werden im Folgenden Elemente daraus gelöscht
 
         List<Future<dynamic>> tasks = []; // multithreading => wir warten am Ende auf alle Tasks
@@ -207,7 +207,7 @@ class _FoundItemState extends State<FoundItem> {
           await Future.wait(tasks);
           tasks.clear();
         }
-        if (widget.gruppengroesse != null && widget.gruppengroesse != 0) {
+        if (widget.gruppengroesse != 0) {
           for (String key in List<String>.from(foundSpiele)) {
             tasks.add(
               widget.database.gruppengroesseMinMax(key).then((minmax) => {
@@ -220,7 +220,7 @@ class _FoundItemState extends State<FoundItem> {
           await Future.wait(tasks);
           tasks.clear();
         }
-        if (widget.alter != null && widget.alter != 0) {
+        if (widget.alter != 0) {
           for (String key in List<String>.from(foundSpiele)) {
             tasks.add(
                 widget.database.alterMinMax(key).then((minmax) => {
@@ -233,7 +233,7 @@ class _FoundItemState extends State<FoundItem> {
           await Future.wait(tasks);
           tasks.clear();
         }
-        if (widget.dauer != null && widget.dauer != 0) {
+        if (widget.dauer != 0) {
           for (String key in List<String>.from(foundSpiele)) {
             tasks.add(
                 widget.database.dauerMinMax(key).then((minmax) => {
@@ -268,7 +268,7 @@ class _FoundItemState extends State<FoundItem> {
           await Future.wait(tasks);
           tasks.clear();
         }
-        if (widget.namen != null && widget.namen != '') {
+        if (widget.namen != '') {
           String namen = widget.namen.toUpperCase().trim();
           if (!widget.inhalt) {
             // der Inhalt soll nicht durchsucht werden, sondern nur die Titel der Spiele
@@ -295,9 +295,9 @@ class _FoundItemState extends State<FoundItem> {
         for(String key in foundSpiele)
             geliked.addAll({key: await widget.database.isPinned(key)});
         foundSpiele.sort((a, b) {
-          if (geliked[a] && !geliked[b])
+          if (geliked[a]! && !geliked[b]!)
             return -1;
-          if (!geliked[a] && geliked[b])
+          if (!geliked[a]! && geliked[b]!)
             return 1;
           return a.toUpperCase().compareTo(b.toUpperCase());
         });

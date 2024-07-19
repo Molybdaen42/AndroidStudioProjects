@@ -5,7 +5,7 @@ import 'herbert_progress_indicator.dart';
 
 class NeueSpiele extends StatelessWidget {
   final DatabaseSpiele database;
-  List<Widget> neueSpiele;
+  late List<Widget> neueSpiele;
   NeueSpiele(this.database);
 
   Future<void> ladeNeueSpiele() async {

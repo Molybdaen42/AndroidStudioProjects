@@ -5,10 +5,10 @@ import 'package:jokispieleapp/infotext.dart';
 
 ///erschafft ein Textfeld, in das ein String eingetragen und ausgelesen werden kann
 class OpenStringItem extends StatefulWidget {
-  String initialValue;//String, der auch am Ende ausgegeben wird
+  String? initialValue;//String, der auch am Ende ausgegeben wird
   final DatabaseSpiele database;
   final String labelname;
-  final String hintText, infoText;
+  final String? hintText, infoText;
   final changed;
   OpenStringItem(this.database,this.labelname,{this.initialValue, this.infoText, this.hintText, this.changed});
 
@@ -29,7 +29,7 @@ class _OpenStringItemState extends State<OpenStringItem> {
     try{
       return ListTile(
         trailing: (widget.infoText != null)
-            ? SizedBox(width: 30, child: InfotextButton(widget.labelname,widget.infoText))
+            ? SizedBox(width: 30, child: InfotextButton(widget.labelname,widget.infoText!))
             : null,
         title: TextFormField(
           autocorrect: true,
@@ -70,21 +70,22 @@ class _OpenStringItemState extends State<OpenStringItem> {
 
 ///erschafft eine Auswahlliste
 class CheckboxStringItem extends StatefulWidget {
-  Map<String,bool> res = {};
+  Map<String,bool?> res = {};
   List<Widget> radios = [];
   final DatabaseSpiele database;
-  final String labelname, infoText;
+  final String labelname;
+  final String? infoText;
   List<String> auswahl;
   final initialValue; // type List<String> //auch am Ende ausgegeben
   final bool canAddChoice;
   final TextEditingController _textEditingController = TextEditingController();
   final changed;
-  CheckboxStringItem(this.database,this.labelname,this.auswahl,{@required this.canAddChoice, this.initialValue, this.infoText, this.changed});
+  CheckboxStringItem(this.database,this.labelname,this.auswahl,{required this.canAddChoice, this.initialValue, this.infoText, this.changed});
 
   List<String> getOutput(){
     try {
       List<String> resList = res.keys.toList();
-      resList.removeWhere((element) => !res[element]);
+      resList.removeWhere((element) => res[element]==false);
       return resList;
     }catch(err){
       database.sendError(err.toString()+'\n in add_item > CheckboxStringItem > getOutput()');
@@ -121,14 +122,14 @@ class _CheckboxStringItemState extends State<CheckboxStringItem> {
       widget.radios.add(Row(mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(widget.labelname),
-            widget.infoText != null ? InfotextButton(widget.labelname,widget.infoText) : Container()]));
+            widget.infoText != null ? InfotextButton(widget.labelname,widget.infoText!) : Container()]));
       for(String item_string in widget.auswahl){
         widget.radios.add(
           CheckboxListTile(
             activeColor: Colors.green[700],
             title: Text(item_string,style: TextStyle(fontSize: 14)),
             value: widget.res[item_string] ?? false,
-            onChanged: (bool value) {
+            onChanged: (bool? value) {
               setState(() {
                 if (widget.changed != null) widget.changed();
                 widget.res[item_string] = value;
@@ -179,9 +180,10 @@ class _CheckboxStringItemState extends State<CheckboxStringItem> {
 
 ///erschafft ein Textfeld, in das ein Integer/Double eingetragen und ausgelesen werden kann
 class OpenIntItem extends StatefulWidget {
-  int initialValue;//String, der auch am Ende ausgegeben wird
+  int? initialValue;//String, der auch am Ende ausgegeben wird
   final DatabaseSpiele database;
-  final String labelname, infoText;
+  final String labelname;
+  final String? infoText;
   final changed;
   OpenIntItem(this.database,this.labelname,{this.infoText, this.initialValue, this.changed});
 
@@ -203,7 +205,7 @@ class _OpenIntItemState extends State<OpenIntItem> {
     try{
       return ListTile(
         trailing: (widget.infoText != null)
-            ? InfotextButton(widget.labelname,widget.infoText) //SizedBox(width: 20, child: InfotextButton(widget.labelname,widget.infoText))
+            ? InfotextButton(widget.labelname,widget.infoText!) //SizedBox(width: 20, child: InfotextButton(widget.labelname,widget.infoText))
             : null,
         title: TextFormField(
           decoration: InputDecoration(border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),fillColor: Colors.black12,filled: true,labelText: widget.labelname),
@@ -211,7 +213,7 @@ class _OpenIntItemState extends State<OpenIntItem> {
           textInputAction: TextInputAction.next,
           inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.allow(RegExp("[0-9]"))],
           initialValue: (widget.initialValue ?? '').toString(),
-          onChanged: (String value) {
+          onChanged: (String? value) {
             setState(() {
               if (widget.changed != null) widget.changed();
               widget.initialValue = int.tryParse(value ?? '0') ?? 0;
@@ -275,7 +277,7 @@ class _OpenDoubleItemState extends State<OpenDoubleItem> {
 }*/
 
 class OpenImageItem extends StatelessWidget {
-  String res;
+  String? res;
   final DatabaseSpiele database;
   final String labelname;
   final changed;

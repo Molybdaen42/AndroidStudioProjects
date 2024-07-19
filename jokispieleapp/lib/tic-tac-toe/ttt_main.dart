@@ -119,13 +119,13 @@ class _TicTacToeState extends State<TicTacToe> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
                     Text(' Kannst du gegen\nHerbert gewinnen?',
-                      style: Theme.of(context).textTheme.headline4,
+                      style: Theme.of(context).textTheme.headlineMedium,
                     ),
                     Container(height: 50,),
                     engine.show(),
                     Container(height: 20,),
                     Text(engine.player != 0 ? engine.player == 1 ? 'Du bist dran!' : 'Herbert ist am Zug.' : 'Game Over.',
-                      style: Theme.of(context).textTheme.headline4,
+                      style: Theme.of(context).textTheme.headlineMedium,
                     ),
                   ],
                 ),
@@ -161,6 +161,9 @@ class _TicTacToeState extends State<TicTacToe> {
           },
         ),// This trailing comma makes auto-formatting nicer for build methods.
       );
-    }catch(err){database.sendError(err.toString()+'\n in tic-tac-toe/ttt_main > TicTacToe > build()');}
+    }catch(err){
+      database.sendError(err.toString()+'\n in tic-tac-toe/ttt_main > TicTacToe > build()');
+      return Container();
+    }
   }
 }

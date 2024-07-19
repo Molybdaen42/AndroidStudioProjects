@@ -15,7 +15,7 @@ class AddNote extends StatefulWidget {
 
 class _AddNoteState extends State<AddNote> {
   //Widgets zum Eintragen der jeweiligen Dinge. Sie sind in add_items.dart definiert.
-  OpenStringItem title, content, date;
+  late OpenStringItem title, content, date;
 
   //Wird mit einem FutureBuilder aufgerufen, da auf database gewartet werden muss.
   Future<void> initData() async {
@@ -32,7 +32,7 @@ class _AddNoteState extends State<AddNote> {
         showDialog(context: context, builder: (BuildContext context) => AlertDialog(title: Text('Warnung:'),
             content: Text('Die Notiz ist traurig, wenn sie keinen Namen hat :('),
             actions: [TextButton(child: Text('OK'), onPressed: () => Navigator.pop(context))]));
-      else if((await widget.database.getAlleNamen() ?? []).contains(title.getOutput()))//wenn schon ein Spiel mit diesem Namen existiert
+      else if((await widget.database.getAlleNamen()).contains(title.getOutput()))//wenn schon ein Spiel mit diesem Namen existiert
         showDialog(context: context, builder: (BuildContext context) => AlertDialog(title: Text('Warnung:'),
             content: Text('Eine Notiz mit diesem Namen existiert schon. Jene würde überschrieben werden. Wenn Du sie wirklich ändern willst, kannst Du es über die Bearbeitungsfunktion tun.'),
             actions: [TextButton(child: Text('OK'), onPressed: () => Navigator.pop(context))]));
@@ -52,7 +52,7 @@ class _AddNoteState extends State<AddNote> {
   Future<bool> _requestPop() async {
     try{
       if(title.getOutput() != '' || content.getOutput() != '') {
-        bool _leavePage;
+        bool _leavePage = false;
         await showDialog<void>(
             context: context,
             builder: (BuildContext context) =>
@@ -67,7 +67,7 @@ class _AddNoteState extends State<AddNote> {
                       child: Text(
                           'Abbrechen', style: TextStyle(color: Colors.green)),
                       onPressed: () {
-                        _leavePage = false;
+                        //_leavePage = false;
                         Navigator.pop(context);
                       },
                     ),
@@ -82,7 +82,7 @@ class _AddNoteState extends State<AddNote> {
                   ],
                 )
         );
-        return _leavePage ?? false;
+        return _leavePage;
       }else //wenn noch keine Eingaben gemacht worden sind
         return true;
     }catch(err){
@@ -93,7 +93,7 @@ class _AddNoteState extends State<AddNote> {
 
   @override
   Widget build(BuildContext context) {
-    final Color appbarColor = Theme.of(context).brightness == Brightness.dark ? Colors.brown[800] : Colors.amber[700];
+    final Color? appbarColor = Theme.of(context).brightness == Brightness.dark ? Colors.brown[800] : Colors.amber[700];
     return WillPopScope(
       onWillPop: _requestPop,// wenn die Seite verlassen wird
       child: Scaffold(
@@ -145,13 +145,13 @@ class _AddNoteState extends State<AddNote> {
                               padding: const EdgeInsets.symmetric(horizontal: 10,vertical: 10),
                               child: Column(
                                 children: [
-                                  title ?? Container(),
+                                  title,
                                   Row(mainAxisAlignment: MainAxisAlignment.center,children:[const Text('Inhalt'), InfotextButton('Inhalt',
                                       'Die Notiz wird für alle Teamer sichtbar sein!'),],),
-                                  content ?? Container(),
+                                  content,
                                   Row(mainAxisAlignment: MainAxisAlignment.center,children:[const Text('Datum'), InfotextButton('Datum',
                                       'Das Datum und/oder die Uhrzeit, (bis) wann die beschriebene Aktion stattfindet.\nWenn du kein Datum festlegen möchtest, dann lasse das Feld leer.'),],),
-                                  date ?? Container(),
+                                  date,
                                 ],
                               ),
                             ),
@@ -173,7 +173,7 @@ class _AddNoteState extends State<AddNote> {
         floatingActionButton: FloatingActionButton(
           tooltip: 'Fertig',
           backgroundColor: appbarColor,
-          child: Icon(Icons.done,color: Theme.of(context).textTheme.bodyText2.color),
+          child: Icon(Icons.done,color: Theme.of(context).textTheme.bodyMedium?.color),
           onPressed: () => speichern(context),
         ),
       ),

@@ -4,7 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'database.dart';
 
-bool weiter;
+bool? weiter;
 Map<String,bool> antworten = {};
 
 ///Quiz
@@ -160,9 +160,9 @@ class _CheckItemState extends State<CheckItem> {
         activeColor: Colors.green[700],
         title: Text(widget.title, style: TextStyle(fontSize: 14,color: Colors.black)),
         value: antworten[widget.title] ?? false,
-        onChanged: (bool value) {
+        onChanged: (bool? value) {
           setState(() {
-            antworten[widget.title] = value;
+            antworten[widget.title] = value!;
           });
         });
   }

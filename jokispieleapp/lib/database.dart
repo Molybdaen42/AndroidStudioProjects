@@ -21,9 +21,9 @@ class DatabaseSpiele {
   }
 
   ///Kodiert Strings, damit Firebase nicht über Schrägstriche, Punkte u.Ä. meckert
-  String encodeS(String s) {
+  String encodeS(String? s) {
     if(s == null)
-      return s;
+      return "";
     return s.replaceAll(".", "%PUNKT%")
         .replaceAll("\$", "%DOLLAR%")
         .replaceAll("#", "%HASHTAG%")
@@ -31,9 +31,9 @@ class DatabaseSpiele {
         .replaceAll("]", "%CLOSED_BRACKET%")
         .replaceAll("/", "%SLASH%");
   }
-  String decodeS(String s) {
+  String decodeS(String? s) {
     if(s == null)
-      return s;
+      return "";
     return s.replaceAll("%PUNKT%", ".")
         .replaceAll("%DOLLAR%", "\$")
         .replaceAll("%HASHTAG%", "#")
@@ -41,24 +41,24 @@ class DatabaseSpiele {
         .replaceAll("%CLOSED_BRACKET%", "]")
         .replaceAll("%SLASH%", "/");
   }
-  List<String> encodeL(List<dynamic> l) {
+  List<String> encodeL(List<dynamic>? l) {
     if(l == null)
-      return l;
+      return [];
     return List<String>.generate(l.length, (index) => encodeS(l[index].toString()));
   }
-  List<String> decodeL(List<dynamic> l) {
+  List<String> decodeL(List<dynamic>? l) {
     if(l == null)
-      return l;
+      return [];
     return List<String>.generate(l.length, (index) => decodeS(l[index].toString()));
   }
-  Map<String,String> encodeM(Map<String,dynamic> m) {
+  Map<String,String>? encodeM(Map<String,dynamic>? m) {
     if(m == null)
-      return m;
+      return null;
     return Map<String, String>.fromIterables(encodeL(List<String>.of(m.keys)), encodeL(List<String>.of(m.values.cast<String>())));
   }
-  Map<String,String> decodeM(Map<String,dynamic> m) {
+  Map<String,String>? decodeM(Map<String,dynamic>? m) {
     if(m == null)
-      return m;
+      return null;
     return Map<String, String>.fromIterables(decodeL(List<String>.of(m.keys)), decodeL(List<String>.of(m.values.cast<String>())));
   }
 
@@ -262,7 +262,7 @@ class DatabaseSpiele {
       return '';
     }
   }
-  Future<void> setEigeneNotizen(String key, String value) async {
+  Future<void> setEigeneNotizen(String key, String? value) async {
     try{
       (await SharedPreferences.getInstance()).setString(encodeS(key+'_eigene_Notizen'), encodeS(value));
     }catch(err){
@@ -365,7 +365,7 @@ class DatabaseSpiele {
     }
   }
 
-  Future<void> setPinned(String key, bool value) async{
+  Future<void> setPinned(String key, bool? value) async{
     try{
       await (await SharedPreferences.getInstance()).setBool(encodeS(key+'_geliked'), value ?? false);
     }catch(err){sendError(err.toString()+'\n in database > setPinned()');}
@@ -379,7 +379,7 @@ class DatabaseSpiele {
       return 16;
     }
   }
-  Future<void> setSchriftgroesse(double value) async{
+  Future<void> setSchriftgroesse(double? value) async{
     try{
       (await SharedPreferences.getInstance()).setDouble('schriftgroesse', value ?? 17);
     }catch(err){sendError(err.toString()+'\n in database > setSchriftgroesse()');}
@@ -408,7 +408,7 @@ class DatabaseSpiele {
       return 16;
     }
   }
-  Future<void> setZeilenabstand(double value) async{
+  Future<void> setZeilenabstand(double? value) async{
     try{
       (await SharedPreferences.getInstance()).setDouble('zeilenabstand', value ?? 1.5);
     }catch(err){sendError(err.toString()+'\n in database > setZeilenabstand()');}
@@ -422,7 +422,7 @@ class DatabaseSpiele {
       return false;
     }
   }
-  Future<void> setFehlerWerdenHochgeladen(bool value) async{
+  Future<void> setFehlerWerdenHochgeladen(bool? value) async{
     try{
       final prefs = await SharedPreferences.getInstance();
       prefs.setBool('Fehler werden hochgeladen', value ?? false);
@@ -437,7 +437,7 @@ class DatabaseSpiele {
       return false;
     }
   }
-  Future<void> setScreenKeepOn(bool value) async{
+  Future<void> setScreenKeepOn(bool? value) async{
     try{
       final prefs = await SharedPreferences.getInstance();
       prefs.setBool('ScreenKeepOn', value ?? false);
@@ -445,7 +445,7 @@ class DatabaseSpiele {
   }
 
   ///null als Rückgabe: deaktiver Timer oder Fehler
-  Future<DateTime> getReminderTimer() async {
+  Future<DateTime?> getReminderTimer() async {
     try{
       String time = (await SharedPreferences.getInstance()).getString('isReminderActive') ?? DateTime.now().subtract(Duration(days: 42)).toIso8601String();
       return time != 'not active' ? DateTime.tryParse(time) : null;
@@ -455,7 +455,7 @@ class DatabaseSpiele {
     }
   }
   ///true: In 10 Tagen wird gewarnt, wenn nicht zwischenzeitlich aktualisiert. false: Erinnerungshilfe decktiviert
-  Future<void> resetReminderTimer(bool value) async{
+  Future<void> resetReminderTimer(bool? value) async{
     try{
       final prefs = await SharedPreferences.getInstance();
       prefs.setString('isReminderActive', (value ?? true) ? DateTime.now().toIso8601String() : "not active");
@@ -464,7 +464,8 @@ class DatabaseSpiele {
 
   Future<String> getEditingQuestion() async {
     try{
-      dynamic data = await FirebaseFirestore.instance.collection('passwort').doc('Bearbeitungspasswort').get(GetOptions(source: Source.serverAndCache)).then((DocumentSnapshot docSnap) => decodeS((docSnap.data() as  Map<String,dynamic>)['question'])) ?? 'FEHLER';
+      dynamic data = await FirebaseFirestore.instance.collection('passwort').doc('Bearbeitungspasswort').get(GetOptions(source: Source.serverAndCache))
+          .then((DocumentSnapshot docSnap) => decodeS((docSnap.data() as  Map<String,dynamic>)['question']));
       return data;
     }catch(err){
       sendError(err.toString()+'\n in database > getEditingQuestion()');
@@ -479,7 +480,7 @@ class DatabaseSpiele {
       return false;
     }
   }
-  Future<void> setEditingAllowed(bool value) async{
+  Future<void> setEditingAllowed(bool? value) async{
     try{
       final prefs = await SharedPreferences.getInstance();
       prefs.setBool('Bearbeitungen erlaubt', value ?? false);
@@ -520,8 +521,8 @@ class DatabaseSpiele {
   Future<int> getEditingTimer() async {
     try{
       DateTime now = DateTime.now();
-      DateTime time = DateTime.tryParse((await SharedPreferences.getInstance()).getString('editing timer: you have to wait until'))
-          ?? now;
+      DateTime time = DateTime.tryParse((await SharedPreferences.getInstance()).getString('editing timer: you have to wait until')
+          ?? "") ?? now; //"" erzeugt null, also now
       return time.difference(now).inSeconds;
     }catch(err){
       sendError(err.toString()+'\n in database > getEditingTimer()');
@@ -532,8 +533,8 @@ class DatabaseSpiele {
   Future<bool> editingTimerSaysOK() async {
     try{
       DateTime now = DateTime.now();
-      DateTime time = DateTime.tryParse((await SharedPreferences.getInstance()).getString('editing timer: you have to wait until'))
-          ?? now;
+      DateTime time = DateTime.tryParse((await SharedPreferences.getInstance()).getString('editing timer: you have to wait until')
+          ?? "") ?? now;
       return !time.isAfter(now); // if (time <= now)
     }catch(err){
       sendError(err.toString()+'\n in database > editingTimerSaysOK()');
@@ -541,18 +542,20 @@ class DatabaseSpiele {
     }
   }
 
-  Future<Map<String,String>> getNotes() async {
+  Future<Map<String,String>?> getNotes() async {
     try{
-      Map<String,dynamic> data = await FirebaseFirestore.instance.collection('notes').doc('notes').get(GetOptions(source: Source.serverAndCache)).then((DocumentSnapshot docSnap) => decodeM(docSnap.data() as Map<String,dynamic> ?? []));
+      Map<String,String>? data = await FirebaseFirestore.instance.collection('notes').doc('notes').get(GetOptions(source: Source.serverAndCache))
+          .then((DocumentSnapshot docSnap) => decodeM(docSnap.data() as Map<String,dynamic>));
       return data;
     }catch(err){
       sendError(err.toString()+'\n in database > getNotes()');
       return {'ERROR: '+err.toString(): err.toString()};
     }
   }
-  Future<Map<String,String>> getDatesOfNotes() async {
+  Future<Map<String,String>?> getDatesOfNotes() async {
     try{
-      Map<String,dynamic> data = await FirebaseFirestore.instance.collection('notes').doc('date').get(GetOptions(source: Source.serverAndCache)).then((DocumentSnapshot docSnap) => decodeM(docSnap.data() as Map<String,dynamic> ?? []));
+      Map<String,String>? data = await FirebaseFirestore.instance.collection('notes').doc('date').get(GetOptions(source: Source.serverAndCache))
+          .then((DocumentSnapshot docSnap) => decodeM(docSnap.data() as Map<String,dynamic>));
       return data;
     }catch(err){
       sendError(err.toString()+'\n in database > getDatesOfNotes()');
@@ -584,10 +587,10 @@ class DatabaseSpiele {
     }
   }
 
-  Future<void> setEntwurfNeuesSpiel(Map<String,dynamic> value) async {
+  Future<void> setEntwurfNeuesSpiel(Map<String,dynamic>? value) async {
     try{
       if (value != null)
-        return (await SharedPreferences.getInstance()).setString('entwurf',json.encode(value));
+        (await SharedPreferences.getInstance()).setString('entwurf',json.encode(value));
       else
         (await SharedPreferences.getInstance()).remove('entwurf');
     }catch(err){
@@ -597,26 +600,26 @@ class DatabaseSpiele {
 
   Future<void> addSpiel(
       String nameNew,
-      List<String> gruppenphaseNew,
-      List<String> spielkategorieNew,
-      int gruppengroesseMinNew,
-      int gruppengroesseMaxNew,
-      String gruppengroesseZusatzNew,
-      String ortNew,
-      String skizzeNew,
-      int alterMinNew,
-      int alterMaxNew,
-      String alterZusatzNew,
-      int dauerMinNew,
-      int dauerMaxNew,
-      String dauerZusatzNew,
-      String materialienNew,
-      String vorbereitungNew,
-      String ablaufNew,
-      String variantenNew,
-      String ausserdemNew,
-      String eigeneNotizenNew,
-      bool gelikedNew,
+      List<String>? gruppenphaseNew,
+      List<String>? spielkategorieNew,
+      int? gruppengroesseMinNew,
+      int? gruppengroesseMaxNew,
+      String? gruppengroesseZusatzNew,
+      String? ortNew,
+      String? skizzeNew,
+      int? alterMinNew,
+      int? alterMaxNew,
+      String? alterZusatzNew,
+      int? dauerMinNew,
+      int? dauerMaxNew,
+      String? dauerZusatzNew,
+      String? materialienNew,
+      String? vorbereitungNew,
+      String? ablaufNew,
+      String? variantenNew,
+      String? ausserdemNew,
+      String? eigeneNotizenNew,
+      bool? gelikedNew,
     ) async {
       try{//vor den folgenden Zeilen steht jeweils kein "await", da sonst auf eine Verbindung zu Firestore gewartet wird, also im Flugmodus der Cache nicht aktualisiert wird (s. deleteSpiel())
         userSpiele.doc('gruppenphase').update({encodeS(nameNew): encodeL(gruppenphaseNew)});
@@ -673,13 +676,12 @@ class DatabaseSpiele {
   }
 
   ///Die Daten des Chaches werden mit denen aus der Cloud aktualisiert, aber die Änderungen im Offline-Modus berücksichtigt.
-  Future<void> syncCloud([BuildContext context]) async {
+  Future<void> syncCloud([BuildContext? context]) async {
     try {
       final Connectivity _connectivity = Connectivity();
-      ConnectivityResult _connection = (await _connectivity
-          .checkConnectivity()) ?? ConnectivityResult.none;
+      List<ConnectivityResult> _connection = await _connectivity.checkConnectivity();
 
-      if (_connection == ConnectivityResult.none) { //wenn kein Internet verfügbar ist
+      if (_connection.contains(ConnectivityResult.none)) { //wenn kein Internet verfügbar ist
         if(context != null)
           showDialog<void>(
               context: context,
@@ -698,11 +700,11 @@ class DatabaseSpiele {
                           ),
                         ],
                       ));
-      } else if (_connection == ConnectivityResult.mobile) { //wenn mobile Daten
+      } else if (_connection.contains(ConnectivityResult.mobile)) { //wenn mobile Daten
         if(context != null)
           showDialog<void>(
               context: context,
-              builder: (BuildContext bcontext) =>
+              builder: (BuildContext? bcontext) =>
                       AlertDialog(
                         title: const Text('Internet'),
                         content: const Text(
@@ -728,16 +730,20 @@ class DatabaseSpiele {
                           ),
                         ],
                       ));
-      }else if (_connection == ConnectivityResult.wifi) { //wenn mobile Daten NICHT erlaubt wurden oder kein Internet verfügbar ist
+      }else if (_connection.contains(ConnectivityResult.wifi)) { //wenn mobile Daten NICHT erlaubt wurden oder kein Internet verfügbar ist
         if(context != null) {
           await _abfrageSyncDialog(context);
-        }else//wenn context==null, also beim Starten der App
-          await _syncCloudInEcht();//Syncro ohne visuelles Irgendwas
+        }else // wenn context==null, also beim Starten der App
+          await _syncCloudInEcht(); // Syncro ohne visuelles Irgendwas
       }else{
-        await showDialog<void>(
-            context: context,
-            builder: (BuildContext context) =>
-                AlertDialog(title: const Text('ERROR'),content: const Text('Es konnte nicht erkannt werden, ob und wie Du mit dem Internet verbunden bist. Versuche es einfach nochmal')));
+        if(context != null) //ToDo: Was tun, wenn context == null? Oder ist das egal?
+          await showDialog<void>(
+              context: context,
+              builder: (BuildContext context) =>
+                  AlertDialog(
+                      title: const Text('ERROR'),
+                      content: const Text('Es konnte nicht erkannt werden, ob und wie Du mit dem Internet verbunden bist. Versuche es einfach nochmal')
+                  ));
       }
     }catch(err){sendError(err.toString()+'\n in database > syncCloud()');}
   }
@@ -810,7 +816,7 @@ class DatabaseSpiele {
       if(refreshHome != null)
         refreshHome();
 
-      if(getReminderTimer() != null) //wenn der Timer aktiv
+      if(await getReminderTimer() != null) //wenn der Timer aktiv
         resetReminderTimer(true);
 
     }catch(err){sendError(err.toString()+'\n in database > _syncCloudInEcht()');}
@@ -819,7 +825,7 @@ class DatabaseSpiele {
   ///Wenn print nicht mehr geht, weil das Handy an keine Konsole angeschlossen ist, kann man die Fehlermeldungen im Firestore lesen.
   Future<void> sendError(String err) async{
     try{
-      if(await getFehlerWerdenHochgeladen() ?? false)
+      if(await getFehlerWerdenHochgeladen())
         FirebaseFirestore.instance.collection('ERRORS').doc('ERRORS').update({DateTime.now().toString(): err});
     }catch(err){
       //Tja, was soll man jetzt tun?

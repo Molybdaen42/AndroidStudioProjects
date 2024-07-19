@@ -11,18 +11,19 @@ class SpielItem extends StatefulWidget {
   final DatabaseSpiele database;
   final bool onHomePage;
   SpielItem(this.database,this.title,this.onHomePage);
-  bool pinned;
+  bool? pinned;
   @override
   _SpielItemState createState() => _SpielItemState();
 }
 
 class _SpielItemState extends State<SpielItem> {
-  Color _color;
+  Color? _color;
   void togglePinned() {
     try{
-      widget.database.setPinned(widget.title,!widget.pinned);
+      bool? newpinned = widget.pinned!=null ? !widget.pinned! : null;
+      widget.database.setPinned(widget.title,newpinned);
       setState(() {
-        widget.pinned = !widget.pinned;
+        widget.pinned = newpinned;
       });
       if(!widget.onHomePage)
         widget.database.refreshHome() ;
@@ -31,13 +32,13 @@ class _SpielItemState extends State<SpielItem> {
   Future<void> initPinned() async{
     try{
       if(widget.pinned == null)
-        widget.pinned = await widget.database.isPinned(widget.title) ?? false;
+        widget.pinned = await widget.database.isPinned(widget.title);
     }catch(err){widget.database.sendError(err.toString()+'\n in spiel_item > initPinned()');}
   }
   Future<void> initColor(){
     _color = Theme.of(context).brightness == Brightness.dark
         ? Color.alphaBlend(
-          /*Random().nextBool() ? */Colors.green[900].withOpacity(0.4)/* : Colors.brown.withOpacity(0.4)*/,
+          /*Random().nextBool() ? */Colors.green[900]!.withOpacity(0.4)/* : Colors.brown.withOpacity(0.4)*/,
           Color.fromRGBO(Random().nextInt(56)+10, Random().nextInt(56)+10, Random().nextInt(56)+10, 1))
         : Colors.white; //Theme.of(context).cardColor,
     return Future.value(true);
@@ -58,7 +59,7 @@ class _SpielItemState extends State<SpielItem> {
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
-                color: Theme.of(context).textTheme.caption.color, //Theme.of(context).brightness == Brightness.dark ? Colors.white70 : Colors.black,
+                color: Theme.of(context).textTheme.bodySmall?.color, //Theme.of(context).brightness == Brightness.dark ? Colors.white70 : Colors.black,
               ),
             ),
             trailing: FutureBuilder(
@@ -74,7 +75,7 @@ class _SpielItemState extends State<SpielItem> {
                     return IconButton(
                       tooltip: 'Anpinnen',
                       onPressed: () => togglePinned(),
-                      icon: widget.pinned
+                      icon: widget.pinned ?? false
                           ? Icon(Icons.push_pin, color: Colors.orangeAccent)
                           : Icon(Icons.push_pin_outlined, color: Colors.grey),
                     );

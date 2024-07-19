@@ -24,7 +24,7 @@ class _SeminarItemState extends State<SeminarItem> {
         child: ListTile(
           tileColor: Theme.of(context).brightness == Brightness.dark
               ? Color.alphaBlend(
-              Random().nextBool() ? Colors.green[900].withOpacity(0.4) : Colors.brown.withOpacity(0.4),
+              Random().nextBool() ? Colors.green[900]!.withOpacity(0.4) : Colors.brown.withOpacity(0.4),
               Color.fromRGBO(Random().nextInt(56)+10, Random().nextInt(56)+10, Random().nextInt(56)+10, 1)) //random Farbgebung mit vorgeschriebenen Wahrscheinlichkeiten
               : Colors.white, //Theme.of(context).cardColor,
           title: Text('Seminar:',
@@ -65,7 +65,7 @@ class _SeminarItemState extends State<SeminarItem> {
 
 class Details extends StatefulWidget {
   final DatabaseSpiele database;
-  String title, content;
+  String? title, content;
   BuildContext context;
   Details(this.database,this.context);
   @override
@@ -125,14 +125,14 @@ class _DetailsState extends State<Details> {
                       child: Column(
                         children: [
                           Container(height: 20),
-                          SelectableText(widget.title, textAlign: TextAlign.center, style: TextStyle(fontSize: 25,fontWeight: FontWeight.bold),),
+                          SelectableText(widget.title??'ohne Titel', textAlign: TextAlign.center, style: TextStyle(fontSize: 25,fontWeight: FontWeight.bold),),
                           FutureBuilder(
                               future: widget.database.getSchriftgroesse().then((value) => schriftgroesse = value ?? 17),
                               builder: (context, snapshot) {
                                 if(snapshot.connectionState == ConnectionState.waiting)
                                   return HerbertCircularProgressIndicator();
                                 else
-                                  return SelectableTextWithLink(widget.content, textAlign: TextAlign.start, style: TextStyle(fontSize: schriftgroesse),database: widget.database, context: context);
+                                  return SelectableTextWithLink(widget.content??'', textAlign: TextAlign.start, style: TextStyle(fontSize: schriftgroesse),database: widget.database, context: context);
                               }
                           ),
                           Container(height: 30),

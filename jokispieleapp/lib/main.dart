@@ -35,14 +35,14 @@ Future<void> main() async {
 class JokiSpieleapp extends StatefulWidget {
   final bool initDarkModeValue;
   final PageController _pageController = PageController(initialPage: 1);
-  JokiSpieleapp({Key key, this.initDarkModeValue}) : super(key: key);
+  JokiSpieleapp({Key? key, required this.initDarkModeValue}) : super(key: key);
   @override
   _JokiSpieleappState createState() => _JokiSpieleappState(darkMode: initDarkModeValue);
 }
 
 class _JokiSpieleappState extends State<JokiSpieleapp> {
   bool darkMode;
-  _JokiSpieleappState({this.darkMode});
+  _JokiSpieleappState({required this.darkMode});
   Future<void> toggleDarkMode (bool value) async {
     setState(() {
       darkMode = value;
@@ -51,12 +51,12 @@ class _JokiSpieleappState extends State<JokiSpieleapp> {
   }
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(title: 'Joki-Spiele',color: Colors.deepPurple,
-      themeMode: /*darkMode == null ? ThemeMode.system :*/ (darkMode??true ? ThemeMode.dark : ThemeMode.light),
+    return MaterialApp(title: 'Joki-Spielekartei',color: Colors.deepPurple,
+      themeMode: /*darkMode == null ? ThemeMode.system :*/ (darkMode ? ThemeMode.dark : ThemeMode.light),
       theme: ThemeData(
         appBarTheme: AppBarTheme(
-            toolbarTextStyle: TextTheme(headline6: GoogleFonts.roboto(color: Colors.white,fontWeight: FontWeight.w600,fontSize: 19)).bodyText2,
-            titleTextStyle: TextTheme(headline6: GoogleFonts.roboto(color: Colors.white,fontWeight: FontWeight.w600,fontSize: 19)).headline6),
+            toolbarTextStyle: TextTheme(titleLarge: GoogleFonts.roboto(color: Colors.white,fontWeight: FontWeight.w600,fontSize: 19)).bodyMedium,
+            titleTextStyle: TextTheme(titleLarge: GoogleFonts.roboto(color: Colors.white,fontWeight: FontWeight.w600,fontSize: 19)).titleLarge),
         textTheme: GoogleFonts.robotoSlabTextTheme(),
         scaffoldBackgroundColor: Colors.teal,
         cardColor: Colors.white,//umfunktioniert zu Hintergrundefarbe der Container
@@ -67,61 +67,70 @@ class _JokiSpieleappState extends State<JokiSpieleapp> {
         brightness: Brightness.dark,
         appBarTheme: AppBarTheme(
             centerTitle: true,
-            toolbarTextStyle: TextTheme(headline6: GoogleFonts.roboto(color: Colors.white,fontWeight: FontWeight.w600,fontSize: 19)).bodyText2,
-            titleTextStyle: TextTheme(headline6: GoogleFonts.roboto(color: Colors.white,fontWeight: FontWeight.w600,fontSize: 19)).headline6),
+            toolbarTextStyle: TextTheme(titleLarge: GoogleFonts.roboto(color: Colors.white,fontWeight: FontWeight.w600,fontSize: 19)).bodyMedium,
+            titleTextStyle: TextTheme(titleLarge: GoogleFonts.roboto(color: Colors.white,fontWeight: FontWeight.w600,fontSize: 19)).titleLarge),
         textTheme: TextTheme(
-          bodyText1: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
-          bodyText2: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),//Standardtext
-          caption: GoogleFonts.robotoSlab(color: Colors.white),
-          headline1: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
-          headline2: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
-          headline3: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
-          headline4: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
-          headline5: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
-          headline6: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
-          overline: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
-          subtitle1: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
-          subtitle2: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
-          button: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
+          bodyLarge: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
+          bodyMedium: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),//Standardtext
+          bodySmall: GoogleFonts.robotoSlab(color: Colors.white),
+          displayLarge: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
+          displayMedium: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
+          displaySmall: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
+          headlineMedium: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
+          headlineSmall: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
+          titleLarge: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
+          labelSmall: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
+          titleMedium: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
+          titleSmall: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
+          labelLarge: GoogleFonts.robotoSlab(color: Color.fromRGBO(255, 255, 255, 0.8)),
         ),
         bannerTheme: MaterialBannerThemeData(backgroundColor: Colors.deepOrange),
-        buttonColor: Colors.grey[700].withOpacity(0.4),//Colors.indigo[800],//Color.fromRGBO(53, 6, 62, 1),
+        dialogBackgroundColor: Colors.grey[700],//Colors.indigo[800],//Color.fromRGBO(53, 6, 62, 1),
         cardColor: Colors.black87,//umfunktioniert zu Hintergrundefarbe der Container
         dividerColor: Colors.white70,
       ),
       home: PageView(
         controller: widget._pageController,
         children: [
-          WillPopScope(onWillPop: () {widget._pageController.jumpToPage(1); return Future.value(false);},child: Search(swipeRight)),//nach links wischen
+          PopScope(//nach links wischen
+              canPop: false, // prevent back
+              onPopInvoked: (_) async => widget._pageController.jumpToPage(1),
+              child: Search(swipeRight)
+          ),
           Spiele(toggleDarkMode: toggleDarkMode, swipeLeft: swipeLeft, swipeRight: swipeRight),
-          WillPopScope(onWillPop: () {widget._pageController.jumpToPage(1); return Future.value(false);},child: SchwarzesBrett(DatabaseSpiele(),() => {widget._pageController.jumpToPage(1)}, swipeLeft, toggleDarkMode)),//nach rechts wischen;
+          PopScope(//nach rechts wischen
+              canPop: false, // prevent back
+              onPopInvoked: (_) async => widget._pageController.jumpToPage(1),
+              child: SchwarzesBrett(DatabaseSpiele(),() => {widget._pageController.jumpToPage(1)}, swipeLeft, toggleDarkMode)
+          ),
         ],
       ),
     );
   }
   void swipeLeft(){
-    widget._pageController.jumpToPage(widget._pageController.page.round()-1);
+    final int currentPage = widget._pageController.page?.round() ?? widget._pageController.initialPage;
+    widget._pageController.jumpToPage(currentPage-1);
   }
   void swipeRight(){
-    widget._pageController.jumpToPage(widget._pageController.page.round()+1);
+    final int currentPage = widget._pageController.page?.round() ?? widget._pageController.initialPage;
+    widget._pageController.jumpToPage(currentPage+1);
   }
 }
 
 class Spiele extends StatefulWidget {
   final toggleDarkMode, swipeLeft, swipeRight;
-  Spiele({Key key, this.toggleDarkMode, this.swipeLeft, this.swipeRight}) : super(key: key);
+  Spiele({Key? key, this.toggleDarkMode, this.swipeLeft, this.swipeRight}) : super(key: key);
   @override
   _SpieleState createState() => _SpieleState();
 }
 
 class _SpieleState extends State<Spiele> with WidgetsBindingObserver {
   final DatabaseSpiele database = DatabaseSpiele();
-  List<String> spieleliste;
-  double _heightOfGrid;
+  late double _heightOfGrid;
   ScrollController _startseitencontroller = ScrollController();
   final TextEditingController _controller = TextEditingController();//zum Löschen des Suchtextes benötigt
   bool editingAllowed = false;
-  Spielewidgetliste spieleWidgets;
+  Spielewidgetliste? spieleWidgets;
 
   @override
   initState(){
@@ -147,10 +156,17 @@ class _SpieleState extends State<Spiele> with WidgetsBindingObserver {
             FocusScope.of(context).unfocus();
             _controller.clear();
             if(spieleWidgets != null) {
-              spieleWidgets.updateSpieleliste();
+              spieleWidgets!.updateSpieleliste();
               setState(() {});
             }
           }
+        ),
+        leading: Padding(
+          padding: const EdgeInsets.only(top: 5, bottom: 5),
+          child: Container(
+            child: Image(image: AssetImage('assets/icon/icon.png')),
+            
+          ),
         ),
         actions: <Widget>[
           IconButton(
@@ -178,7 +194,7 @@ class _SpieleState extends State<Spiele> with WidgetsBindingObserver {
       ),
       body: RefreshIndicator(
         onRefresh: () async {
-          editingAllowed = await database.isEditingAllowed() ?? editingAllowed;
+          editingAllowed = await database.isEditingAllowed();
           await database.syncCloud(context);
           setState(() {});
         },
@@ -198,7 +214,7 @@ class _SpieleState extends State<Spiele> with WidgetsBindingObserver {
                   child: Column(
                     children: [SizedBox(child: WidgetGrid(4,darkmode), height: _heightOfGrid),
                       Container(height: 10),
-                      spieleWidgets,
+                      spieleWidgets ?? const Text('Bitte lade die Seite neu, indem du oben auf "Joki-Spieleapp" tippst.'), // sollte eig. nie null sein
                       Container(height: boxConstraints.maxHeight-60)],
                   ),
                 ),
@@ -230,7 +246,7 @@ class _SpieleState extends State<Spiele> with WidgetsBindingObserver {
                         child: Column(
                           children: [
                             Container(height: 20),
-                            spieleWidgets,
+                            spieleWidgets ?? const Text('Bitte lade die Seite neu, indem du oben auf "Joki-Spieleapp" tippst.'), // sollte eig. nie null sein
                             Container(height: 20)],
                         ),
                       ),
@@ -250,21 +266,21 @@ class WidgetGrid extends StatelessWidget {
   final DatabaseSpiele database = DatabaseSpiele();
   final int numberColumns;
   final bool darkmode;
-  List<Widget> gridItems;
+  late List<Widget> gridItems;
   WidgetGrid(this.numberColumns,this.darkmode);
 
   Future<void> initGrid(BuildContext context) async {
     try{
       gridItems = [];
-      for(String s in (await database.getAlleSpielkategorien() ?? ['Unbekannter Fehler'])){
+      for(String s in await database.getAlleSpielkategorien()){
         gridItems.add(Container(
           decoration: BoxDecoration(
               borderRadius: BorderRadius.all(Radius.elliptical(45, 30)),
               color: darkmode
                   ? Color.alphaBlend(
-                  Random().nextBool() ? Colors.red.withOpacity(0.4) : Colors.orange[700].withOpacity(0.4),
+                  Random().nextBool() ? Colors.red.withOpacity(0.4) : Colors.orange[700]!.withOpacity(0.4),
                   Color.fromRGBO(Random().nextInt(56)+70, Random().nextInt(56)+10, Random().nextInt(56)+10, 1))
-                  : Colors.orange.withOpacity(0.8)//Theme.of(context).buttonColor,
+                  : Colors.orange.withOpacity(0.8)//Theme.of(context).dialogBackgroundColor,
           ),
           child: KategorieItem(database,s),
         ));

@@ -15,26 +15,26 @@ class AddSpiel extends StatefulWidget {
 
 class _AddSpielState extends State<AddSpiel> {
   //Widgets zum Eintragen der jeweiligen Dinge. Sie sind in add_items.dart definiert.
-  OpenStringItem title;
-  CheckboxStringItem gruppenphase;
-  CheckboxStringItem spielkategorie;
-  OpenIntItem gruppengroesseMin;
-  OpenIntItem gruppengroesseMax;
-  OpenStringItem gruppengroesseZusatz;
-  OpenStringItem ort;
-  OpenIntItem alterMin;
-  OpenIntItem alterMax;
-  OpenStringItem alterZusatz;
-  OpenIntItem dauerMin;
-  OpenIntItem dauerMax;
-  OpenStringItem dauerZusatz;
-  OpenStringItem materialien;
-  OpenStringItem vorbereitung;
-  OpenStringItem ablauf;
-  OpenStringItem varianten;
-  OpenStringItem ausserdem;
-  OpenImageItem skizze;
-  OpenStringItem eigeneNotizen;
+  OpenStringItem? title;
+  CheckboxStringItem? gruppenphase;
+  CheckboxStringItem? spielkategorie;
+  OpenIntItem? gruppengroesseMin;
+  OpenIntItem? gruppengroesseMax;
+  OpenStringItem? gruppengroesseZusatz;
+  OpenStringItem? ort;
+  OpenIntItem? alterMax;
+  OpenIntItem? alterMin;
+  OpenStringItem? alterZusatz;
+  OpenIntItem? dauerMin;
+  OpenIntItem? dauerMax;
+  OpenStringItem? dauerZusatz;
+  OpenStringItem? materialien;
+  OpenStringItem? vorbereitung;
+  OpenStringItem? ablauf;
+  OpenStringItem? varianten;
+  OpenStringItem? ausserdem;
+  OpenImageItem? skizze;
+  OpenStringItem? eigeneNotizen;
 
   //Wird mit einem FutureBuilder aufgerufen, da auf database gewartet werden muss.
   Future<void> initData() async {
@@ -114,54 +114,54 @@ class _AddSpielState extends State<AddSpiel> {
 
   Future<void> speichern(context) async {
     try{//fügt das Spiel zur Database hinzu
-      if(title.getOutput() == '')//wenn das Namensfeld leer ist
+      if(title?.getOutput() == '')//wenn das Namensfeld leer ist
         showDialog(context: context, builder: (BuildContext context) => AlertDialog(title: Text('Warnung:'),
             content: Text('Das Spiel ist traurig, wenn es keinen Namen hat :('),
             actions: [TextButton(child: Text('OK'), onPressed: () => Navigator.pop(context))]));
-      else if((await widget.database.getAlleNamen() ?? []).contains(title.getOutput()))//wenn schon ein Spiel mit diesem Namen existiert
+      else if((await widget.database.getAlleNamen()).contains(title?.getOutput()))//wenn schon ein Spiel mit diesem Namen existiert
         showDialog(context: context, builder: (BuildContext context) => AlertDialog(title: Text('Warnung:'),
             content: Text('Der neue Spielname existiert schon. Jenes andere Spiel würde überschrieben werden. Wenn Du es wirklich ändern willst, kannst Du es über die Bearbeitungsfunktion in der Detailansicht jenes Spiels tun.'),
             actions: [TextButton(child: Text('OK'), onPressed: () => Navigator.pop(context))]));
-      else if(/*gruppenphase.textFieldIsNotEmpty() ||*/ spielkategorie.textFieldIsNotEmpty())//Wenn eine neue Spielkategorie noch nicht bestätigt wurde
+      else if(/*gruppenphase.textFieldIsNotEmpty() ||*/ spielkategorie==null || spielkategorie!.textFieldIsNotEmpty())//Wenn eine neue Spielkategorie noch nicht bestätigt wurde
         showDialog(context: context, builder: (BuildContext context) => AlertDialog(title: Text('Warnung:'),
             content: Text('Bitte bestätige die neue Gruppenphase/Spielkategorie mit <OK> bzw. <ENTER> im entsprechenden Feld.'),
             actions: [TextButton(child: Text('OK'), onPressed: () => Navigator.pop(context))]));
       else if(//gruppenphase.getOutput()==[] && spielkategorie.getOutput()==[]&&
-          gruppengroesseMin.getOutput()==0 && gruppengroesseMax.getOutput()==0 && gruppengroesseZusatz.getOutput()==''
-          &&ort.getOutput()==''
-          &&alterMin.getOutput()==0 && alterMax.getOutput()==0 && alterZusatz.getOutput()==''
-          &&dauerMin.getOutput()==0 && dauerMax.getOutput()==0 && dauerZusatz.getOutput()==''
-          &&materialien.getOutput()==''
-          &&vorbereitung.getOutput()==''
-          &&ablauf.getOutput()==''
-          &&varianten.getOutput()==''
-          &&ausserdem.getOutput()==''
-          &&eigeneNotizen.getOutput()=='')//falls alle Felder leer sind
+          gruppengroesseMin?.getOutput()==0 && gruppengroesseMax?.getOutput()==0 && gruppengroesseZusatz?.getOutput()==''
+          &&ort?.getOutput()==''
+          &&alterMin?.getOutput()==0 && alterMax?.getOutput()==0 && alterZusatz?.getOutput()==''
+          &&dauerMin?.getOutput()==0 && dauerMax?.getOutput()==0 && dauerZusatz?.getOutput()==''
+          &&materialien?.getOutput()==''
+          &&vorbereitung?.getOutput()==''
+          &&ablauf?.getOutput()==''
+          &&varianten?.getOutput()==''
+          &&ausserdem?.getOutput()==''
+          &&eigeneNotizen?.getOutput()=='')//falls alle Felder leer sind
         showDialog(context: context, builder: (BuildContext context) => AlertDialog(title: Text('Warnung:'),
             content: Text('Bitte fülle die Spielanleitung aus. Danke.'),
             actions: [TextButton(child: Text('OK'), onPressed: () => Navigator.pop(context))]));
-      else if(title.getOutput() != '') {
+      else if(title?.getOutput() != null) { // wenn das Namensfeld nicht-leer ist und nicht null ausgibt
         widget.database.addSpiel(
-          title.getOutput(),
-          gruppenphase.getOutput(),
-          spielkategorie.getOutput(),
-          gruppengroesseMin.getOutput().toInt(),
-          gruppengroesseMax.getOutput().toInt(),
-          gruppengroesseZusatz.getOutput(),
-          ort.getOutput(),
+          title!.getOutput(),
+          gruppenphase?.getOutput(),
+          spielkategorie?.getOutput(),
+          gruppengroesseMin?.getOutput().toInt(),
+          gruppengroesseMax?.getOutput().toInt(),
+          gruppengroesseZusatz?.getOutput(),
+          ort?.getOutput(),
           null,
-          alterMin.getOutput().toInt(),
-          alterMax.getOutput().toInt(),
-          alterZusatz.getOutput(),
-          dauerMin.getOutput(),
-          dauerMax.getOutput(),
-          dauerZusatz.getOutput(),
-          materialien.getOutput(),
-          vorbereitung.getOutput(),
-          ablauf.getOutput(),
-          varianten.getOutput(),
-          ausserdem.getOutput(),
-          eigeneNotizen.getOutput(),
+          alterMin?.getOutput().toInt(),
+          alterMax?.getOutput().toInt(),
+          alterZusatz?.getOutput(),
+          dauerMin?.getOutput(),
+          dauerMax?.getOutput(),
+          dauerZusatz?.getOutput(),
+          materialien?.getOutput(),
+          vorbereitung?.getOutput(),
+          ablauf?.getOutput(),
+          varianten?.getOutput(),
+          ausserdem?.getOutput(),
+          eigeneNotizen?.getOutput(),
           false,
         );
         FocusScope.of(context).unfocus();
@@ -172,19 +172,19 @@ class _AddSpielState extends State<AddSpiel> {
 
   Future<bool> _requestPop() async {
     try{
-      if(title.getOutput() != ''
+      if(title?.getOutput() != ''
           //|| (gruppenphase.getOutput() ?? []) !=[] || (spielkategorie.getOutput() ?? []) !=[]
-          || gruppengroesseMin.getOutput()!=0 || gruppengroesseMax.getOutput()!=0 || gruppengroesseZusatz.getOutput()!=''
-          || ort.getOutput()!=''
-          || alterMin.getOutput()!=0 || alterMax.getOutput()!=0 || alterZusatz.getOutput()!=''
-          || dauerMin.getOutput()!=0 || dauerMax.getOutput()!=0 || dauerZusatz.getOutput()!=''
-          || materialien.getOutput()!=''
-          || vorbereitung.getOutput()!=''
-          || ablauf.getOutput()!=''
-          || varianten.getOutput()!=''
-          || ausserdem.getOutput()!=''
-          || eigeneNotizen.getOutput()!='') {
-        bool _entwurfSpeichern, _leavePage;
+          || gruppengroesseMin?.getOutput()!=0 || gruppengroesseMax?.getOutput()!=0 || gruppengroesseZusatz?.getOutput()!=''
+          || ort?.getOutput()!=''
+          || alterMin?.getOutput()!=0 || alterMax?.getOutput()!=0 || alterZusatz?.getOutput()!=''
+          || dauerMin?.getOutput()!=0 || dauerMax?.getOutput()!=0 || dauerZusatz?.getOutput()!=''
+          || materialien?.getOutput()!=''
+          || vorbereitung?.getOutput()!=''
+          || ablauf?.getOutput()!=''
+          || varianten?.getOutput()!=''
+          || ausserdem?.getOutput()!=''
+          || eigeneNotizen?.getOutput()!='') {
+        bool? _entwurfSpeichern, _leavePage;
         await showDialog<void>(
           context: context,
           builder: (BuildContext context) =>
@@ -228,26 +228,26 @@ class _AddSpielState extends State<AddSpiel> {
         if (_entwurfSpeichern ?? false)
           // speichere den Entwurf
           widget.database.setEntwurfNeuesSpiel({
-            'title': title.getOutput(),
-            'gruppenphase': gruppenphase.getOutput(),
-            'spielkategorie': spielkategorie.getOutput(),
-            'gruppengroesseMin': gruppengroesseMin.getOutput().toInt(),
-            'gruppengroesseMax': gruppengroesseMax.getOutput().toInt(),
-            'gruppengroesseZusatz': gruppengroesseZusatz.getOutput(),
-            'ort': ort.getOutput(),
+            'title': title?.getOutput(),
+            'gruppenphase': gruppenphase?.getOutput(),
+            'spielkategorie': spielkategorie?.getOutput(),
+            'gruppengroesseMin': gruppengroesseMin?.getOutput().toInt(),
+            'gruppengroesseMax': gruppengroesseMax?.getOutput().toInt(),
+            'gruppengroesseZusatz': gruppengroesseZusatz?.getOutput(),
+            'ort': ort?.getOutput(),
             /*skizze: skizze.getOutput()*/
-            'alterMin': alterMin.getOutput().toInt(),
-            'alterMax': alterMax.getOutput().toInt(),
-            'alterZusatz': alterZusatz.getOutput(),
-            'dauerMin': dauerMin.getOutput(),
-            'dauerMax': dauerMax.getOutput(),
-            'dauerZusatz': dauerZusatz.getOutput(),
-            'materialien': materialien.getOutput(),
-            'vorbereitung': vorbereitung.getOutput(),
-            'ablauf': ablauf.getOutput(),
-            'varianten': varianten.getOutput(),
-            'ausserdem': ausserdem.getOutput(),
-            'eigeneNotizen': eigeneNotizen.getOutput(),
+            'alterMin': alterMin?.getOutput().toInt(),
+            'alterMax': alterMax?.getOutput().toInt(),
+            'alterZusatz': alterZusatz?.getOutput(),
+            'dauerMin': dauerMin?.getOutput(),
+            'dauerMax': dauerMax?.getOutput(),
+            'dauerZusatz': dauerZusatz?.getOutput(),
+            'materialien': materialien?.getOutput(),
+            'vorbereitung': vorbereitung?.getOutput(),
+            'ablauf': ablauf?.getOutput(),
+            'varianten': varianten?.getOutput(),
+            'ausserdem': ausserdem?.getOutput(),
+            'eigeneNotizen': eigeneNotizen?.getOutput(),
           });
         return _leavePage ?? false;
       }else //wenn noch keine Eingaben gemacht worden sind
@@ -260,7 +260,7 @@ class _AddSpielState extends State<AddSpiel> {
 
   @override
   Widget build(BuildContext context) {
-    final Color appbarColor = Theme.of(context).brightness == Brightness.dark ? Colors.brown[800] : Colors.amber[700];
+    final Color? appbarColor = Theme.of(context).brightness == Brightness.dark ? Colors.brown[800] : Colors.amber[700];
     return WillPopScope(
       onWillPop: _requestPop,// wenn die Seite verlassen wird
       child: Scaffold(
@@ -354,9 +354,9 @@ class _AddSpielState extends State<AddSpiel> {
                                 varianten ?? Container(),
                                 const Divider(height: 20),
                                 ausserdem ?? Container(),
-                                const DoubleDivider(height: 20,),
+                                DoubleDivider(height: 20),
                                 eigeneNotizen ?? Container(),
-                                const DoubleDivider(height: 20),
+                                DoubleDivider(height: 20),
                                 skizze ?? Container(),
                               ],
                             ),
@@ -379,7 +379,7 @@ class _AddSpielState extends State<AddSpiel> {
         floatingActionButton: FloatingActionButton(
           tooltip: 'Fertig',
           backgroundColor: appbarColor,
-          child: Icon(Icons.done,color: Theme.of(context).textTheme.bodyText2.color),
+          child: Icon(Icons.done,color: Theme.of(context).textTheme.bodyMedium?.color),
           onPressed: () => speichern(context),
         ),
       ),

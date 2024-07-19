@@ -8,14 +8,14 @@ class WidgetMitEigenemState extends StatefulWidget {
   final Function child;
   /// Callback-Funktion, die dieses Widget setState((){}) ausführen lässt.
   List<dynamic> callback_setState;
-  WidgetMitEigenemState({this.child,this.callback_setState});
+  WidgetMitEigenemState({required this.child,required this.callback_setState});
 
   @override
   _WidgetMitEigenemStateState createState() => _WidgetMitEigenemStateState();
 }
 
 class _WidgetMitEigenemStateState extends State<WidgetMitEigenemState> {
-  Widget chld;
+  late Widget chld;
   void cb(){
     try {
       setState(() {});

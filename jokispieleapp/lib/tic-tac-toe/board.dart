@@ -67,7 +67,7 @@ class Field extends StatefulWidget {
   VoidCallback update = (){}; //Callback
   //final GameEngine engine;
   final double size;
-  Field({@required this.index, this.size=60, /*@required this.engine,*/});
+  Field({required this.index, this.size=60, /*required this.engine,*/});
 
   void set(int newValue){
     try{

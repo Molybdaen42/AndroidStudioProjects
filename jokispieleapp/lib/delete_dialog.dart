@@ -4,7 +4,7 @@ import 'database.dart';
 ///Ein AlertDialog für das Löschen eines Spiels (Abfrage inkl.)
 class DeleteDialog {
   Future<bool> deleteDialog(DatabaseSpiele database,String title,context) async {
-    bool loeschen;
+    bool loeschen = false;
     try{
       await showDialog<void>(
         context: context,
@@ -33,6 +33,6 @@ class DeleteDialog {
             ],
           ));
     }catch(err){database.sendError(err.toString()+'\n in delete_dialog > deleteDialog()');}
-    return loeschen ?? false;
+    return loeschen;
   }
 }

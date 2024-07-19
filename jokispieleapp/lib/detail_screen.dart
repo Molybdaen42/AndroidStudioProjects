@@ -18,16 +18,16 @@ class DetailScreen extends StatefulWidget {
   String title;
   final appBarColor;
   DetailScreen(this.database,this.title,this.appBarColor);
-  double schriftgroesse, zeilenabstand;
-  bool pinned, editable;
+  late double schriftgroesse, zeilenabstand;
+  late bool pinned, editable;
 
-  String textGruppenphase, textSpielkategorie;
-  int gruppengroesseMax, gruppengroesseMin;
-  String gruppengroesseZusatz, ort;
-  int alterMin, alterMax;
-  String alterZusatz;
-  int dauerMin, dauerMax; //oder lieber double?
-  String dauerZusatz, materialien, vorbereitung, ablauf, varianten, ausserdem, skizze, eigeneNotizen;
+  late String textGruppenphase, textSpielkategorie;
+  late int gruppengroesseMax, gruppengroesseMin;
+  late String gruppengroesseZusatz, ort;
+  late int alterMin, alterMax;
+  late String alterZusatz;
+  late int dauerMin, dauerMax; //oder lieber double?
+  late String dauerZusatz, materialien, vorbereitung, ablauf, varianten, ausserdem, skizze, eigeneNotizen;
 
 
   @override
@@ -38,37 +38,37 @@ class _DetailScreenState extends State<DetailScreen> {
   ///initialisiert widget.pinned
   Future<void> initPinnedAndEditable() async {
     try{
-      widget.pinned = await widget.database.isPinned(widget.title) ?? false;
-      widget.editable = await widget.database.isEditingAllowed() ?? false;
+      widget.pinned = await widget.database.isPinned(widget.title);
+      widget.editable = await widget.database.isEditingAllowed();
     }catch(err){widget.database.sendError(err.toString()+'\n in detail_screen > initPinnedAndEditable()');}
   }
   ///initialisiert den ganzen Rest
   Future<void> initData() async{
     try {
-      List<String> gruppenphase, spielkategorie;
+      List<String> gruppenphase = [], spielkategorie = [];
 
       await Future.wait(<Future<dynamic>>[ // multithreading => wir warten am Ende auf alle Tasks
-        widget.database.getSchriftgroesse()               .then((value) => widget.schriftgroesse = value ?? 16),
-        widget.database.getZeilenabstand()                .then((value) => widget.zeilenabstand = value ?? 1.5),
-        widget.database.gruppenphase(widget.title)        .then((value) => gruppenphase = value ?? []),
-        widget.database.spielkategorie(widget.title)      .then((value) => spielkategorie = value ?? []),
-        widget.database.gruppengroesseMax(widget.title)   .then((value) => widget.gruppengroesseMax = value ?? 0),
-        widget.database.gruppengroesseMin(widget.title)   .then((value) => widget.gruppengroesseMin = value ?? 0),
-        widget.database.gruppengroesseZusatz(widget.title).then((value) => widget.gruppengroesseZusatz = value ?? ''),
-        widget.database.ort(widget.title)                 .then((value) => widget.ort = value ?? ''),
-        widget.database.alterMin(widget.title)            .then((value) => widget.alterMin = value ?? 0),
-        widget.database.alterMax(widget.title)            .then((value) => widget.alterMax = value ?? 0),
-        widget.database.alterZusatz(widget.title)         .then((value) => widget.alterZusatz = value ?? ''),
-        widget.database.dauerMin(widget.title)            .then((value) => widget.dauerMin = value ?? 0),
-        widget.database.dauerMax(widget.title)            .then((value) => widget.dauerMax = value ?? 0),
-        widget.database.dauerZusatz(widget.title)         .then((value) => widget.dauerZusatz = value ?? ''),
-        widget.database.materialien(widget.title)         .then((value) => widget.materialien = value ?? ''),
-        widget.database.vorbereitung(widget.title)        .then((value) => widget.vorbereitung = value ?? ''),
-        widget.database.ablauf(widget.title)              .then((value) => widget.ablauf = value ?? ''),
-        widget.database.varianten(widget.title)           .then((value) => widget.varianten = value ?? ''),
-        widget.database.ausserdem(widget.title)           .then((value) => widget.ausserdem = value ?? ''),
-        widget.database.skizze(widget.title)              .then((value) => widget.skizze = value ?? ''),
-        widget.database.getEigeneNotizen(widget.title)    .then((value) => widget.eigeneNotizen = value ?? ''),
+        widget.database.getSchriftgroesse()               .then((value) => widget.schriftgroesse = value),
+        widget.database.getZeilenabstand()                .then((value) => widget.zeilenabstand = value),
+        widget.database.gruppenphase(widget.title)        .then((value) => gruppenphase = value),
+        widget.database.spielkategorie(widget.title)      .then((value) => spielkategorie = value),
+        widget.database.gruppengroesseMax(widget.title)   .then((value) => widget.gruppengroesseMax = value),
+        widget.database.gruppengroesseMin(widget.title)   .then((value) => widget.gruppengroesseMin = value),
+        widget.database.gruppengroesseZusatz(widget.title).then((value) => widget.gruppengroesseZusatz = value),
+        widget.database.ort(widget.title)                 .then((value) => widget.ort = value),
+        widget.database.alterMin(widget.title)            .then((value) => widget.alterMin = value),
+        widget.database.alterMax(widget.title)            .then((value) => widget.alterMax = value),
+        widget.database.alterZusatz(widget.title)         .then((value) => widget.alterZusatz = value),
+        widget.database.dauerMin(widget.title)            .then((value) => widget.dauerMin = value),
+        widget.database.dauerMax(widget.title)            .then((value) => widget.dauerMax = value),
+        widget.database.dauerZusatz(widget.title)         .then((value) => widget.dauerZusatz = value),
+        widget.database.materialien(widget.title)         .then((value) => widget.materialien = value),
+        widget.database.vorbereitung(widget.title)        .then((value) => widget.vorbereitung = value),
+        widget.database.ablauf(widget.title)              .then((value) => widget.ablauf = value),
+        widget.database.varianten(widget.title)           .then((value) => widget.varianten = value),
+        widget.database.ausserdem(widget.title)           .then((value) => widget.ausserdem = value),
+        widget.database.skizze(widget.title)              .then((value) => widget.skizze = value),
+        widget.database.getEigeneNotizen(widget.title)    .then((value) => widget.eigeneNotizen = value),
       ]);
 
       widget.textGruppenphase = '';
@@ -134,7 +134,7 @@ class _DetailScreenState extends State<DetailScreen> {
                               context,
                               MaterialPageRoute<Widget>(
                                   builder: (BuildContext context) =>
-                                      EditSpiel(widget.database,widget.title, (String newTitle) => setState(()=>{widget.title = newTitle}))));
+                                      EditSpiel(widget.database,widget.title, (String newTitle) => setState(() => widget.title = newTitle))));
                         }catch(err){widget.database.sendError(err.toString()+'\n in detail_screen > Scaffold > actions: [] > IconButton(edit)');}
                       },
                     ) : Container(),
@@ -216,8 +216,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                       const Text('\n',style: TextStyle(fontSize: 7)),
                                       SelectableText(widget.title+'\n',style: TextStyle(fontSize: widget.schriftgroesse+8,fontWeight: FontWeight.bold),textAlign: TextAlign.center),
 
-                                      if (widget.textGruppenphase != '' &&
-                                          widget.textGruppenphase != null)
+                                      if (widget.textGruppenphase != '')
                                         Column(children: [
                                           SelectableText('Gruppenphase(n)',
                                               style: TextStyle(fontSize: widget.schriftgroesse,
@@ -226,8 +225,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                             style: TextStyle(fontSize: widget.schriftgroesse,height: widget.zeilenabstand),textAlign: TextAlign.center,),
                                         ]),
 
-                                      if (widget.textSpielkategorie != '' &&
-                                          widget.textSpielkategorie != null)
+                                      if (widget.textSpielkategorie != '')
                                         Column(children: [
                                           SelectableText('Spielkategorie(n)',
                                               style: TextStyle(fontSize: widget.schriftgroesse,
@@ -242,13 +240,13 @@ class _DetailScreenState extends State<DetailScreen> {
                                               style: TextStyle(fontSize: widget.schriftgroesse,
                                                   fontWeight: FontWeight.bold,height: widget.zeilenabstand)),
                                           SelectableTextWithLink(widget.gruppengroesseMin != widget.gruppengroesseMax
-                                              ? widget.gruppengroesseMin.toString() + " - " + widget.gruppengroesseMax.toString() + " Teilnehmys${(widget.gruppengroesseZusatz ?? '') != '' ? '. '+widget.gruppengroesseZusatz :''}\n"
+                                              ? widget.gruppengroesseMin.toString() + " - " + widget.gruppengroesseMax.toString() + " Teilnehmys${(widget.gruppengroesseZusatz) != '' ? '. '+widget.gruppengroesseZusatz :''}\n"
                                               : widget.gruppengroesseMin.toString() +
-                                              " Teilnehmys${(widget.gruppengroesseZusatz ?? '') != '' ? '. '+widget.gruppengroesseZusatz :''}\n",
+                                              " Teilnehmys${widget.gruppengroesseZusatz != '' ? '. '+widget.gruppengroesseZusatz :''}\n",
                                             style: TextStyle(fontSize: widget.schriftgroesse,height: widget.zeilenabstand),textAlign: TextAlign.center,database: widget.database, context: context),
                                         ]),
 
-                                      if(widget.ort != '' && widget.ort != null)
+                                      if(widget.ort != '')
                                         Column(children: [
                                           SelectableText('Ort',
                                               style: TextStyle(fontSize: widget.schriftgroesse,
@@ -263,8 +261,8 @@ class _DetailScreenState extends State<DetailScreen> {
                                               style: TextStyle(fontSize: widget.schriftgroesse,
                                                   fontWeight: FontWeight.bold,height: widget.zeilenabstand)),
                                           SelectableTextWithLink(widget.alterMin != widget.alterMax
-                                              ? widget.alterMin.toString() + ' - ' + widget.alterMax.toString() + ' Jahre${(widget.alterZusatz ?? '') != '' ? '. '+widget.alterZusatz :''}\n'
-                                              : widget.alterMin.toString() + ' Jahre${(widget.alterZusatz ?? '') != '' ? '. '+widget.alterZusatz :''}\n',
+                                              ? widget.alterMin.toString() + ' - ' + widget.alterMax.toString() + ' Jahre${widget.alterZusatz != '' ? '. '+widget.alterZusatz :''}\n'
+                                              : widget.alterMin.toString() + ' Jahre${widget.alterZusatz != '' ? '. '+widget.alterZusatz :''}\n',
                                             style: TextStyle(fontSize: widget.schriftgroesse,height: widget.zeilenabstand),textAlign: TextAlign.center,database: widget.database, context: context),
                                         ]),
 
@@ -275,8 +273,8 @@ class _DetailScreenState extends State<DetailScreen> {
                                                   fontWeight: FontWeight.bold,height: widget.zeilenabstand)),
                                           /*widget.dauerMin.ceilToDouble() != widget.dauerMin //wenn Nachkommastellen
                                             ?*/ SelectableTextWithLink(widget.dauerMin != widget.dauerMax
-                                              ? widget.dauerMin.toString() + ' - ' + widget.dauerMax.toString() + ' Minuten${(widget.dauerZusatz ?? '') != '' ? '. '+widget.dauerZusatz :''}\n'
-                                              : widget.dauerMin.toString() + ' Minuten${(widget.dauerZusatz ?? '') != '' ? '. '+widget.dauerZusatz :''}\n',
+                                              ? widget.dauerMin.toString() + ' - ' + widget.dauerMax.toString() + ' Minuten${widget.dauerZusatz != '' ? '. '+widget.dauerZusatz :''}\n'
+                                              : widget.dauerMin.toString() + ' Minuten${widget.dauerZusatz != '' ? '. '+widget.dauerZusatz :''}\n',
                                               style: TextStyle(fontSize: widget.schriftgroesse,height: widget.zeilenabstand),textAlign: TextAlign.center,database: widget.database, context: context)
                                           /*: SelectableTextWithLink(widget.dauerMin != widget.dauerMax
                                               ? widget.dauerMin.toInt().toString() + ' - ' + widget.dauerMax.toInt().toString() + ' Minuten${(widget.dauerZusatz ?? '') != '' ? '. '+widget.dauerZusatz :''}\n'
@@ -284,7 +282,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                           style: TextStyle(fontSize: widget.schriftgroesse,height: widget.zeilenabstand),textAlign: TextAlign.center,database: widget.database, context: context),*/
                                         ]),
 
-                                      if(widget.materialien != '' && widget.materialien != null)
+                                      if(widget.materialien != '')
                                         Column(children: [
                                           SelectableText('Materialien',
                                               style: TextStyle(fontSize: widget.schriftgroesse,
@@ -295,7 +293,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                           ),
                                         ]),
 
-                                      if(widget.vorbereitung != '' && widget.vorbereitung != null)
+                                      if(widget.vorbereitung != '')
                                         Column(children: [
                                           SelectableText('Vorbereitung',
                                               style: TextStyle(fontSize: widget.schriftgroesse,
@@ -306,7 +304,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                           ),
                                         ]),
 
-                                      if(widget.ablauf != '' && widget.ablauf != null)
+                                      if(widget.ablauf != '')
                                         Column(children: [
                                           SelectableText('Ablauf',
                                               style: TextStyle(fontSize: widget.schriftgroesse,
@@ -317,7 +315,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                           ),
                                         ]),
 
-                                      if(widget.varianten != '' && widget.varianten != null)
+                                      if(widget.varianten != '')
                                         Column(children: [
                                           SelectableText('Varianten',
                                               style: TextStyle(fontSize: widget.schriftgroesse,
@@ -328,7 +326,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                           ),
                                         ]),
 
-                                      if(widget.ausserdem != '' && widget.ausserdem != null)
+                                      if(widget.ausserdem != '')
                                         Column(children: [
                                           SelectableText('Außerdem zu beachten',
                                               style: TextStyle(fontSize: widget.schriftgroesse,
@@ -346,16 +344,16 @@ class _DetailScreenState extends State<DetailScreen> {
                                                   fontWeight: FontWeight.bold,height: widget.zeilenabstand)),
                                           Image(
                                             image: AssetImage(widget.skizze),
-                                            errorBuilder: (BuildContext context, Object exception, StackTrace stackTrace) {
+                                            errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
                                               return Text('Das Bild konnte nicht geladen werden 😢');
                                             },
                                           ), //ToDo: Image.network(widget.skizze)
                                         ]),
 
                                       //Persönliche Notizen
-                                      DoubleDivider(),
-                                      if(widget.eigeneNotizen != null)
+                                      if(widget.eigeneNotizen != '')
                                         Column(children: [
+                                          DoubleDivider(),
                                           SelectableText('Eigene Notizen',
                                               style: TextStyle(fontSize: widget.schriftgroesse,
                                                   fontWeight: FontWeight.bold,height: widget.zeilenabstand)),
